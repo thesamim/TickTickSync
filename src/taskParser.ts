@@ -9,6 +9,23 @@ import type { TagService } from '@/services/TagService';
 import { tasksTextToRRule, rruleToTasksText } from '@/utils/RecurrenceConverter';
 import { normalizeTrigger, parseReminderText, secondsToShorthand, triggerToSeconds } from '@/utils/ReminderConverter';
 import log from '@/utils/logger';
+import {
+	CHECKED_CHECKBOX_SOURCE,
+	CANCELLED_CHECKBOX_SOURCE,
+	TASK_CHECKBOX_CAPTURE_SOURCE,
+	TASK_CHECKBOX_SOURCE,
+	TASK_STATUS,
+	checkboxCharacterFromLineText,
+	checkboxForChecklistItemStatus,
+	checkboxForStatus,
+	checklistItemStatusFromCheckboxCharacter,
+	getTaskStatusFromLineText as parseTaskStatusFromLineText,
+	isClosedStatus,
+	isCancelledStatus,
+	isOpenStatus,
+	normalizeTaskStatus,
+	statusFromCheckboxAndCompletionDate
+} from '@/taskStatus';
 
 const prioritySymbols = {
 	Highest: '🔺', High: '⏫', Medium: '🔼', Low: '🔽', Lowest: '⏬', None: ''
@@ -55,12 +72,10 @@ const completion_date_regex = `(${keywords.TASK_COMPLETE})\\s(\\d{4}-\\d{2}-\\d{
 const completion_date_strip_regex = `${keywords.TASK_COMPLETE}\\s\\d{4}-\\d{2}-\\d{2}(\\s*\\d{1,}:\\d{2}|)`;
 
 /*
-* Stolen from https://github.com/obsidian-tasks-group/obsidian-tasks/blob/main/src/Task/TaskRegularExpressions.ts
-* used without permission.
-* Will ask for forgiveness in the fullness of time.
-*
+* Adapted from https://github.com/obsidian-tasks-group/obsidian-tasks/blob/main/src/Task/TaskRegularExpressions.ts
+* Status characters now come from the shared status module so there is only
+* one definition of what a TickTickSync task checkbox can contain.
 * */
-const status_regex = '^\\s*(-|\\*)\\s+\\[(x| )\\]\\s';
 
 const indentationRegex = /^([\s\t>]*)/;
 
@@ -68,7 +83,7 @@ const indentationRegex = /^([\s\t>]*)/;
 const listMarkerRegex = /([-*+]|[0-9]+\.)/;
 
 // Matches a checkbox and saves the status character inside
-const checkboxRegex = /\[(.)\]/u;
+const checkboxRegex = new RegExp(TASK_CHECKBOX_CAPTURE_SOURCE, 'u');
 
 // Matches the rest of the task after the checkbox.
 const afterCheckboxRegex = / *(.*)/u;
@@ -85,7 +100,7 @@ const taskRegex = new RegExp(
 
 export const REGEX = {
 	//hopefully tighter find.
-	TickTick_TAG: new RegExp(`^[\\s]*[-] \\[[x ]\\] [\\s\\S]*${keywords.TickTick_TAG}[\\s\\S]*$`, 'i'),
+	TickTick_TAG: new RegExp(`^[\\s]*[-]\\s+${TASK_CHECKBOX_SOURCE}\\s+[\\s\\S]*${keywords.TickTick_TAG}[\\s\\S]*$`, 'i'),
 
 	TickTick_ID: /\[ticktick_id::\s*[\d\S]+\]/,
 	TickTick_ID_NUM: /\[ticktick_id::\s*(.*?)\s*\]/,
@@ -105,13 +120,14 @@ export const REGEX = {
 		REMOVE_INLINE_METADATA: /%%\[\w+::\s*\w+\]%%/g,
 		REMOVE_RECURRENCE: /🔁\s+[^🔁➕⏳🛫📅✅❌⏰\n]+/gu,
 		REMOVE_REMINDER: /⏰\s+[^⏰➕⏳🛫📅✅❌🔁🔺⏫🔼🔽⏬\n]+/gu,
-		REMOVE_CHECKBOX: /^(-|\*)\s+\[(x|X| )\]\s/,
-		REMOVE_CHECKBOX_WITH_INDENTATION: /^([ \t]*)?(-|\*)\s+\[(x|X| )\]\s/,
+		REMOVE_CHECKBOX: new RegExp(`^(-|\\*)\\s+${TASK_CHECKBOX_SOURCE}\\s`),
+		REMOVE_CHECKBOX_WITH_INDENTATION: new RegExp(`^([ \\t]*)?(-|\\*)\\s+${TASK_CHECKBOX_SOURCE}\\s`),
 		REMOVE_TickTick_LINK: /\[link\]\(.*?\)/
 	}, //todo: this and remove_tags are redundant. Probably some of the other stuff to. Rationalize this lot.
 	ALL_TAGS: tag_regex,
-	TASK_CHECKBOX_CHECKED: /- \[(x|X)\] /,
-	TASK_INDENTATION: /^(\s{2,}|\t)(-|\*)\s+\[(x|X| )\]/,
+	TASK_CHECKBOX_CHECKED: new RegExp(`- ${CHECKED_CHECKBOX_SOURCE} `),
+	TASK_CHECKBOX_CANCELLED: new RegExp(`- ${CANCELLED_CHECKBOX_SOURCE} `),
+	TASK_INDENTATION: new RegExp(`^(\\s{2,}|\\t)(-|\\*)\\s+${TASK_CHECKBOX_SOURCE}`),
 	TAB_INDENTATION: /^(\t+)/, // TASK_PRIORITY: /\s!!([1-4])\s/,
 	TASK_PRIORITY: new RegExp(keywords.priority, 'u'),
 	priorityRegex: /^.*([🔺⏫🔼🔽⏬]).*$/u,
@@ -141,7 +157,7 @@ export class TaskParser {
 
 		task.title = this.stripOBSUrl(task.title);
 
-		resultLine += `- [${task.status > 0 ? 'x' : ' '}] ${task.title}`;
+		resultLine += `- [${checkboxForStatus(task.status, task.checkboxCharacter)}] ${task.title}`;
 
 
 		//add Tags
@@ -618,7 +634,20 @@ export class TaskParser {
 			log.error('Converting line to Object, could not find project Id: ', title);
 		}
 
-		const isCompleted = this.isTaskCheckboxChecked(textWithoutIndentation);
+		const checkboxCharacter = checkboxCharacterFromLineText(textWithoutIndentation);
+		const checkboxStatus = parseTaskStatusFromLineText(textWithoutIndentation) ?? TASK_STATUS.OPEN;
+		const hasCompletionDate = !!(allDatesStruct?.completedTime?.isoDate || allDatesStruct?.cancelled_date?.isoDate);
+		// Older plugin versions wrote won't-do tasks as `[ ] … ✅`. Treat that
+		// combination as CANCELLED so scanning the file never reopens a task
+		// that TickTick still considers won't do. `[/]` is a vault-only OPEN
+		// marker and never inherits a completion date.
+		const lineStatus = statusFromCheckboxAndCompletionDate(checkboxStatus, hasCompletionDate, checkboxCharacter);
+		// TickTick stores one completion timestamp for both completed and
+		// won't-do tasks. Tasks writes it as ✅ for DONE and ❌ for CANCELLED,
+		// but old cache records may have the date under either key.
+		const lineCompletedTime = isCancelledStatus(lineStatus)
+			? (allDatesStruct?.cancelled_date?.isoDate || allDatesStruct?.completedTime?.isoDate)
+			: (allDatesStruct?.completedTime?.isoDate || allDatesStruct?.cancelled_date?.isoDate);
 
 		const priority = this.getTaskPriority(textWithoutIndentation);
 
@@ -630,6 +659,7 @@ export class TaskParser {
 		const task: ITask = {
 			id: TickTick_id || '',
 			projectId: projectId ?? '',
+			checkboxCharacter: checkboxCharacter ?? undefined,
 			title: title.trim() + (taskURL ? ' ' + taskURL : ''),
 			content: content ? content : '',
 			desc: description ? description : '',
@@ -645,12 +675,12 @@ export class TaskParser {
 			lineHash: '',
 			dueDate: allDatesStruct?.dueDate?.isoDate || '',
 			startDate: actualStartDate || '',
-			completedTime: allDatesStruct?.completedTime?.isoDate || '',
+			completedTime: lineCompletedTime || '',
 			isAllDay: allDatesStruct?.isAllDay || false,
 			tags: tags || [],
 			priority: Number(priority),
 			modifiedTime: this.plugin.dateMan?.formatDateToISO(new Date()) || '',
-			status: isCompleted ? 2 : 0, //Status: 0 is no completed. Anything else is completed.
+			status: lineStatus,
 			timeZone: timeZone,
 			repeatFlag: recurrenceResult?.repeatFlag || '',
 			repeatFrom: recurrenceResult?.repeatFrom,
@@ -833,12 +863,11 @@ export class TaskParser {
 	}
 
 	isTaskOpen(line: string) {
-		let result = new RegExp(status_regex, 'gmi').exec(line);
-		if (result) {
-			return (result[2].search(/[xX]/) < 0);
-		} else {
+		const status = parseTaskStatusFromLineText(line);
+		if (status === null) {
 			throw new Error(`Status not found in line: ${line}`);
 		}
+		return isOpenStatus(status);
 	}
 
 
@@ -848,9 +877,18 @@ export class TaskParser {
 		return tags.map(tag => tag[0].replace(/^[\s]*#/, ''));
 	}
 
-	//get checkbox status
+	// True for either closed Tasks state (DONE or CANCELLED).
 	isTaskCheckboxChecked(lineText: string) {
-		return (REGEX.TASK_CHECKBOX_CHECKED.test(lineText));
+		return isClosedStatus(parseTaskStatusFromLineText(lineText));
+	}
+
+	isTaskCheckboxCancelled(lineText: string) {
+		return REGEX.TASK_CHECKBOX_CANCELLED.test(lineText);
+	}
+
+	// TickTick status represented by a markdown task line.
+	getTaskStatusFromLineText(lineText: string): number {
+		return parseTaskStatusFromLineText(lineText) ?? TASK_STATUS.OPEN;
 	}
 
 	//task content compare
@@ -884,11 +922,9 @@ export class TaskParser {
 
 	//task status compare
 	isStatusChanged(lineTask: Record<string, unknown>, TickTickTask: Record<string, unknown>) {
-		//Whether status is modified?
-		const statusModified = (lineTask.status === TickTickTask.status);
-		//log.debug(lineTask)
-		//log.debug(TickTickTask)
-		return (!statusModified);
+		const lineStatus = normalizeTaskStatus(lineTask.status as number | undefined);
+		const cachedStatus = normalizeTaskStatus(TickTickTask.status as number | undefined);
+		return lineStatus !== cachedStatus;
 	}
 
 	isParentIdChanged(lineTask: ITask, TickTickTask: ITask): boolean {
@@ -1014,7 +1050,7 @@ export class TaskParser {
 
 	//remove task indentation
 	removeTaskIndentation(text: string): string {
-		const regex = /^([ \t]*)?- \[(x| )\] /;
+		const regex = new RegExp(`^([ \\t]*)?- ${TASK_CHECKBOX_CAPTURE_SOURCE} `);
 		return text.replace(regex, '- [$2] ');
 	}
 
@@ -1087,9 +1123,10 @@ export class TaskParser {
 
 		let checkBox = matches[3] || '';
 
-		//Anything other than 'x' is a not done state. Deal with it accordingly.
+		// Checklist items have no won't-do state in TickTick, so a cancelled
+		// checkbox closes the item just like a done checkbox.
 		//https://publish.obsidian.md/tasks/Getting+Started/Statuses
-		const status = checkBox.toLowerCase() == 'x';
+		const status = checklistItemStatusFromCheckboxCharacter(checkBox);
 		let description = matches[4] || '';
 		description = description.replace(taskIDRegex, '');
 		let indent = matches[1] ? matches[1].length : 0;
@@ -1187,7 +1224,7 @@ export class TaskParser {
 	private addItems(resultLine: string, items: ITaskItem[], numTabs: number): string {
 		//TODO count indentations?
 		items.forEach(item => {
-			let completion = item.status > 0 ? '- [x]' : '- [ ]';
+			let completion = `- [${checkboxForChecklistItemStatus(item.status)}]`;
 			// When Full Vault Sync is enabled, we can't tell the difference between items and subtasks
 			// everything is a subtask
 			// TODO: in the fullness of time, see if there's a way to differentiate.
@@ -1272,7 +1309,7 @@ export class TaskParser {
 			const text = matches[2] ?? '';
 			const id = matches[3] ?? '';
 
-			const itemStatus = status === 'x' ? 2 : 0;
+			const itemStatus = checklistItemStatusFromCheckboxCharacter(status);
 
 			item = {
 				id, title: text, status: itemStatus

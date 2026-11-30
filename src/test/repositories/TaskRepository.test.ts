@@ -296,6 +296,7 @@ describe('TaskRepository', () => {
 				title: 'Test Task',
 				projectId: 'project1',
 				status: 0,
+				checkboxCharacter: '/',
 			} as ITask;
 
 			const mockLocalTask: LocalTask = {
@@ -319,6 +320,39 @@ describe('TaskRepository', () => {
 
 			expect(result).toBe('project1');
 			expect(mockTask.status).toBe(2); // TickTick completed status
+			expect(mockTask.checkboxCharacter).toBeUndefined();
+		});
+	});
+
+	describe('abandonTask', () => {
+		it('should mark task as won\'t do', async () => {
+			const mockTask = {
+				id: 'task123',
+				title: 'Test Task',
+				projectId: 'project1',
+				status: 0,
+			} as ITask;
+
+			const mockLocalTask: LocalTask = {
+				localId: 'local123',
+				taskId: 'task123',
+				task: mockTask,
+				updatedAt: Date.now(),
+				file: 'test.md',
+				source: 'obsidian',
+			};
+
+			(db.tasks.where as unknown as Mock).mockReturnValue({
+				equals: vi.fn().mockReturnValue({
+					first: vi.fn().mockResolvedValue(mockLocalTask),
+				}),
+			});
+			(db.tasks.update as unknown as Mock).mockResolvedValue(1);
+
+			const result = await repository.abandonTask('task123');
+
+			expect(result).toBe('project1');
+			expect(mockTask.status).toBe(-1);
 		});
 	});
 
@@ -352,6 +386,41 @@ describe('TaskRepository', () => {
 
 			expect(result).toBe('project1');
 			expect(mockTask.status).toBe(0); // TickTick open status
+		});
+
+		it('clears a stale completion date when reopening', async () => {
+			const mockTask = {
+				id: 'task123',
+				projectId: 'project1',
+				status: -1,
+				completedTime: '2025-01-11T10:00:00.000+0000',
+				dateHolder: {
+					completedTime: { isoDate: '2025-01-11T10:00:00.000+0000' },
+					cancelled_date: { isoDate: '2025-01-11T10:00:00.000+0000' },
+				},
+			} as unknown as ITask;
+
+			const mockLocalTask: LocalTask = {
+				localId: 'local123',
+				taskId: 'task123',
+				task: mockTask,
+				updatedAt: Date.now(),
+				file: 'test.md',
+				source: 'obsidian',
+			};
+
+			(db.tasks.where as unknown as Mock).mockReturnValue({
+				equals: vi.fn().mockReturnValue({
+					first: vi.fn().mockResolvedValue(mockLocalTask),
+				}),
+			});
+			(db.tasks.update as unknown as Mock).mockResolvedValue(1);
+
+			await repository.reopenTask('task123');
+
+			expect(mockTask.completedTime).toBe('');
+			expect(mockTask.dateHolder.completedTime).toBeNull();
+			expect(mockTask.dateHolder.cancelled_date).toBeNull();
 		});
 	});
 

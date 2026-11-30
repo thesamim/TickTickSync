@@ -8,6 +8,7 @@ import { getSettings, updateSettings } from '@/settings';
 //logging
 import log from '@/utils/logger';
 import { getTick } from '@/api/tick_singleton_factory';
+import { TASK_STATUS, isOpenStatus, normalizeTaskStatus } from '@/taskStatus';
 
 export class TickTickRestAPI {
 	get checkpoint(): number {
@@ -201,6 +202,7 @@ export class TickTickRestAPI {
 		try {
 			const saveDateHolder = taskToUpdate.dateHolder;
 			const saveLineHash = taskToUpdate.lineHash;
+			const saveCheckboxCharacter = taskToUpdate.checkboxCharacter;
 			const updateResult = await this.api?.updateTask(taskToUpdate);
 			if (!updateResult) {
 				//bad shit happened.
@@ -216,12 +218,19 @@ export class TickTickRestAPI {
 				if (serverTask) {
 					serverTask.dateHolder = saveDateHolder;
 					serverTask.lineHash = saveLineHash;
+					// The server response has no knowledge of vault-only statuses.
+					serverTask.checkboxCharacter = isOpenStatus(serverTask.status)
+						? saveCheckboxCharacter
+						: undefined;
 					return serverTask;
 				}
 			}
 			// Return original input when update failed so callers don't save a corrupt empty object
 			taskToUpdate.dateHolder = saveDateHolder;
 			taskToUpdate.lineHash = saveLineHash;
+			taskToUpdate.checkboxCharacter = isOpenStatus(taskToUpdate.status)
+				? saveCheckboxCharacter
+				: undefined;
 			return taskToUpdate;
 		} catch (error) {
 			throw new Error(`Error updating task: ${error instanceof Error ? error.message : String(error)}`);
@@ -234,7 +243,11 @@ export class TickTickRestAPI {
 		try {
 			let task = await this.api?.getTask(taskId, projectId);
 			if (task) {
-				task.status = taskStatus;
+				task.status = normalizeTaskStatus(taskStatus);
+				// A reopened task must not retain a done/cancelled emoji date.
+				if (isOpenStatus(task.status)) {
+					task.completedTime = '';
+				}
 				const isSuccess = await this.api?.updateTask(task);
 				// log.debug(`Task ${taskId} is reopened`)
 				return (isSuccess);
@@ -252,7 +265,7 @@ export class TickTickRestAPI {
 	async OpenTask(taskId: string, projectId: string) {
 		await this.initializeAPI();
 		try {
-			void this.modifyTaskStatus(taskId, projectId, 0);
+			void this.modifyTaskStatus(taskId, projectId, TASK_STATUS.OPEN);
 		} catch (error) {
 			log.error('Error open a task:', error);
 			return;
@@ -263,11 +276,23 @@ export class TickTickRestAPI {
 	async CloseTask(taskId: string, projectId: string): Promise<boolean> {
 		await this.initializeAPI();
 		try {
-			const result = await this.modifyTaskStatus(taskId, projectId, 2);
+			const result = await this.modifyTaskStatus(taskId, projectId, TASK_STATUS.COMPLETED);
 			return Boolean(result);
 		} catch (error) {
 			log.error('Error closing task:', error);
 			throw error; // Throw an error so that the caller can catch and handle it
+		}
+	}
+
+	// Mark a task as "Won't do" in TickTick API
+	async AbandonTask(taskId: string, projectId: string): Promise<boolean> {
+		await this.initializeAPI();
+		try {
+			const result = await this.modifyTaskStatus(taskId, projectId, TASK_STATUS.WONT_DO);
+			return Boolean(result);
+		} catch (error) {
+			log.error("Error marking task won't do:", error);
+			throw error;
 		}
 	}
 

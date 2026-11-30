@@ -8,6 +8,7 @@ import type { DeletionItem } from './modals/TaskDeletionModal';
 import { TaskDeletionModal } from './modals/TaskDeletionModal';
 import { getProjectById } from '@/db/projects';
 import { db } from '@/db/dexie';
+import { TASK_STATUS, replaceTaskCheckbox } from '@/taskStatus';
 
 export class FileOperation {
 	app: App;
@@ -38,16 +39,23 @@ export class FileOperation {
 	}
 
 
-	//Complete a task and mark it as completed
-	async completeTaskInTheFile(taskId: string) {
-		// Get the task file path
+	/**
+	 * Rewrite a task line for a new status. Dates are rewritten too: DONE uses
+	 * ✅ and CANCELLED uses ❌, while reopening removes both.
+	 */
+	private async setTaskStatusInTheFile(taskId: string, status: number): Promise<void> {
 		const filepath = await this.plugin.fileMetadataService?.getFilepathForTask(taskId);
 		if (!filepath) return;
 
-		// Get the file object and update the content
 		const file = this.app.vault.getAbstractFileByPath(filepath);
 		if (!(file instanceof TFile)) return;
-		const content = await this.app.vault.read(file);
+		const content = await this.readFileContent(file);
+
+		const task = await this.plugin.taskRepository?.loadTaskById(taskId);
+		const dateToken = task ? this.plugin.dateMan?.completionDateTokenForLine({
+			...task,
+			status
+		}) : null;
 
 		const lines = content.split('\n');
 		let modified = false;
@@ -55,47 +63,35 @@ export class FileOperation {
 		for (let i = 0; i < lines.length; i++) {
 			const line = lines[i];
 			if (line.includes(taskId) && this.plugin.taskParser?.hasTickTickTag(line)) {
-				lines[i] = line.replace('[ ]', '[x]');
+				let updatedLine = replaceTaskCheckbox(line, status, task?.checkboxCharacter);
+				updatedLine = this.plugin.dateMan?.stripCompletionDatesFromLine(updatedLine) ?? updatedLine;
+				if (dateToken) {
+					updatedLine = `${updatedLine} ${dateToken}`;
+				}
+				lines[i] = updatedLine;
 				modified = true;
 				break;
 			}
 		}
 
 		if (modified) {
-			const newContent = lines.join('\n');
-			await this.app.vault.modify(file, newContent);
-			// log.trace("Modified: ", file?.path, new Date().toISOString());
+			await this.app.vault.modify(file, lines.join('\n'));
 		}
 	}
 
-	// uncheck completed tasks,
-	async uncompleteTaskInTheFile(taskId: string) {
-		// Get the task file path
-		const filepath = await this.plugin.fileMetadataService?.getFilepathForTask(taskId);
-		if (!filepath) return;
+	//Complete a task and mark it as completed
+	async completeTaskInTheFile(taskId: string): Promise<void> {
+		await this.setTaskStatusInTheFile(taskId, TASK_STATUS.COMPLETED);
+	}
 
-		// Get the file object and update the content
-		const file = this.app.vault.getAbstractFileByPath(filepath);
-		if (!(file instanceof TFile)) return;
-		const content = await this.app.vault.read(file);
+	// Mark a task as won't do (cancelled) in the file
+	async abandonTaskInTheFile(taskId: string): Promise<void> {
+		await this.setTaskStatusInTheFile(taskId, TASK_STATUS.WONT_DO);
+	}
 
-		const lines = content.split('\n');
-		let modified = false;
-
-		for (let i = 0; i < lines.length; i++) {
-			const line = lines[i];
-			if (line.includes(taskId) && this.plugin.taskParser?.hasTickTickTag(line)) {
-				lines[i] = line.replace(/- \[([xX])]/g, '- [ ]');
-				modified = true;
-				break;
-			}
-		}
-
-		if (modified) {
-			const newContent = lines.join('\n');
-			await this.app.vault.modify(file, newContent);
-			// log.error("Modified: ", file?.path, new Date().toISOString());
-		}
+	// uncheck completed/cancelled tasks
+	async uncompleteTaskInTheFile(taskId: string): Promise<void> {
+		await this.setTaskStatusInTheFile(taskId, TASK_STATUS.OPEN);
 	}
 
 	//add #TickTick at the end of task line, if full vault sync enabled

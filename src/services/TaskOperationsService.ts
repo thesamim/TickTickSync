@@ -45,6 +45,23 @@ export class TaskOperationsService {
 	}
 
 	/**
+	 * Mark a task as "Won't do" (cancelled) in TickTick and the vault.
+	 */
+	async abandonTask(taskId: string): Promise<void> {
+		try {
+			const projectId = await this.plugin.taskRepository.abandonTask(taskId);
+			if (!projectId) { throw new Error('Project ID not found'); }
+			await this.plugin.tickTickRestAPI?.AbandonTask(taskId, projectId);
+			await this.plugin.fileOperation.abandonTaskInTheFile(taskId);
+			await this.plugin.saveSettings();
+			new Notice(`Task ${taskId} marked won't do.`);
+		} catch (error) {
+			log.error("Error marking task won't do:", error);
+			throw error;
+		}
+	}
+
+	/**
 	 * Reopen (mark incomplete) a task
 	 */
 	async reopenTask(taskId: string): Promise<void> {
@@ -189,6 +206,24 @@ export class TaskOperationsService {
 			await this.plugin.saveSettings();
 		} catch (error) {
 			log.error('Error synchronizing completed task status:', error);
+			throw error;
+		}
+	}
+
+	/**
+	 * Sync won't-do task status to Obsidian files
+	 */
+	async syncCancelledTasksToObsidian(taskIds: string[]): Promise<void> {
+		try {
+			for (const taskId of taskIds) {
+				await this.plugin.fileOperation.abandonTaskInTheFile(taskId);
+				await this.plugin.taskRepository.abandonTask(taskId);
+				new Notice(`Task ${taskId} is won't do.`);
+			}
+
+			await this.plugin.saveSettings();
+		} catch (error) {
+			log.error('Error synchronizing cancelled task status:', error);
 			throw error;
 		}
 	}

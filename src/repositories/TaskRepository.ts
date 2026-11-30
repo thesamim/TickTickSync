@@ -8,6 +8,7 @@ import type { ITask } from "@/api/types/Task";
 import type { LocalTask } from "@/db/schema";
 import { getCurrentDeviceInfo } from "@/db/device";
 import log from "@/utils/logger";
+import { TASK_STATUS, isOpenStatus, normalizeTaskStatus } from '@/taskStatus';
 
 export class TaskRepository {
 	/**
@@ -196,39 +197,54 @@ export class TaskRepository {
 	}
 
 	/**
+	 * Update the cached status for a task. All status mutations funnel through
+	 * here so the three TickTick values stay consistent in the local cache.
+	 */
+	private async setTaskStatus(taskId: string, status: number, action: string): Promise<string | undefined> {
+		try {
+			const localTask = await this.loadLocalTaskById(taskId);
+			if (!localTask) {
+				return undefined;
+			}
+			localTask.task.status = normalizeTaskStatus(status);
+			if (isOpenStatus(localTask.task.status)) {
+				localTask.task.completedTime = '';
+				if (localTask.task.dateHolder) {
+					localTask.task.dateHolder.completedTime = null;
+					localTask.task.dateHolder.cancelled_date = null;
+				}
+			} else {
+				// Closing or abandoning a task ends its vault-only "In Progress"
+				// presentation; reopening should produce a plain open checkbox.
+				delete localTask.task.checkboxCharacter;
+			}
+			await this.upsertTask(localTask.task);
+			return localTask.task.projectId;
+		} catch (error) {
+			log.error(`Error ${action} task ${taskId}:`, error);
+			throw error;
+		}
+	}
+
+	/**
 	 * Mark a task as completed
 	 */
 	async closeTask(taskId: string): Promise<string | undefined> {
-		try {
-			const localTask = await this.loadLocalTaskById(taskId);
-			if (localTask) {
-				localTask.task.status = 2; // TickTick completed status
-				await this.upsertTask(localTask.task);
-				return localTask.task.projectId;
-			}
-			return undefined;
-		} catch (error) {
-			log.error(`Error closing task ${taskId}:`, error);
-			throw error;
-		}
+		return this.setTaskStatus(taskId, TASK_STATUS.COMPLETED, 'closing');
+	}
+
+	/**
+	 * Mark a task as "Won't do"
+	 */
+	async abandonTask(taskId: string): Promise<string | undefined> {
+		return this.setTaskStatus(taskId, TASK_STATUS.WONT_DO, "marking won't do for");
 	}
 
 	/**
 	 * Mark a task as incomplete/open
 	 */
 	async reopenTask(taskId: string): Promise<string | undefined> {
-		try {
-			const localTask = await this.loadLocalTaskById(taskId);
-			if (localTask) {
-				localTask.task.status = 0; // TickTick open status
-				await this.upsertTask(localTask.task);
-				return localTask.task.projectId;
-			}
-			return undefined;
-		} catch (error) {
-			log.error(`Error reopening task ${taskId}:`, error);
-			throw error;
-		}
+		return this.setTaskStatus(taskId, TASK_STATUS.OPEN, 'reopening');
 	}
 
 	/**

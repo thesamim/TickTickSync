@@ -148,6 +148,57 @@
 	display: none;
 }
 
+/* --- Won't do / CANCELLED checkbox styling (fallback) --- */
+/* Obsidian treats any non-space checkbox as checked, so a `[-]` task looks
+   completed unless we provide styling. The Tasks plugin needs a CSS snippet
+   for the same reason; ship ours so won't-do tasks render correctly without
+   requiring a theme or snippet. Scoped to TickTick task lines so other
+   checkboxes in the vault are not affected.
+
+   Keep these selectors deliberately low-specificity and avoid forced overrides.
+   The color defaults are declared with :where() (zero specificity) directly on
+   the checkbox. A theme's own per-checkbox variables, such as Tela's
+   --checkbox-color, therefore win; with no theme these defaults replace the
+   inherited Obsidian accent color. */
+:where(.ticktick-task[data-task="-"]) {
+	color: var(--checklist-done-color, var(--text-faint));
+	text-decoration: var(--checklist-done-decoration, line-through);
+}
+
+:where(.ticktick-task input[type="checkbox"]:checked) {
+	--checkbox-color: var(--color-red, #d13438);
+	--checkbox-color-hover: var(--color-red, #d13438);
+}
+
+/* Remove the generic tick/check glyph from both pseudo-elements used by
+   Obsidian themes, then supply a cancelled X only when the theme does not.
+   We do not set the glyph's color: Obsidian already draws it with
+   --checkbox-marker-color, so themes stay in control of the icon color. */
+:where(.ticktick-task[data-task="-"]) input[type="checkbox"]:checked::before,
+:where(.ticktick-task[data-task="-"]) p > input[type="checkbox"]:checked::before,
+:where(.ticktick-task) input[type="checkbox"][data-task="-"]:checked::before {
+	content: none;
+}
+
+:where(.ticktick-task[data-task="-"]) input[type="checkbox"]:checked::after,
+:where(.ticktick-task[data-task="-"]) p > input[type="checkbox"]:checked::after,
+:where(.ticktick-task) input[type="checkbox"][data-task="-"]:checked::after {
+	content: "";
+	display: block;
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 2 8 7 13 2l1 1-5 5 5 5-1 1-5-5-5 5-1-1 5-5-5-5z'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 2 8 7 13 2l1 1-5 5 5 5-1 1-5-5-5 5-1-1 5-5-5-5z'/%3E%3C/svg%3E");
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-size: 70%;
+	mask-size: 70%;
+}
+
 .tt-sortable-header {
 	cursor: pointer;
 	user-select: none;

@@ -14,6 +14,7 @@ import { getSettings } from '@/settings';
 import { NewFileMap, type ITaskItemRecord } from '@/services/NewFileMap';
 import log from '@/utils/logger';
 import { db } from "@/db/dexie";
+import { isOpenStatus } from '@/taskStatus';
 
 export class SyncMan {
 	private readonly app: App;
@@ -293,7 +294,13 @@ export class SyncMan {
 				// Group by file
 				const tasksByFile = new Map<string, ITask[]>();
 				for (const task of recentUpdates) {
-  				const taskFile = await this.plugin.fileMetadataService.getFilepathForTask(task.id);
+					const cachedTask = tasksInCache.find(t => t.id === task.id);
+					// Preserve the vault-only `[/]` marker on a full sync while
+					// both sides are OPEN; a status change drops it.
+					task.checkboxCharacter = cachedTask && isOpenStatus(task.status) && isOpenStatus(cachedTask.status)
+						? cachedTask.checkboxCharacter
+						: undefined;
+					const taskFile = await this.plugin.fileMetadataService.getFilepathForTask(task.id);
 					if (taskFile) {
 						if (!tasksByFile.has(taskFile)) tasksByFile.set(taskFile, []);
 						tasksByFile.get(taskFile)!.push(task);
@@ -484,9 +491,9 @@ export class SyncMan {
 				const oldItem = parentTask.items.find((item) => item.id == itemId);
 				if (oldItem) {
 					if (oldItem.title.trim() != newItem!.description.trim() ||
-						oldItem.status != (newItem?.status ? 2 : 0)) {
+						oldItem.status != (newItem?.status ?? 0)) {
 						oldItem.title = newItem!.description.trim();
-						oldItem.status = newItem!.status ? 2 : 0;
+						oldItem.status = newItem!.status;
 						modified = true;
 					}
 				} else {
@@ -495,7 +502,7 @@ export class SyncMan {
 					parentTask.items.push({
 						id: itemId,
 						title: newItem!.description,
-						status: newItem!.status ? 2 : 0
+						status: newItem!.status
 					});
 					modified = true;
 				}
@@ -505,7 +512,7 @@ export class SyncMan {
 				parentTask.items.push({
 					id: OidHexString,
 					title: newItem!.description,
-					status: newItem!.status ? 2 : 0
+					status: newItem!.status
 				});
 				const updatedItemContent = `${lineText} %%${OidHexString}%%`;
 				//Update the line in the file.

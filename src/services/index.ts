@@ -902,6 +902,10 @@ export class TickTickService {
 		await this.plugin.taskOperationsService.reopenTask(taskId);
 	}
 
+	async abandonTask(taskId: string): Promise<void> {
+		await this.plugin.taskOperationsService.abandonTask(taskId);
+	}
+
 	// private async syncTickTickToObsidian(): Promise<boolean> {
 	// 	return this.tickTickSync.syncTickTickToObsidian();
 	// }

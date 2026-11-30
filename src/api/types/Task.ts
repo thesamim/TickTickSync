@@ -61,6 +61,10 @@ export interface ITask {
 	//Not a TickTick data element. Set when the Obsidian line explicitly says
 	//`⏰ off`, telling the sync to delete all reminders on TickTick.
 	clearReminders?: boolean;
+	//Vault-only checkbox character (currently `/` for "In Progress"). TickTick
+	//has no such status, so it is preserved locally while the task is OPEN and
+	//discarded when the task is closed or marked "won't do".
+	checkboxCharacter?: string;
 }
 
 export interface ITaskItem {

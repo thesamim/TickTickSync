@@ -9,6 +9,7 @@ import { API_ENDPOINTS } from './utils/get-api-endpoints';
 import log from '@/utils/logger';
 import { getSettings, updateSettings } from '@/settings';
 import { normalizeTrigger } from '@/utils/ReminderConverter';
+import { normalizeTaskStatus } from '@/taskStatus';
 
 const _userAgent = window['navigator']['userAgent'];
 
@@ -511,7 +512,7 @@ export class Tick {
 				reminders: triggers.map(t => ({ id: ObjectID().toHexString(), trigger: t })),
 				repeatFlag: task.repeatFlag ? task.repeatFlag : null as unknown as string,
 				priority: task.priority ? task.priority : 0,
-				status: task.status ? task.status : 0,
+				status: normalizeTaskStatus(task.status),
 				items: task.items ? task.items : [],
 				progress: task.progress ? task.progress : 0,
 				modifiedTime: task.modifiedTime ? task.modifiedTime : new Date().toISOString().replace('Z', '+0000'),
@@ -587,7 +588,7 @@ export class Tick {
 				})),
 				repeatFlag: jsonOptions.repeatFlag ? jsonOptions.repeatFlag : null as unknown as string,
 				priority: jsonOptions.priority ? jsonOptions.priority : 0,
-				status: jsonOptions.status ? jsonOptions.status : 0,
+				status: normalizeTaskStatus(jsonOptions.status),
 				items: jsonOptions.items ? jsonOptions.items : [],
 				progress: jsonOptions.progress ? jsonOptions.progress : 0,
 				modifiedTime: jsonOptions.modifiedTime ? jsonOptions.modifiedTime : new Date().toISOString().replace('Z', '+0000'),

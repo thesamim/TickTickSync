@@ -12,6 +12,7 @@
 // https://forum.obsidian.md/t/task-time-editing-ux-ui-advice/86124/2?u=thesamim
 import type { ITask } from './api/types/Task';
 import log from '@/utils/logger';
+import { TASK_STATUS, isCancelledStatus, isClosedStatus } from '@/taskStatus';
 
 enum date_emoji {
 	createdTime = '➕',
@@ -123,6 +124,7 @@ export class DateMan {
 	//Assume that dateholder is populated by the time we get here.
 	addDatesToLine(inString: string, task: ITask): string {
 
+		this.normalizeCompletionDatesForStatus(task);
 		let dateStrings: string[] = [];
 		let startDatetimeString: string = '';
 		let dueDatetimeString: string = '';
@@ -190,6 +192,64 @@ export class DateMan {
 		return inString;
 	}
 
+	/** Remove a Tasks done/cancelled date emoji from an existing line. */
+	stripCompletionDatesFromLine(inString: string): string {
+		return inString
+			.replace(new RegExp(`\\s+${date_emoji.completedTime}\\s\\d{4}-\\d{2}-\\d{2}(\\s\\d{1,}:\\d{2})*`, 'gu'), '')
+			.replace(new RegExp(`\\s+${date_emoji.cancelled_date}\\s\\d{4}-\\d{2}-\\d{2}(\\s\\d{1,}:\\d{2})*`, 'gu'), '')
+			.trimEnd();
+	}
+
+	/**
+	 * Build the Tasks date emoji token for a task's stored completion time.
+	 * Cancelled tasks use ❌; completed tasks use ✅. Older cache records can
+	 * hold the date under either key, so fall back to whichever one is present.
+	 */
+	completionDateTokenForLine(task: ITask): string | null {
+		// OPEN tasks (including the vault-only `[/]` marker) have no completion
+		// date, even when an older cache record still holds a timestamp.
+		if (!isClosedStatus(task.status)) {
+			return null;
+		}
+		const completedTime = task.completedTime
+			|| task.dateHolder?.completedTime?.isoDate
+			|| task.dateHolder?.cancelled_date?.isoDate;
+		if (!completedTime || isNaN(new Date(completedTime).getTime())) {
+			return null;
+		}
+		const localDate = this.utcToLocal(completedTime).split(' ')[0];
+		if (!localDate) {
+			return null;
+		}
+		return `${isCancelledStatus(task.status) ? date_emoji.cancelled_date : date_emoji.completedTime} ${localDate}`;
+	}
+
+	/**
+	 * Reconcile legacy/mixed date-holder keys with the task status before
+	 * rendering. This is what prevents a won't-do task from ever producing a
+	 * ✅ token even when an old cache record stored the date under
+	 * `completedTime`.
+	 */
+	private normalizeCompletionDatesForStatus(task: ITask): void {
+		const dates = task.dateHolder;
+		if (!dates) return;
+		if (isCancelledStatus(task.status)) {
+			if (dates.completedTime) {
+				dates.cancelled_date = { ...dates.completedTime, emoji: date_emoji.cancelled_date };
+				dates.completedTime = null;
+			}
+		} else if (task.status === TASK_STATUS.COMPLETED) {
+			if (dates.cancelled_date) {
+				dates.completedTime = { ...dates.cancelled_date, emoji: date_emoji.completedTime };
+				dates.cancelled_date = null;
+			}
+		} else {
+			// An open task must not carry a completion date of either kind.
+			dates.completedTime = null;
+			dates.cancelled_date = null;
+		}
+	}
+
 	//Strip new data representation format is going to be.
 	//      and also get the times right.
 	stripDatesFromLine(inString: string): string | null {
@@ -232,15 +292,29 @@ export class DateMan {
 				}
 			}
 		}
+		// TickTick has a single completedTime field. Tasks renders it as ✅ for
+		// DONE and ❌ for CANCELLED, so store it under the matching dateHolder
+		// key based on the task status.
 		if (task.completedTime) {
-			const completedTime = this.getDateAndTime(task.completedTime, false, date_emoji.completedTime);
-			if (completedTime) {
-				dates.completedTime = completedTime;
+			const isCancelled = isCancelledStatus(task.status);
+			const completionDate = this.getDateAndTime(
+				task.completedTime,
+				false,
+				isCancelled ? date_emoji.cancelled_date : date_emoji.completedTime
+			);
+			if (completionDate) {
+				if (isCancelled) {
+					dates.cancelled_date = completionDate;
+				} else {
+					dates.completedTime = completionDate;
+				}
 			}
 		}
 		//Pick up the times that TickTick doesn't care about, but Obsidian does.
 		if (oldTask && oldTask.dateHolder) {
-			if (oldTask.dateHolder.cancelled_date) {
+			// A cancelled date is derived from the current status/completedTime.
+			// Never copy it blindly: that would leave a ❌ on a reopened task.
+			if (!dates.cancelled_date && (isCancelledStatus(task.status) || task.status === undefined) && oldTask.dateHolder.cancelled_date) {
 				dates.cancelled_date = oldTask.dateHolder.cancelled_date;
 			}
 			if (oldTask.dateHolder.createdTime) {
