@@ -14,6 +14,8 @@ Control how links between Obsidian and TickTick are displayed:
 
 When enabled, tasks are organized into Obsidian folders matching your TickTick folder structure. Files without a default project will not be moved.
 
+TickTick only supports one folder level; see [Lists and Folders](../lists-and-folders.md) for how folder-backed list creation and archived files interact with this setting.
+
 ## Task Display
 
 Control which task elements are visible in **Reading mode** and **Edit mode** independently:
