@@ -1,0 +1,2139 @@
+
+=== TickTickSync E2E Test === 2026-05-26T14:42:23.655Z
+
+[1/7] Login to TickTick...
+[LOGIN] OK: inboxId=inbox122979062
+[2/7] Get projects...
+  Using project: 6a0889088f08c4b80a0598f8 "xyzzy"
+[3/7] Create test task...
+[CREATE TASK] OK: id=03bd1a493319c101f1173402 title=E2E-20260526T144223
+[4/7] Write data.json...
+[5/7] Build plugin...
+  Deployed to: E:\otherDev\test-vault\.obsidian\plugins\tickticksync
+[6/7] Launch Obsidian + CDP...
+  IndexedDB: empty
+  Obsidian PID: 14528
+[7/7] Monitoring CDP for 90s...
+  Waiting for Obsidian... 0s
+  Page found: Orphan File - test-vault - Obsidian 1.12.7
+  CDP WS URL: ws://127.0.0.1:9222/devtools/page/1B6F05BA4A529E61352EF4BB50...
+  Console monitoring enabled
+  Waiting for sync...
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] TickTick saveProjectsToCache completed at 5/26/2026, 9:42:27 AM, took 263.00 ms
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] Task cache filled with 0 tasks
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] Most recent modified time: 2026-05-16T15:11:35.362+0000
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] TT Folder move detected. Moving all project files to new location.
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:27] Will not reorganize: keepProjectFolders is disabled
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] Registering file without project association: Orphan File.md
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] Auto-associating file with project: OldInBox.md -> OldInBox
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] Auto-associating file with project: Inbox.md -> Inbox
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] Auto-associating file with project: Folder 2/AWholeNewFileName.md -> AWholeNewFileName
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] Auto-associating file with project: Folder 1/okherewego.md -> okherewego
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] Auto-associating file with project: Folder 1/List 1.md -> List 1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] Auto-associating file with project: EverythingElse/🏡Personal.md -> 🏡Personal
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] Auto-associating file with project: EverythingElse/xyzzy.md -> xyzzy
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] Auto-associating file with project: EverythingElse/Well.md -> Well
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] Auto-associating file with project: EverythingElse/ThisISReallyFUBAR.md -> ThisISReallyFUBAR
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] Auto-associating file with project: EverythingElse/Rename.md -> Rename
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] Auto-associating file with project: EverythingElse/Other Rename.md -> Other Rename
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] [TickTickSync] sync started
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] [TickTickSync] meta Object
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] [TickTickSync] sync:start 
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] Get updated tasks Since from the beginning of time.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] [TickTickSync] pull:complete Object
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] [TickTickSync] pulled 101
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:27] [TickTickSync] sync:end Object
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] VaultSync: File groups prepared Object
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] Processing File:  EverythingElse/xyzzy.md
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] resultLine: - [ ] E2E-20260526T144223
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:28] Text Content in GetNoteString E2E test task
+  [5s] [TickTickSync][error]%s: [2026-05-26-09:42:28] taks title: E2E-20260526T144223[EverythingElse/xyzzy.md](obsidian://open?vault=test-vault&file=EverythingElse/xyzzy.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:28] A Task was being added but was already in file:  bfbd827b99d55821a06906a7 E2E-20260526T143042
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] resultLine: - [ ] E2E-20260526T135456
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:28] A Task was being added but was already in file:  0019240204efb97372ddaeb8 E2E-20260526T135456
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] resultLine: - [ ] E2E-20260525T153809
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:28] A Task was being added but was already in file:  0672953330d2bb931a951153 E2E-20260525T153809
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] resultLine: - [ ] E2E-20260526T134724
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:28] A Task was being added but was already in file:  0d16342485ba404b71a1173e E2E-20260526T134724
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] resultLine: - [ ] E2E-20260525T154409
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:28] A Task was being added but was already in file:  2337dc3e83cf92c5511b0599 E2E-20260525T154409
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] resultLine: - [ ] E2E-20260525T154719
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:28] A Task was being added but was already in file:  42687e623cfb0c98012eb4a7 E2E-20260525T154719
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] resultLine: - [ ] E2E-20260526T141951
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:28] A Task was being added but was already in file:  4fe992982b77b801f7b7b76f E2E-20260526T141951
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] resultLine: - [ ] E2E-20260526T140338
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:28] A Task was being added but was already in file:  67fd2e54faa0fe26047761fb E2E-20260526T140338
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] resultLine: - [ ] xyzzy
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] addnote noteLine: [xyzzy.md](obsidian://open?vault=FAFO&file=xyzzy.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:28] A Task was being added but was already in file:  6a0889088f08c4b80a059902 xyzzy
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] resultLine: - [ ] Fine, add from here. re update from OBS, re update from TT #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] addnote noteLine: [xyzzy.md](obsidian://open?vault=FAFO&file=xyzzy.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:28] A Task was being added but was already in file:  6a0889088f08c4b80a059903 Fine, add from here. re update from OBS, re update from TT
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] resultLine: - [ ] oh, give it a title #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] addnote noteLine: [xyzzy.md](obsidian://open?vault=FAFO&file=xyzzy.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:28] A Task was being added but was already in file:  6a0889088f08c4b80a059904 oh, give it a title
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] resultLine: - [ ] I should not see a link in Obsidian, I should see a link in TT, in Task I think #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] addnote noteLine: [xyzzy.md](obsidian://open?vault=FAFO&file=xyzzy.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:28] A Task was being added but was already in file:  6a0889088f08c4b80a059905 I should not see a link in Obsidian, I should see a link in TT, in Task I think
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] resultLine: - [ ] inbox add #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] addnote noteLine: [xyzzy.md](obsidian://open?vault=FAFO&file=xyzzy.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:28] A Task was being added but was already in file:  6a0889088f08c4b80a059906 inbox add
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] resultLine: - [ ] Why didn't this get added? #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] addnote noteLine: [xyzzy.md](obsidian://open?vault=FAFO&file=xyzzy.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:28] A Task was being added but was already in file:  6a0889088f08c4b80a059907 Why didn't this get added?
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] resultLine: - [ ] And a new one #findthis #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] addnote noteLine: [xyzzy.md](obsidian://open?vault=FAFO&file=xyzzy.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:28] A Task was being added but was already in file:  6a0889088f08c4b80a059908 And a new one
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] resultLine: - [ ] E2E-20260526T141217
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:28] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:28] A Task was being added but was already in file:  b104afa26efeb4b0d518b73e E2E-20260526T141217
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] === EverythingElse/xyzzy.md Array(17) Completed adding task(s).
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] Processing File:  EverythingElse/Rename.md
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] resultLine: - [ ] Jsut going to task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] result: -1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] addnote noteLine: this note
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] result: -1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] addnote noteLine: that note
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] result: -1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] addnote noteLine: more line here.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] result: -1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] addnote noteLine: ok lines.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:29] A Task was being added but was already in file:  6a0889088f08c4b80a059915 Jsut going to task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] resultLine: - [ ] Sensible task name
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:29] A Task was being added but was already in file:  6a0889088f08c4b80a059909 Sensible task name
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] resultLine: - [ ] Change the Task name. Change it again
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:29] A Task was being added but was already in file:  6a0889088f08c4b80a05990a Change the Task name. Change it again
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] resultLine: - [ ] thisisasomething
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:29] A Task was being added but was already in file:  6a0889088f08c4b80a05990b thisisasomething
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] resultLine: - [ ] Thisisanothertask
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:29] A Task was being added but was already in file:  6a0889088f08c4b80a05990c Thisisanothertask
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] resultLine: - [ ] Test From TT Test from OBS, or is this right?
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:29] A Task was being added but was already in file:  6a0889088f08c4b80a05990d Test From TT Test from OBS, or is this right?
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] resultLine: - [ ] This task has a note.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:29] A Task was being added but was already in file:  6a0889088f08c4b80a05990e This task has a note.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] resultLine: - [ ] link to this task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:29] A Task was being added but was already in file:  6a0889088f08c4b80a05990f link to this task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] resultLine: - [ ] Just for the fun of it, add this.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:29] A Task was being added but was already in file:  6a0889088f08c4b80a059910 Just for the fun of it, add this.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] resultLine: - [ ] this one added from the Mac
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:29] A Task was being added but was already in file:  6a0889088f08c4b80a059911 this one added from the Mac
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] resultLine: - [ ] Added from TT
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:29] A Task was being added but was already in file:  6a0889088f08c4b80a059912 Added from TT
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] resultLine: - [ ] I think I'm confused.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:29] A Task was being added but was already in file:  6a0889088f08c4b80a059913 I think I'm confused.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] resultLine: - [ ] This task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:29] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:29] A Task was being added but was already in file:  6a0889088f08c4b80a059914 This task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:30] === EverythingElse/Rename.md Array(13) Completed adding task(s).
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:30] Processing File:  EverythingElse/Well.md
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:30] resultLine: - [ ] Just a task. WTF?
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:30] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Well.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:30] addnote noteLine: [Well.md](obsidian://open?vault=FAFO&file=Well.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:30] result: -1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:30] addnote noteLine: And we add a note
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:30] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:30] A Task was being added but was already in file:  6a0889088f08c4b80a059916 Just a task. WTF?
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:30] resultLine: - [ ] mess with this. Comes in alright
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:30] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Well.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:30] addnote noteLine: [Well.md](obsidian://open?vault=FAFO&file=Well.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:30] result: -1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:30] addnote noteLine: this seems to be working
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:30] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:30] A Task was being added but was already in file:  6a0889088f08c4b80a059917 mess with this. Comes in alright
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] === EverythingElse/Well.md Array(2) Completed adding task(s).
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] Processing File:  EverythingElse/🏡Personal.md
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] resultLine: - [ ] added  I wonder where this wiasdfasdfasdf #t2025113
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: HYou are missing something in the DB update, or the read from DB or something
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: What the hell?
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: Encoded/decoded URI's are a bitch.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:31] A Task was being added but was already in file:  6a0889088f08c4b80a059918 added  I wonder where this wiasdfasdfasdf
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] resultLine: - [ ] PErsonal from TT #personal2 #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:31] A Task was being added but was already in file:  6a0889088f08c4b80a059919 PErsonal from TT
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] resultLine: - [ ] From no default from OBS Hold your breath and cross your fingers #personal2 #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:31] A Task was being added but was already in file:  6a0889088f08c4b80a05991a From no default from OBS Hold your breath and cross your fingers
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] resultLine: - [ ] Fine, let's go from here put something sensible here. #personal2 #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:31] A Task was being added but was already in file:  6a0889088f08c4b80a05991b Fine, let's go from here put something sensible here.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] resultLine: - [ ] Do you remember what you're testing? #foo #dontputaspace
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:31] A Task was being added but was already in file:  6a0889088f08c4b80a05991c Do you remember what you're testing?
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] resultLine: - [ ] And children update a task See if it goes both ways.   I'm going to assume it's because it was added real quick #personal2 #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:31] A Task was being added but was already in file:  6a0889088f08c4b80a059922 And children update a task See if it goes both ways.   I'm going to assume it's 
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] resultLine: - [ ] Add that here #personal2 #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:31] A Task was being added but was already in file:  6a0889088f08c4b80a059923 Add that here
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] resultLine: - [ ] add another here. And update it. #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:31] A Task was being added but was already in file:  6a0889088f08c4b80a059924 add another here. And update it.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] resultLine: - [ ] That is a problem really. #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:31] A Task was being added but was already in file:  6a0889088f08c4b80a059925 That is a problem really.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] resultLine: - [ ] Add this from OBS #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:31] A Task was being added but was already in file:  6a0889088f08c4b80a059926 Add this from OBS
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] resultLine: - [ ] try this again #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:31] A Task was being added but was already in file:  6a0889088f08c4b80a059927 try this again
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] resultLine: - [ ] Add from TT to Laptop #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:31] A Task was being added but was already in file:  6a0889088f08c4b80a059928 Add from TT to Laptop
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] resultLine: 	- [ ] And see what happens #personal2 #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:31] A Task was being added but was already in file:  6a0889088f08c4b80a059921 And see what happens
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] resultLine: 		- [ ] And this one? did not update #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:31] A Task was being added but was already in file:  6a0889088f08c4b80a059920 And this one? did not update
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] resultLine: 			- [ ] And that one? #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:31] A Task was being added but was already in file:  6a0889088f08c4b80a05991f And that one?
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] resultLine: 				- [ ] And this one is going to be off the chart? #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:31] A Task was being added but was already in file:  6a0889088f08c4b80a05991e And this one is going to be off the chart?
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] resultLine: 					- [ ] There's no limit on the OBS side! On the TT side, different story. I'm going to let them deal with that for themselves. #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:31] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:31] A Task was being added but was already in file:  6a0889088f08c4b80a05991d There's no limit on the OBS side! On the TT side, different story. I'm going to 
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:32] === EverythingElse/🏡Personal.md Array(17) Completed adding task(s).
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:32] Processing File:  EverythingElse/ThisISReallyFUBAR.md
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:32] resultLine: - [ ] Orphan Task and then we update it.
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:32] A Task was being added but was already in file:  6a15a1cdde4725721ca00523 Orphan Task and then we update it.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:32] resultLine: - [ ] let's do a task WTF?   asdfasdf asdfadsf #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:32] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/ThisISReallyFUBAR.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:32] addnote noteLine: [ThisISReallyFUBAR.md](obsidian://open?vault=FAFO&file=ThisISReallyFUBAR.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:32] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:32] A Task was being added but was already in file:  6a0889088f08c4b80a059929 let's do a task WTF?   asdfasdf asdfadsf
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:32] resultLine: - [ ] update this    This a   task #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:32] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/ThisISReallyFUBAR.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:32] addnote noteLine: [ThisISReallyFUBAR.md](obsidian://open?vault=FAFO&file=ThisISReallyFUBAR.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:32] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:32] A Task was being added but was already in file:  6a0889088f08c4b80a05992a update this    This a   task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:32] resultLine: - [ ] Task with items And we update it. #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:32] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/ThisISReallyFUBAR.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:32] addnote noteLine: [ThisISReallyFUBAR.md](obsidian://open?vault=FAFO&file=ThisISReallyFUBAR.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-09:42:32] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-09:42:32] A Task was being added but was already in file:  6a0889088f08c4b80a05992b Task with items And we update it.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] === EverythingElse/ThisISReallyFUBAR.md Array(4) Completed adding task(s).
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] Processing File:  EverythingElse/Other Rename.md
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] resultLine: - [ ] Inbox from TT. HArd to diffrentioate task items for subtasks on this
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Other%20Rename.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] addnote noteLine: [Other Rename.md](obsidian://open?vault=FAFO&file=Other%20Rename.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] addnote noteLine: I bet this messes up
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:33] A Task was being added but was already in file:  6a0889088f08c4b80a05992e Inbox from TT. HArd to diffrentioate task items for subtasks on this
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] resultLine: - [ ] what about this?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Other%20Rename.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] addnote noteLine: [Other Rename.md](obsidian://open?vault=FAFO&file=Other%20Rename.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] addnote noteLine: Seriously, has this been an issue all along?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:33] A Task was being added but was already in file:  6a0e3c711973781308fc10b0 what about this?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] resultLine: 	- [ ] I don't think I can take care of every use case. Not with the current architecture.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Other%20Rename.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] addnote noteLine: [Other Rename.md](obsidian://open?vault=FAFO&file=Other%20Rename.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:33] A Task was being added but was already in file:  6a0889088f08c4b80a05992c I don't think I can take care of every use case. Not with the current architectu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] resultLine: 	- [ ] Moving it certainly didn't help. This is in no project under Inbox from TT. It's still possible to fuck it beyond recognistion.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Other%20Rename.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] addnote noteLine: [Other Rename.md](obsidian://open?vault=FAFO&file=Other%20Rename.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:33] A Task was being added but was already in file:  6a0889088f08c4b80a05992d Moving it certainly didn't help. This is in no project under Inbox from TT. It's
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] resultLine: 	- [ ] will this work
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Other%20Rename.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] addnote noteLine: [Other Rename.md](obsidian://open?vault=FAFO&file=Other%20Rename.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:33] A Task was being added but was already in file:  6a0e3c221973781308fc108e will this work
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] resultLine: 	- [ ] sub 1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Other%20Rename.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] addnote noteLine: [Other Rename.md](obsidian://open?vault=FAFO&file=Other%20Rename.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:33] A Task was being added but was already in file:  6a0e3c8b1973781308fc10cc sub 1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] resultLine: 	- [ ] sub 2
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Other%20Rename.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] addnote noteLine: [Other Rename.md](obsidian://open?vault=FAFO&file=Other%20Rename.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:33] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:33] A Task was being added but was already in file:  6a0e3c901973781308fc10d2 sub 2
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] === EverythingElse/Other Rename.md Array(7) Completed adding task(s).
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] Processing File:  Folder 1/okherewego.md
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] resultLine: - [ ] FAFO 3
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/okherewego.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] addnote noteLine: [okherewego.md](obsidian://open?vault=FAFO&file=okherewego.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] addnote noteLine:   ---            It's a mystery.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] addnote noteLine: And we need to figure it out.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] addnote noteLine: No, it's a bug. Just not reported
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:34] A Task was being added but was already in file:  6a0889088f08c4b80a05993a FAFO 3
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] resultLine: - [ ] FAFO 2
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/okherewego.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] addnote noteLine: [okherewego.md](obsidian://open?vault=FAFO&file=okherewego.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] addnote noteLine:   ---            Not concistently anyway
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] addnote noteLine: Maybe it did. 
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] addnote noteLine: 
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] addnote noteLine: But how?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:34] A Task was being added but was already in file:  6a0889088f08c4b80a05993b FAFO 2
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] resultLine: - [ ] FAFO update
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/okherewego.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] addnote noteLine: [okherewego.md](obsidian://open?vault=FAFO&file=okherewego.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:34] A Task was being added but was already in file:  6a0889088f08c4b80a05993c FAFO update
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] resultLine: - [ ] addagain
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/okherewego.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] addnote noteLine: [okherewego.md](obsidian://open?vault=FAFO&file=okherewego.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:34] A Task was being added but was already in file:  6a0889088f08c4b80a05993d addagain
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] resultLine: - [ ] add
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/okherewego.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] addnote noteLine: [okherewego.md](obsidian://open?vault=FAFO&file=okherewego.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:34] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:34] A Task was being added but was already in file:  6a0889088f08c4b80a05993e add
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] === Folder 1/okherewego.md Array(5) Completed adding task(s).
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] Processing File:  Folder 1/List 1.md
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] resultLine: - [ ] but i think we're ok now? Sure. But what if the first line is a blank. Stay tuned. Tuend
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/List%201.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] addnote noteLine: [List 1.md](obsidian://open?vault=FAFO&file=List%201.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] addnote noteLine: 
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] addnote noteLine: What does this look like?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:35] A Task was being added but was already in file:  6a0889088f08c4b80a05993f but i think we're ok now? Sure. But what if the first line is a blank. Stay tune
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] resultLine: - [ ] I think we're losing notes! cahnge #foo #wtf #force #two
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/List%201.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] addnote noteLine: [List 1.md](obsidian://open?vault=FAFO&file=List%201.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] addnote noteLine: We did lose notes. 
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:35] A Task was being added but was already in file:  6a0889088f08c4b80a059940 I think we're losing notes! cahnge
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] resultLine: - [ ] adding a task. unUpdating it. #foo #wtf #force #two
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/List%201.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] addnote noteLine: [List 1.md](obsidian://open?vault=FAFO&file=List%201.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] addnote noteLine: Huh?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] addnote noteLine: [[OldInBox]]
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] addnote noteLine:   one more
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:35] A Task was being added but was already in file:  6a0889088f08c4b80a059942 adding a task. unUpdating it.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] resultLine: - [ ] another task #foo #wtf #force #two
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/List%201.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] addnote noteLine: [List 1.md](obsidian://open?vault=FAFO&file=List%201.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] addnote noteLine: Let's say, this was a fluke?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] addnote noteLine: Why the F?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] addnote noteLine:       This is a note, do we lose shit here?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] addnote noteLine:       this is a second line of a note
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] addnote noteLine:   Update from TT works. Does update from Obs fuckitup
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:35] A Task was being added but was already in file:  6a0889088f08c4b80a059943 another task
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] resultLine: - [ ] This is currently in TaskLocation And then we update it. #foo #wtf #force #two
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/List%201.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] addnote noteLine: [List 1.md](obsidian://open?vault=FAFO&file=List%201.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:35] A Task was being added but was already in file:  6a0889088f08c4b80a059941 This is currently in TaskLocation And then we update it.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] resultLine: - [ ] This will trigger filepersist. which is updating TT note ok, but not updating in Obs
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/List%201.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] addnote noteLine: [List 1.md](obsidian://open?vault=FAFO&file=List%201.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:35] A Task was being added but was already in file:  6a0dce96197378692f127dea This will trigger filepersist. which is updating TT note ok, but not updating in
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] resultLine: - [ ] Que?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/List%201.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] addnote noteLine: [List 1.md](obsidian://open?vault=FAFO&file=List%201.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:35] A Task was being added but was already in file:  6a0dcf89197378692f127e23 Que?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] resultLine: - [ ] Que 2
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/List%201.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] addnote noteLine: [List 1.md](obsidian://open?vault=FAFO&file=List%201.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:35] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:35] A Task was being added but was already in file:  6a0dd0a1197378692f127e2d Que 2
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] === Folder 1/List 1.md Array(8) Completed adding task(s).
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] Processing File:  OldInBox.md
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] This is a task in not a project file
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a059944 This is a task in not a project file
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] this is a subtask by any other name
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: I mean, if you really want to, you can stuff ticktick tasks in here
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: # But do you want to?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: How well will this work?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a059945 this is a subtask by any other name
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] second task We may be in trouble
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a059946 second task We may be in trouble
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] I'm scared.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a059947 I'm scared.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] Does it still this used to work  It's ok, I think we were fubar before
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a059948 Does it still this used to work  It's ok, I think we were fubar before
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] Add to this and update it. #anl
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a059949 Add to this and update it.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] I think it just works, and you're chasing down the wrong rabbit hole. #anl
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a05994a I think it just works, and you're chasing down the wrong rabbit hole.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] And where is this going to go? I bet this fucks it up. Now? #anl
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a05994b And where is this going to go? I bet this fucks it up. Now?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] Where  is this going? I hate that I don't understand my own dam application. #anl
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a05994c Where  is this going? I hate that I don't understand my own dam application.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] Mess with this one. #anl
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a05994d Mess with this one.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] This task added from Desktop
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a05994e This task added from Desktop
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] Don't lost it
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a05994f Don't lost it
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] Do the thing from Mobile
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a059950 Do the thing from Mobile
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] did this actually rename?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a059951 did this actually rename?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] Is this going to work?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: This is inbox
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: Which is telling me that we don't have path registered right.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a059952 Is this going to work?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] Here we go.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a059953 Here we go.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] this should be in inbox
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a059954 this should be in inbox
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] DaFuq #wtf
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a059957 DaFuq
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] Where will this go? #two
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a059958 Where will this go?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] one more time #foo #two #dontputaspace
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a059959 one more time
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] I mean it's kind of cool #foo #foo/bar #zulu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a05995a I mean it's kind of cool
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] afagsdg #foo/bar/baz #two #dontputaspace
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a05995b afagsdg
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: - [ ] Anoter task #foo/bar/baz #zulu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a05995c Anoter task
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: 	- [ ] SubTasks don't work #wtf
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a059956 SubTasks don't work
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] resultLine: 		- [ ] SubTasks don't work #wtf
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:36] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:36] A Task was being added but was already in file:  6a0889088f08c4b80a059955 SubTasks don't work
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:37] === OldInBox.md Array(25) Completed adding task(s).
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:37] Processing File:  Folder 2/AWholeNewFileName.md
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:37] resultLine: - [ ] This one task
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:37] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%202\/AWholeNewFileName.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:37] addnote noteLine: [AWholeNewFileName.md](obsidian://open?vault=FAFO&file=AWholeNewFileName.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:37] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:37] addnote noteLine:   ---          This one note.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:37] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:37] addnote noteLine: And an aditional one
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:37] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:37] A Task was being added but was already in file:  6a0c64431973783933510f28 This one task
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:37] resultLine: - [ ] Do we have a parsing problem, or a reset problem?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:37] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%202\/AWholeNewFileName.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:37] addnote noteLine: [AWholeNewFileName.md](obsidian://open?vault=FAFO&file=AWholeNewFileName.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:37] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:37] A Task was being added but was already in file:  6a0c68291973783933510f8a Do we have a parsing problem, or a reset problem?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:37] resultLine: - [ ] Which has a task
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:37] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%202\/AWholeNewFileName.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:37] addnote noteLine: [AWholeNewFileName.md](obsidian://open?vault=FAFO&file=AWholeNewFileName.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-09:42:37] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-09:42:37] A Task was being added but was already in file:  6a0dd3c42df91c501029fec8 Which has a task
+
+--- Dexie Check ---
+  dbOk: undefined
+  taskCount: undefined
+  testTasks found: undefined
+
+=== Sync Logs (614) ===
+  [TickTickSync][debug]%s: [2026-05-26-09:42:37] Processing File:  Folder 2/AWholeNewFileName.md
+  [TickTickSync][debug]%s: [2026-05-26-09:42:37] resultLine: - [ ] This one task
+  [TickTickSync][debug]%s: [2026-05-26-09:42:37] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%202\/AWholeNewFileName.md\)/giu
+  [TickTickSync][debug]%s: [2026-05-26-09:42:37] addnote noteLine: [AWholeNewFileName.md](obsidian://open?vault=FAFO&file=AWholeNewFileName.md)
+  [TickTickSync][debug]%s: [2026-05-26-09:42:37] result: -1
+  [TickTickSync][debug]%s: [2026-05-26-09:42:37] addnote noteLine:   ---          This one note.
+  [TickTickSync][debug]%s: [2026-05-26-09:42:37] result: -1
+  [TickTickSync][debug]%s: [2026-05-26-09:42:37] addnote noteLine: And an aditional one
+  [TickTickSync][debug]%s: [2026-05-26-09:42:37] result: -1
+  [TickTickSync][warn]%s: [2026-05-26-09:42:37] A Task was being added but was already in file:  6a0c64431973783933510f28 This one task
+  [TickTickSync][debug]%s: [2026-05-26-09:42:37] resultLine: - [ ] Do we have a parsing problem, or a reset problem?
+  [TickTickSync][debug]%s: [2026-05-26-09:42:37] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%202\/AWholeNewFileName.md\)/giu
+  [TickTickSync][debug]%s: [2026-05-26-09:42:37] addnote noteLine: [AWholeNewFileName.md](obsidian://open?vault=FAFO&file=AWholeNewFileName.md)
+  [TickTickSync][debug]%s: [2026-05-26-09:42:37] result: -1
+  [TickTickSync][warn]%s: [2026-05-26-09:42:37] A Task was being added but was already in file:  6a0c68291973783933510f8a Do we have a parsing problem, or a reset problem?
+  [TickTickSync][debug]%s: [2026-05-26-09:42:37] resultLine: - [ ] Which has a task
+  [TickTickSync][debug]%s: [2026-05-26-09:42:37] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%202\/AWholeNewFileName.md\)/giu
+  [TickTickSync][debug]%s: [2026-05-26-09:42:37] addnote noteLine: [AWholeNewFileName.md](obsidian://open?vault=FAFO&file=AWholeNewFileName.md)
+  [TickTickSync][debug]%s: [2026-05-26-09:42:37] result: -1
+  [TickTickSync][warn]%s: [2026-05-26-09:42:37] A Task was being added but was already in file:  6a0dd3c42df91c501029fec8 Which has a task
+
+=== FAIL ===
+
+Cleaning up test task...
+[DELETE TASK] OK
+
+=== TickTickSync E2E Test === 2026-05-26T15:04:34.108Z
+
+[1/7] Login to TickTick...
+[LOGIN] OK: inboxId=inbox122979062
+[2/7] Get projects...
+  Using project: 6a0889088f08c4b80a0598f8 "xyzzy"
+[3/7] Create test task...
+[CREATE TASK] OK: id=8a8be7a9e275b0e1adbae582 title=E2E-20260526T150434
+[4/7] Write data.json...
+[5/7] Build plugin...
+  Deployed to: E:\otherDev\test-vault\.obsidian\plugins\tickticksync
+[6/7] Launch Obsidian + CDP...
+  Waiting for port 9222 to free up... 1s
+  IndexedDB cleared
+  Obsidian PID: 47928
+[7/7] Monitoring CDP for 120s...
+  Waiting for Obsidian... 0s
+  Page found: Orphan File - test-vault - Obsidian 1.12.7
+  CDP WS URL: ws://127.0.0.1:9222/devtools/page/438E353594A47746B09D5FC4CB...
+  Console monitoring enabled
+  Waiting for sync...
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:38] TickTick saveProjectsToCache completed at 5/26/2026, 10:04:38 AM, took 264.10 ms
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:38] Task cache filled with 0 tasks
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] Most recent modified time: 2026-05-16T15:11:35.362+0000
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] TT Folder move detected. Moving all project files to new location.
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:39] Will not reorganize: keepProjectFolders is disabled
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] Registering file without project association: Orphan File.md
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] Auto-associating file with project: OldInBox.md -> OldInBox
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] Auto-associating file with project: Inbox.md -> Inbox
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] Auto-associating file with project: Folder 2/AWholeNewFileName.md -> AWholeNewFileName
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] Auto-associating file with project: Folder 1/okherewego.md -> okherewego
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] Auto-associating file with project: Folder 1/List 1.md -> List 1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] Auto-associating file with project: EverythingElse/🏡Personal.md -> 🏡Personal
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] Auto-associating file with project: EverythingElse/xyzzy.md -> xyzzy
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] Auto-associating file with project: EverythingElse/Well.md -> Well
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] Auto-associating file with project: EverythingElse/ThisISReallyFUBAR.md -> ThisISReallyFUBAR
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] Auto-associating file with project: EverythingElse/Rename.md -> Rename
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] Auto-associating file with project: EverythingElse/Other Rename.md -> Other Rename
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] [TickTickSync] sync started
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] [TickTickSync] meta Object
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] [TickTickSync] sync:start 
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] Get updated tasks Since from the beginning of time.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] [TickTickSync] pull:complete Object
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] [TickTickSync] pulled 101
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] [TickTickSync] sync:end Object
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] VaultSync: File groups prepared Object
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] Processing File:  EverythingElse/xyzzy.md
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] resultLine: - [ ] E2E-20260526T150434
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:39] Text Content in GetNoteString E2E test task
+  [5s] [TickTickSync][error]%s: [2026-05-26-10:04:39] taks title: E2E-20260526T150434[EverythingElse/xyzzy.md](obsidian://open?vault=test-vault&file=EverythingElse/xyzzy.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] resultLine: - [ ] E2E-20260526T135456
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:39] A Task was being added but was already in file:  0019240204efb97372ddaeb8 E2E-20260526T135456
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] resultLine: - [ ] E2E-20260525T153809
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:39] A Task was being added but was already in file:  0672953330d2bb931a951153 E2E-20260525T153809
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] resultLine: - [ ] E2E-20260526T134724
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:39] A Task was being added but was already in file:  0d16342485ba404b71a1173e E2E-20260526T134724
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] resultLine: - [ ] E2E-20260525T154409
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:39] A Task was being added but was already in file:  2337dc3e83cf92c5511b0599 E2E-20260525T154409
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] resultLine: - [ ] E2E-20260525T154719
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:39] A Task was being added but was already in file:  42687e623cfb0c98012eb4a7 E2E-20260525T154719
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] resultLine: - [ ] E2E-20260526T141951
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:39] A Task was being added but was already in file:  4fe992982b77b801f7b7b76f E2E-20260526T141951
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] resultLine: - [ ] E2E-20260526T140338
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:39] A Task was being added but was already in file:  67fd2e54faa0fe26047761fb E2E-20260526T140338
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] resultLine: - [ ] xyzzy
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] addnote noteLine: [xyzzy.md](obsidian://open?vault=FAFO&file=xyzzy.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:39] A Task was being added but was already in file:  6a0889088f08c4b80a059902 xyzzy
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] resultLine: - [ ] Fine, add from here. re update from OBS, re update from TT #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] addnote noteLine: [xyzzy.md](obsidian://open?vault=FAFO&file=xyzzy.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:39] A Task was being added but was already in file:  6a0889088f08c4b80a059903 Fine, add from here. re update from OBS, re update from TT
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] resultLine: - [ ] oh, give it a title #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] addnote noteLine: [xyzzy.md](obsidian://open?vault=FAFO&file=xyzzy.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:39] A Task was being added but was already in file:  6a0889088f08c4b80a059904 oh, give it a title
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] resultLine: - [ ] I should not see a link in Obsidian, I should see a link in TT, in Task I think #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] addnote noteLine: [xyzzy.md](obsidian://open?vault=FAFO&file=xyzzy.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:39] A Task was being added but was already in file:  6a0889088f08c4b80a059905 I should not see a link in Obsidian, I should see a link in TT, in Task I think
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] resultLine: - [ ] inbox add #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] addnote noteLine: [xyzzy.md](obsidian://open?vault=FAFO&file=xyzzy.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:39] A Task was being added but was already in file:  6a0889088f08c4b80a059906 inbox add
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] resultLine: - [ ] Why didn't this get added? #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] addnote noteLine: [xyzzy.md](obsidian://open?vault=FAFO&file=xyzzy.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:39] A Task was being added but was already in file:  6a0889088f08c4b80a059907 Why didn't this get added?
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] resultLine: - [ ] And a new one #findthis #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] addnote noteLine: [xyzzy.md](obsidian://open?vault=FAFO&file=xyzzy.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:39] A Task was being added but was already in file:  6a0889088f08c4b80a059908 And a new one
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] resultLine: - [ ] E2E-20260526T141217
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:39] A Task was being added but was already in file:  b104afa26efeb4b0d518b73e E2E-20260526T141217
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] resultLine: - [ ] E2E-20260526T143042
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/xyzzy.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] addnote noteLine: E2E test task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:39] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:39] A Task was being added but was already in file:  bfbd827b99d55821a06906a7 E2E-20260526T143042
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] === EverythingElse/xyzzy.md Array(17) Completed adding task(s).
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] Processing File:  EverythingElse/Rename.md
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] resultLine: - [ ] Jsut going to task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] result: -1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] addnote noteLine: this note
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] result: -1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] addnote noteLine: that note
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] result: -1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] addnote noteLine: more line here.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] result: -1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] addnote noteLine: ok lines.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:40] A Task was being added but was already in file:  6a0889088f08c4b80a059915 Jsut going to task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] resultLine: - [ ] Sensible task name
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:40] A Task was being added but was already in file:  6a0889088f08c4b80a059909 Sensible task name
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] resultLine: - [ ] Change the Task name. Change it again
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:40] A Task was being added but was already in file:  6a0889088f08c4b80a05990a Change the Task name. Change it again
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] resultLine: - [ ] thisisasomething
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:40] A Task was being added but was already in file:  6a0889088f08c4b80a05990b thisisasomething
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] resultLine: - [ ] Thisisanothertask
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:40] A Task was being added but was already in file:  6a0889088f08c4b80a05990c Thisisanothertask
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] resultLine: - [ ] Test From TT Test from OBS, or is this right?
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:40] A Task was being added but was already in file:  6a0889088f08c4b80a05990d Test From TT Test from OBS, or is this right?
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] resultLine: - [ ] This task has a note.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:40] A Task was being added but was already in file:  6a0889088f08c4b80a05990e This task has a note.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] resultLine: - [ ] link to this task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:40] A Task was being added but was already in file:  6a0889088f08c4b80a05990f link to this task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] resultLine: - [ ] Just for the fun of it, add this.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:40] A Task was being added but was already in file:  6a0889088f08c4b80a059910 Just for the fun of it, add this.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] resultLine: - [ ] this one added from the Mac
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:40] A Task was being added but was already in file:  6a0889088f08c4b80a059911 this one added from the Mac
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] resultLine: - [ ] Added from TT
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:40] A Task was being added but was already in file:  6a0889088f08c4b80a059912 Added from TT
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] resultLine: - [ ] I think I'm confused.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:40] A Task was being added but was already in file:  6a0889088f08c4b80a059913 I think I'm confused.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] resultLine: - [ ] This task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Rename.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] addnote noteLine: [Rename.md](obsidian://open?vault=FAFO&file=Rename.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:40] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:40] A Task was being added but was already in file:  6a0889088f08c4b80a059914 This task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:41] === EverythingElse/Rename.md Array(13) Completed adding task(s).
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:41] Processing File:  EverythingElse/Well.md
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:41] resultLine: - [ ] Just a task. WTF?
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:41] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Well.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:41] addnote noteLine: [Well.md](obsidian://open?vault=FAFO&file=Well.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:41] result: -1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:41] addnote noteLine: And we add a note
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:41] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:41] A Task was being added but was already in file:  6a0889088f08c4b80a059916 Just a task. WTF?
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:41] resultLine: - [ ] mess with this. Comes in alright
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:41] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Well.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:41] addnote noteLine: [Well.md](obsidian://open?vault=FAFO&file=Well.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:41] result: -1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:41] addnote noteLine: this seems to be working
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:41] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:41] A Task was being added but was already in file:  6a0889088f08c4b80a059917 mess with this. Comes in alright
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] === EverythingElse/Well.md Array(2) Completed adding task(s).
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] Processing File:  EverythingElse/🏡Personal.md
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] resultLine: - [ ] added  I wonder where this wiasdfasdfasdf #t2025113
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: HYou are missing something in the DB update, or the read from DB or something
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: What the hell?
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: Encoded/decoded URI's are a bitch.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:42] A Task was being added but was already in file:  6a0889088f08c4b80a059918 added  I wonder where this wiasdfasdfasdf
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] resultLine: - [ ] PErsonal from TT #personal2 #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:42] A Task was being added but was already in file:  6a0889088f08c4b80a059919 PErsonal from TT
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] resultLine: - [ ] From no default from OBS Hold your breath and cross your fingers #personal2 #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:42] A Task was being added but was already in file:  6a0889088f08c4b80a05991a From no default from OBS Hold your breath and cross your fingers
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] resultLine: - [ ] Fine, let's go from here put something sensible here. #personal2 #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:42] A Task was being added but was already in file:  6a0889088f08c4b80a05991b Fine, let's go from here put something sensible here.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] resultLine: - [ ] Do you remember what you're testing? #foo #dontputaspace
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:42] A Task was being added but was already in file:  6a0889088f08c4b80a05991c Do you remember what you're testing?
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] resultLine: - [ ] And children update a task See if it goes both ways.   I'm going to assume it's because it was added real quick #personal2 #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:42] A Task was being added but was already in file:  6a0889088f08c4b80a059922 And children update a task See if it goes both ways.   I'm going to assume it's 
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] resultLine: - [ ] Add that here #personal2 #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:42] A Task was being added but was already in file:  6a0889088f08c4b80a059923 Add that here
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] resultLine: - [ ] add another here. And update it. #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:42] A Task was being added but was already in file:  6a0889088f08c4b80a059924 add another here. And update it.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] resultLine: - [ ] That is a problem really. #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:42] A Task was being added but was already in file:  6a0889088f08c4b80a059925 That is a problem really.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] resultLine: - [ ] Add this from OBS #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:42] A Task was being added but was already in file:  6a0889088f08c4b80a059926 Add this from OBS
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] resultLine: - [ ] try this again #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:42] A Task was being added but was already in file:  6a0889088f08c4b80a059927 try this again
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] resultLine: - [ ] Add from TT to Laptop #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:42] A Task was being added but was already in file:  6a0889088f08c4b80a059928 Add from TT to Laptop
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] resultLine: 	- [ ] And see what happens #personal2 #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:42] A Task was being added but was already in file:  6a0889088f08c4b80a059921 And see what happens
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] resultLine: 		- [ ] And this one? did not update #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:42] A Task was being added but was already in file:  6a0889088f08c4b80a059920 And this one? did not update
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] resultLine: 			- [ ] And that one? #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:42] A Task was being added but was already in file:  6a0889088f08c4b80a05991f And that one?
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] resultLine: 				- [ ] And this one is going to be off the chart? #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:42] A Task was being added but was already in file:  6a0889088f08c4b80a05991e And this one is going to be off the chart?
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] resultLine: 					- [ ] There's no limit on the OBS side! On the TT side, different story. I'm going to let them deal with that for themselves. #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/%F0%9F%8F%A1Personal.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] addnote noteLine: [🏡Personal.md](obsidian://open?vault=FAFO&file=%F0%9F%8F%A1Personal.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:42] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:42] A Task was being added but was already in file:  6a0889088f08c4b80a05991d There's no limit on the OBS side! On the TT side, different story. I'm going to 
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:43] === EverythingElse/🏡Personal.md Array(17) Completed adding task(s).
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:43] Processing File:  EverythingElse/ThisISReallyFUBAR.md
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:43] resultLine: - [ ] Orphan Task and then we update it.
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:43] A Task was being added but was already in file:  6a15a1cdde4725721ca00523 Orphan Task and then we update it.
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:43] resultLine: - [ ] let's do a task WTF?   asdfasdf asdfadsf #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:43] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/ThisISReallyFUBAR.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:43] addnote noteLine: [ThisISReallyFUBAR.md](obsidian://open?vault=FAFO&file=ThisISReallyFUBAR.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:43] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:43] A Task was being added but was already in file:  6a0889088f08c4b80a059929 let's do a task WTF?   asdfasdf asdfadsf
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:43] resultLine: - [ ] update this    This a   task #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:43] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/ThisISReallyFUBAR.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:43] addnote noteLine: [ThisISReallyFUBAR.md](obsidian://open?vault=FAFO&file=ThisISReallyFUBAR.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:43] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:43] A Task was being added but was already in file:  6a0889088f08c4b80a05992a update this    This a   task
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:43] resultLine: - [ ] Task with items And we update it. #force
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:43] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/ThisISReallyFUBAR.md\)/giu
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:43] addnote noteLine: [ThisISReallyFUBAR.md](obsidian://open?vault=FAFO&file=ThisISReallyFUBAR.md)
+  [5s] [TickTickSync][debug]%s: [2026-05-26-10:04:43] result: -1
+  [5s] [TickTickSync][warn]%s: [2026-05-26-10:04:43] A Task was being added but was already in file:  6a0889088f08c4b80a05992b Task with items And we update it.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] === EverythingElse/ThisISReallyFUBAR.md Array(4) Completed adding task(s).
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] Processing File:  EverythingElse/Other Rename.md
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] resultLine: - [ ] Inbox from TT. HArd to diffrentioate task items for subtasks on this
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Other%20Rename.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] addnote noteLine: [Other Rename.md](obsidian://open?vault=FAFO&file=Other%20Rename.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] addnote noteLine: I bet this messes up
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:44] A Task was being added but was already in file:  6a0889088f08c4b80a05992e Inbox from TT. HArd to diffrentioate task items for subtasks on this
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] resultLine: - [ ] what about this?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Other%20Rename.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] addnote noteLine: [Other Rename.md](obsidian://open?vault=FAFO&file=Other%20Rename.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] addnote noteLine: Seriously, has this been an issue all along?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:44] A Task was being added but was already in file:  6a0e3c711973781308fc10b0 what about this?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] resultLine: 	- [ ] I don't think I can take care of every use case. Not with the current architecture.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Other%20Rename.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] addnote noteLine: [Other Rename.md](obsidian://open?vault=FAFO&file=Other%20Rename.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:44] A Task was being added but was already in file:  6a0889088f08c4b80a05992c I don't think I can take care of every use case. Not with the current architectu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] resultLine: 	- [ ] Moving it certainly didn't help. This is in no project under Inbox from TT. It's still possible to fuck it beyond recognistion.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Other%20Rename.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] addnote noteLine: [Other Rename.md](obsidian://open?vault=FAFO&file=Other%20Rename.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:44] A Task was being added but was already in file:  6a0889088f08c4b80a05992d Moving it certainly didn't help. This is in no project under Inbox from TT. It's
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] resultLine: 	- [ ] will this work
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Other%20Rename.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] addnote noteLine: [Other Rename.md](obsidian://open?vault=FAFO&file=Other%20Rename.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:44] A Task was being added but was already in file:  6a0e3c221973781308fc108e will this work
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] resultLine: 	- [ ] sub 1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Other%20Rename.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] addnote noteLine: [Other Rename.md](obsidian://open?vault=FAFO&file=Other%20Rename.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:44] A Task was being added but was already in file:  6a0e3c8b1973781308fc10cc sub 1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] resultLine: 	- [ ] sub 2
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=EverythingElse\/Other%20Rename.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] addnote noteLine: [Other Rename.md](obsidian://open?vault=FAFO&file=Other%20Rename.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:44] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:44] A Task was being added but was already in file:  6a0e3c901973781308fc10d2 sub 2
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] === EverythingElse/Other Rename.md Array(7) Completed adding task(s).
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] Processing File:  Folder 1/okherewego.md
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] resultLine: - [ ] FAFO 3
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/okherewego.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] addnote noteLine: [okherewego.md](obsidian://open?vault=FAFO&file=okherewego.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] addnote noteLine:   ---            It's a mystery.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] addnote noteLine: And we need to figure it out.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] addnote noteLine: No, it's a bug. Just not reported
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:45] A Task was being added but was already in file:  6a0889088f08c4b80a05993a FAFO 3
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] resultLine: - [ ] FAFO 2
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/okherewego.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] addnote noteLine: [okherewego.md](obsidian://open?vault=FAFO&file=okherewego.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] addnote noteLine:   ---            Not concistently anyway
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] addnote noteLine: Maybe it did. 
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] addnote noteLine: 
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] addnote noteLine: But how?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:45] A Task was being added but was already in file:  6a0889088f08c4b80a05993b FAFO 2
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] resultLine: - [ ] FAFO update
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/okherewego.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] addnote noteLine: [okherewego.md](obsidian://open?vault=FAFO&file=okherewego.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:45] A Task was being added but was already in file:  6a0889088f08c4b80a05993c FAFO update
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] resultLine: - [ ] addagain
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/okherewego.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] addnote noteLine: [okherewego.md](obsidian://open?vault=FAFO&file=okherewego.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:45] A Task was being added but was already in file:  6a0889088f08c4b80a05993d addagain
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] resultLine: - [ ] add
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/okherewego.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] addnote noteLine: [okherewego.md](obsidian://open?vault=FAFO&file=okherewego.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:45] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:45] A Task was being added but was already in file:  6a0889088f08c4b80a05993e add
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] === Folder 1/okherewego.md Array(5) Completed adding task(s).
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] Processing File:  Folder 1/List 1.md
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] resultLine: - [ ] but i think we're ok now? Sure. But what if the first line is a blank. Stay tuned. Tuend
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/List%201.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] addnote noteLine: [List 1.md](obsidian://open?vault=FAFO&file=List%201.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] addnote noteLine: 
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] addnote noteLine: What does this look like?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:46] A Task was being added but was already in file:  6a0889088f08c4b80a05993f but i think we're ok now? Sure. But what if the first line is a blank. Stay tune
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] resultLine: - [ ] I think we're losing notes! cahnge #foo #wtf #force #two
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/List%201.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] addnote noteLine: [List 1.md](obsidian://open?vault=FAFO&file=List%201.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] addnote noteLine: We did lose notes. 
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:46] A Task was being added but was already in file:  6a0889088f08c4b80a059940 I think we're losing notes! cahnge
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] resultLine: - [ ] adding a task. unUpdating it. #foo #wtf #force #two
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/List%201.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] addnote noteLine: [List 1.md](obsidian://open?vault=FAFO&file=List%201.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] addnote noteLine: Huh?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] addnote noteLine: [[OldInBox]]
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] addnote noteLine:   one more
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:46] A Task was being added but was already in file:  6a0889088f08c4b80a059942 adding a task. unUpdating it.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] resultLine: - [ ] another task #foo #wtf #force #two
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/List%201.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] addnote noteLine: [List 1.md](obsidian://open?vault=FAFO&file=List%201.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] addnote noteLine: Let's say, this was a fluke?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] addnote noteLine: Why the F?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] addnote noteLine:       This is a note, do we lose shit here?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] addnote noteLine:       this is a second line of a note
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] addnote noteLine:   Update from TT works. Does update from Obs fuckitup
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:46] A Task was being added but was already in file:  6a0889088f08c4b80a059943 another task
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] resultLine: - [ ] This is currently in TaskLocation And then we update it. #foo #wtf #force #two
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/List%201.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] addnote noteLine: [List 1.md](obsidian://open?vault=FAFO&file=List%201.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:46] A Task was being added but was already in file:  6a0889088f08c4b80a059941 This is currently in TaskLocation And then we update it.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] resultLine: - [ ] This will trigger filepersist. which is updating TT note ok, but not updating in Obs
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/List%201.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] addnote noteLine: [List 1.md](obsidian://open?vault=FAFO&file=List%201.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:46] A Task was being added but was already in file:  6a0dce96197378692f127dea This will trigger filepersist. which is updating TT note ok, but not updating in
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] resultLine: - [ ] Que?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/List%201.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] addnote noteLine: [List 1.md](obsidian://open?vault=FAFO&file=List%201.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:46] A Task was being added but was already in file:  6a0dcf89197378692f127e23 Que?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] resultLine: - [ ] Que 2
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%201\/List%201.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] addnote noteLine: [List 1.md](obsidian://open?vault=FAFO&file=List%201.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:46] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:46] A Task was being added but was already in file:  6a0dd0a1197378692f127e2d Que 2
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] === Folder 1/List 1.md Array(8) Completed adding task(s).
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] Processing File:  OldInBox.md
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] This is a task in not a project file
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a059944 This is a task in not a project file
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] this is a subtask by any other name
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: I mean, if you really want to, you can stuff ticktick tasks in here
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: # But do you want to?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: How well will this work?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a059945 this is a subtask by any other name
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] second task We may be in trouble
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a059946 second task We may be in trouble
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] I'm scared.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a059947 I'm scared.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] Does it still this used to work  It's ok, I think we were fubar before
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a059948 Does it still this used to work  It's ok, I think we were fubar before
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] Add to this and update it. #anl
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a059949 Add to this and update it.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] I think it just works, and you're chasing down the wrong rabbit hole. #anl
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a05994a I think it just works, and you're chasing down the wrong rabbit hole.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] And where is this going to go? I bet this fucks it up. Now? #anl
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a05994b And where is this going to go? I bet this fucks it up. Now?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] Where  is this going? I hate that I don't understand my own dam application. #anl
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a05994c Where  is this going? I hate that I don't understand my own dam application.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] Mess with this one. #anl
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a05994d Mess with this one.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] This task added from Desktop
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a05994e This task added from Desktop
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] Don't lost it
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a05994f Don't lost it
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] Do the thing from Mobile
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a059950 Do the thing from Mobile
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] did this actually rename?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a059951 did this actually rename?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] Is this going to work?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: This is inbox
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: Which is telling me that we don't have path registered right.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a059952 Is this going to work?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] Here we go.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a059953 Here we go.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] this should be in inbox
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a059954 this should be in inbox
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] DaFuq #wtf
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a059957 DaFuq
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] Where will this go? #two
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a059958 Where will this go?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] one more time #foo #two #dontputaspace
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a059959 one more time
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] I mean it's kind of cool #foo #foo/bar #zulu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a05995a I mean it's kind of cool
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] afagsdg #foo/bar/baz #two #dontputaspace
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a05995b afagsdg
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: - [ ] Anoter task #foo/bar/baz #zulu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a05995c Anoter task
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: 	- [ ] SubTasks don't work #wtf
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a059956 SubTasks don't work
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] resultLine: 		- [ ] SubTasks don't work #wtf
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=OldInBox.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] addnote noteLine: [OldInBox.md](obsidian://open?vault=test-vault&file=OldInBox.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:47] result: 0
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:47] A Task was being added but was already in file:  6a0889088f08c4b80a059955 SubTasks don't work
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:48] === OldInBox.md Array(25) Completed adding task(s).
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:48] Processing File:  Folder 2/AWholeNewFileName.md
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:48] resultLine: - [ ] This one task
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:48] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%202\/AWholeNewFileName.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:48] addnote noteLine: [AWholeNewFileName.md](obsidian://open?vault=FAFO&file=AWholeNewFileName.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:48] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:48] addnote noteLine:   ---          This one note.
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:48] result: -1
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:48] addnote noteLine: And an aditional one
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:48] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:48] A Task was being added but was already in file:  6a0c64431973783933510f28 This one task
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:48] resultLine: - [ ] Do we have a parsing problem, or a reset problem?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:48] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%202\/AWholeNewFileName.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:48] addnote noteLine: [AWholeNewFileName.md](obsidian://open?vault=FAFO&file=AWholeNewFileName.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:48] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:48] A Task was being added but was already in file:  6a0c68291973783933510f8a Do we have a parsing problem, or a reset problem?
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:48] resultLine: - [ ] Which has a task
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:48] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%202\/AWholeNewFileName.md\)/giu
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:48] addnote noteLine: [AWholeNewFileName.md](obsidian://open?vault=FAFO&file=AWholeNewFileName.md)
+  [10s] [TickTickSync][debug]%s: [2026-05-26-10:04:48] result: -1
+  [10s] [TickTickSync][warn]%s: [2026-05-26-10:04:48] A Task was being added but was already in file:  6a0dd3c42df91c501029fec8 Which has a task
+  Test task found in Dexie after 30s
+
+--- Dexie Check ---
+  dbOk: true
+  lastFullSync: 1779806638105
+  lastDeltaSync: (none)
+  taskCount: 101
+  testTasks found: 1
+  testTasks: [{"id":"8a8be7a9e275b0e1adbae582","title":"E2E-20260526T150434[EverythingElse/xyzzy.md](obsidian://open?vault=test-vault&file=EverythingElse/xyzzy.md)"}]
+
+=== Sync Logs (615) ===
+  [TickTickSync][debug]%s: [2026-05-26-10:04:48] Processing File:  Folder 2/AWholeNewFileName.md
+  [TickTickSync][debug]%s: [2026-05-26-10:04:48] resultLine: - [ ] This one task
+  [TickTickSync][debug]%s: [2026-05-26-10:04:48] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%202\/AWholeNewFileName.md\)/giu
+  [TickTickSync][debug]%s: [2026-05-26-10:04:48] addnote noteLine: [AWholeNewFileName.md](obsidian://open?vault=FAFO&file=AWholeNewFileName.md)
+  [TickTickSync][debug]%s: [2026-05-26-10:04:48] result: -1
+  [TickTickSync][debug]%s: [2026-05-26-10:04:48] addnote noteLine:   ---          This one note.
+  [TickTickSync][debug]%s: [2026-05-26-10:04:48] result: -1
+  [TickTickSync][debug]%s: [2026-05-26-10:04:48] addnote noteLine: And an aditional one
+  [TickTickSync][debug]%s: [2026-05-26-10:04:48] result: -1
+  [TickTickSync][warn]%s: [2026-05-26-10:04:48] A Task was being added but was already in file:  6a0c64431973783933510f28 This one task
+  [TickTickSync][debug]%s: [2026-05-26-10:04:48] resultLine: - [ ] Do we have a parsing problem, or a reset problem?
+  [TickTickSync][debug]%s: [2026-05-26-10:04:48] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%202\/AWholeNewFileName.md\)/giu
+  [TickTickSync][debug]%s: [2026-05-26-10:04:48] addnote noteLine: [AWholeNewFileName.md](obsidian://open?vault=FAFO&file=AWholeNewFileName.md)
+  [TickTickSync][debug]%s: [2026-05-26-10:04:48] result: -1
+  [TickTickSync][warn]%s: [2026-05-26-10:04:48] A Task was being added but was already in file:  6a0c68291973783933510f8a Do we have a parsing problem, or a reset problem?
+  [TickTickSync][debug]%s: [2026-05-26-10:04:48] resultLine: - [ ] Which has a task
+  [TickTickSync][debug]%s: [2026-05-26-10:04:48] linkRegex: /\[.*\]\(obsidian:\/\/open\?vault=.*&file=Folder%202\/AWholeNewFileName.md\)/giu
+  [TickTickSync][debug]%s: [2026-05-26-10:04:48] addnote noteLine: [AWholeNewFileName.md](obsidian://open?vault=FAFO&file=AWholeNewFileName.md)
+  [TickTickSync][debug]%s: [2026-05-26-10:04:48] result: -1
+  [TickTickSync][warn]%s: [2026-05-26-10:04:48] A Task was being added but was already in file:  6a0dd3c42df91c501029fec8 Which has a task
+
+=== PASS ===
+
+Cleaning up test task...
+[DELETE TASK] OK
+
+=== TickTickSync E2E — All 12 Use Cases === 2026-05-30T14:40:53.939Z
+
+[INIT] Login...
+[API] Login OK: inboxId=inbox122979062
+[INIT] Inbox: 6a0889088f08c4b80a0598f8
+[API] deleteTask OK: 0672953330d2bb931a951153
+[API] deleteTask OK: 2337dc3e83cf92c5511b0599
+[API] deleteTask OK: 42687e623cfb0c98012eb4a7
+[API] deleteTask OK: 0d16342485ba404b71a1173e
+[API] deleteTask OK: 0019240204efb97372ddaeb8
+[API] deleteTask OK: 67fd2e54faa0fe26047761fb
+[API] deleteTask OK: b104afa26efeb4b0d518b73e
+[API] deleteTask OK: 4fe992982b77b801f7b7b76f
+[API] deleteTask OK: bfbd827b99d55821a06906a7
+[CLEANUP] Removed 9 stale tasks
+[CONFIG] data.json written
+[BUILD] Building plugin...
+[BUILD] Deployed to E:\otherDev\test-vault\.obsidian\plugins\tickticksync
+[INIT] Launching Obsidian...
+[CLEAN] IndexedDB cleared
+[OBS] Launched PID: 12992
+[OBS] Waiting for page... 0s
+[INIT] Page: Test Plan - TickTickSync - Obsidian 1.12.7
+[CDP] Console monitoring enabled
+[INIT] Waiting for plugin...
+
+=== TickTickSync E2E — All 12 Use Cases === 2026-05-30T14:42:14.699Z
+
+[INIT] Login...
+[API] Login OK: inboxId=inbox122979062
+[INIT] Inbox: 6a0889088f08c4b80a0598f8
+[CONFIG] data.json written
+[BUILD] Building plugin...
+[BUILD] Deployed to E:\otherDev\test-vault\.obsidian\plugins\tickticksync
+[INIT] Launching Obsidian...
+[CLEAN] IndexedDB cleared
+[OBS] Launched PID: 31144
+[OBS] Waiting for page... 0s
+[INIT] Page: Test Plan - TickTickSync - Obsidian 1.12.7
+[CDP] Console monitoring enabled
+[INIT] Waiting for plugin...
+FATAL: Unexpected server response: 500
+
+=== TickTickSync E2E — All 12 Use Cases === 2026-05-30T14:42:42.826Z
+
+[INIT] Login...
+[API] Login OK: inboxId=inbox122979062
+[INIT] Inbox: 6a0889088f08c4b80a0598f8
+[CONFIG] data.json written
+[BUILD] Building plugin...
+[BUILD] Deployed to E:\otherDev\test-vault\.obsidian\plugins\tickticksync
+[INIT] Launching Obsidian...
+[CLEAN] IndexedDB cleared
+[OBS] Launched PID: 6568
+[OBS] Waiting for page... 0s
+[INIT] Page: Orphan File - test-vault - Obsidian 1.12.7
+[CDP] Console monitoring enabled
+[INIT] Waiting for plugin...
+[SETUP] Plugin ready, tasks=91 lastFullSync=1780152055996
+
+--- TEST 1a: Add TT task (default folder) ---
+FATAL: CDP timeout: Runtime.evaluate
+
+=== TickTickSync E2E — All 12 Use Cases === 2026-05-30T14:44:04.260Z
+
+[INIT] Login...
+[API] Login OK: inboxId=inbox122979062
+[INIT] Inbox: 6a0889088f08c4b80a0598f8
+[API] deleteTask OK: 14012b18cc6a933628c69457
+[CLEANUP] Removed 1 stale tasks
+[CONFIG] data.json written
+[BUILD] Building plugin...
+[BUILD] Deployed to E:\otherDev\test-vault\.obsidian\plugins\tickticksync
+[INIT] Launching Obsidian...
+[CLEAN] IndexedDB cleared
+[OBS] Launched PID: 37636
+[OBS] Waiting for page... 0s
+[INIT] Page: Orphan File - test-vault - Obsidian 1.12.7
+[CDP] Console monitoring enabled
+[INIT] Waiting for plugin...
+[SETUP] Plugin ready, tasks=91 lastFullSync=1780152245645
+
+--- TEST 1a: Add TT task (default folder) ---
+FATAL: CDP timeout: Runtime.evaluate
+
+=== TickTickSync E2E — All 12 Use Cases === 2026-05-30T14:57:19.913Z
+
+[INIT] Login...
+[API] Login OK: inboxId=inbox122979062
+[INIT] Inbox: 6a0889088f08c4b80a0598f8
+[API] deleteTask OK: e77d5f16b160226a8f627945
+[CLEANUP] Removed 1 stale tasks
+[CONFIG] data.json written
+[BUILD] Building plugin...
+[BUILD] Deployed to E:\otherDev\test-vault\.obsidian\plugins\tickticksync
+[INIT] Launching Obsidian...
+[CLEAN] IndexedDB cleared
+[OBS] Launched PID: 11668
+[OBS] Waiting for page... 0s
+[INIT] Page: Orphan File - test-vault - Obsidian 1.12.7
+[CDP] Console monitoring enabled
+[INIT] Waiting for plugin...
+[SETUP] Plugin ready, tasks=91 lastFullSync=1780153041305
+
+--- TEST 1a: Add TT task (default folder) ---
+FATAL: CDP timeout: Runtime.evaluate
+
+=== TickTickSync E2E — All 12 Use Cases === 2026-05-30T15:00:35.700Z
+
+[INIT] Login...
+[API] Login OK: inboxId=inbox122979062
+[INIT] Inbox: 6a0889088f08c4b80a0598f8
+[API] deleteTask OK: 2a685f0044803bf370e9ec45
+[CLEANUP] Removed 1 stale tasks
+[CONFIG] data.json written
+[BUILD] Building plugin...
+[BUILD] Deployed to E:\otherDev\test-vault\.obsidian\plugins\tickticksync
+[INIT] Launching Obsidian...
+[CLEAN] IndexedDB cleared
+[OBS] Launched PID: 44328
+[OBS] Waiting for page... 0s
+[INIT] Page: Orphan File - test-vault - Obsidian 1.12.7
+[CDP] Connected + console monitoring enabled
+[INIT] Waiting for plugin...
+[SETUP] Plugin ready, tasks=91 lastFullSync=1780153237104
+
+--- TEST 1a: Add TT task (default folder) ---
+FATAL: CDP timeout: Runtime.evaluate
+
+=== TickTickSync E2E — All 12 Use Cases === 2026-05-30T15:03:12.621Z
+
+[API] Login OK: inboxId=inbox122979062
+[INIT] Inbox: 6a0889088f08c4b80a0598f8
+[API] deleteTask OK: c7d2cf06e349a073c73e04ef
+[CLEANUP] Removed 1 stale tasks
+[CONFIG] data.json written
+[BUILD] Building plugin...
+[BUILD] Deployed to E:\otherDev\test-vault\.obsidian\plugins\tickticksync
+[INIT] Launching Obsidian...
+[CLEAN] IndexedDB cleared
+[OBS] Launched PID: 33380
+[OBS] Waiting for page... 0s
+[INIT] Page: Orphan File - test-vault - Obsidian 1.12.7
+[CDP] Connected + console monitoring enabled
+[INIT] Waiting for plugin...
+[SETUP] Plugin ready, tasks=91 lastFullSync=1780153394022
+
+--- TEST 1a: Add TT task (default folder) ---
+
+  [PASS] 1a. Add TT -> OBS (default folder): found in Dexie (10.1s), file=EverythingElse/xyzzy.md
+
+--- TEST 1b: Add TT task (no default folder) ---
+
+  [FAIL] 1b. Add TT -> OBS (no default folder): {"dbOk":true,"meta":{"lastFullSync":1780153394024,"lastDeltaSync":0,"deviceId":"c83359bc-d3bf-4656-a434-862370630ae5","schemaVersion":2,"deviceLabel":"Queeg","key":"sync"},"taskCount":92,"testTasks":[],"found":0}
+
+--- TEST 2: Add task from OBS ---
+
+  [FAIL] 2. Add task from OBS -> TT: not found: {"ok":true,"result":{"id":"dde4be57e8d8585078ac0ca0","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-7696581394432,"title":"E2E-20260530T150409-OBSAdd","content":"created from obsidian","desc":"","timeZone":"America/Chicago","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-05-30T15:04:09.196+0000","etag":"kfrt97y0","deleted":0,"createdTime":"2026-05-30T15:04:10.043+0000","creator":122979062,"tags":[],"childIds":[],"kind":"TEXT","dateHolder":{"cancelled_date":null,"createdTime":null,"completedTime":null,"dueDate":null,"scheduled_date":null,"startDate":null,"isAllDay":true}}}
+
+--- TEST 3: Update task in TT ---
+
+  [PASS] 3. Update task in TT: updated title in Dexie (2.0s)
+
+--- TEST 4: Update task in OBS ---
+
+  [FAIL] 4. Update task in OBS -> TT: {"ok":true,"result":{"id":"0ab66ab8d916ac0c69aaafd8","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-7696581394433,"title":"E2E-20260530T150444-OBSUpd-OBS","content":"","desc":"","timeZone":"America/New_York","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-05-30T15:04:46.980+0000","etag":"jssdne6f","deleted":0,"createdTime":"2026-05-30T15:04:45.744+0000","creator":122979062,"childIds":[],"kind":"TEXT"}}
+
+--- TEST 5: Delete task in OBS ---
+
+  [FAIL] 5. Delete task in OBS -> TT: {"ok":true,"result":{"id2etag":{},"id2error":{}}}
+
+--- TEST 6: Delete task in TT ---
+[API] deleteTask OK: 08ba5a604006fb57e83ae81d
+
+  [FAIL] 6. Delete task in TT: still active in Dexie
+
+--- TEST 7: Close task in TT ---
+[API] closeTask WARN: "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>404 Not Found - TickTick</title>\n    \n<meta charset=\"utf-8\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\">\n<meta n
+
+  [FAIL] 7. Close task in TT: expected 2 got 0
+
+--- TEST 8: Close task in OBS ---
+
+  [FAIL] 8. Close task in OBS -> TT: {"ok":true,"result":{"id2etag":{"1938d737b274b4eee0393dc8":"20k4jsa6"},"id2error":{}}}
+
+--- TEST 9: Move task in TT ---
+
+  [FAIL] 9. Move task in TT: expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+
+--- TEST 10: Move task in OBS ---
+
+  [FAIL] 10. Move task in OBS -> TT: expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+
+--- TEST 11: Move child in TT ---
+
+  [FAIL] 11. Move child in TT: expected 30d15600b1d0a2d046633ad1 got 58a419f2101af64ebeeee4bf
+
+--- TEST 12: Move child in OBS ---
+
+  [PASS] 12. Move child in OBS -> TT: parentId=90f6c37e6cdc1df37aff6fd4 (0.0s)
+
+[CLEANUP] Removing test tasks...
+[API] deleteTask OK: cad2e62de1e73dc2789097fd
+[API] deleteTask OK: 89a40b351a5d433dd781969e
+[API] deleteTask OK: dde4be57e8d8585078ac0ca0
+[API] deleteTask OK: fee25adef0b703c84732d17f
+[API] deleteTask OK: 0ab66ab8d916ac0c69aaafd8
+[API] deleteTask OK: 025cb10160e6d7995dfa2d17
+[API] deleteTask OK: 1938d737b274b4eee0393dc8
+[API] deleteTask OK: a0841371a152b50aec6169c0
+[API] deleteTask OK: 980d0f1edfd04d5342874503
+[API] deleteTask OK: 58a419f2101af64ebeeee4bf
+[API] deleteTask OK: 30d15600b1d0a2d046633ad1
+[API] deleteTask OK: c105c3aa2a4461009a185b6a
+[API] deleteTask OK: 90f6c37e6cdc1df37aff6fd4
+[API] deleteTask OK: e7c63b905d1c6e306f9b8e1a
+
+========================================
+  RESULTS: 3/13 passed
+========================================
+  PASS | 1a. Add TT -> OBS (default folder) | found in Dexie (10.1s), file=EverythingElse/xyzzy.md
+  FAIL | 1b. Add TT -> OBS (no default folder) | {"dbOk":true,"meta":{"lastFullSync":1780153394024,"lastDeltaSync":0,"deviceId":"c83359bc-d3bf-4656-a434-862370630ae5","schemaVersion":2,"deviceLabel":"Queeg","key":"sync"},"taskCount":92,"testTasks":[],"found":0}
+  FAIL | 2. Add task from OBS -> TT | not found: {"ok":true,"result":{"id":"dde4be57e8d8585078ac0ca0","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-7696581394432,"title":"E2E-20260530T150409-OBSAdd","content":"created from obsidian","desc":"","timeZone":"America/Chicago","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-05-30T15:04:09.196+0000","etag":"kfrt97y0","deleted":0,"createdTime":"2026-05-30T15:04:10.043+0000","creator":122979062,"tags":[],"childIds":[],"kind":"TEXT","dateHolder":{"cancelled_date":null,"createdTime":null,"completedTime":null,"dueDate":null,"scheduled_date":null,"startDate":null,"isAllDay":true}}}
+  PASS | 3. Update task in TT | updated title in Dexie (2.0s)
+  FAIL | 4. Update task in OBS -> TT | {"ok":true,"result":{"id":"0ab66ab8d916ac0c69aaafd8","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-7696581394433,"title":"E2E-20260530T150444-OBSUpd-OBS","content":"","desc":"","timeZone":"America/New_York","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-05-30T15:04:46.980+0000","etag":"jssdne6f","deleted":0,"createdTime":"2026-05-30T15:04:45.744+0000","creator":122979062,"childIds":[],"kind":"TEXT"}}
+  FAIL | 5. Delete task in OBS -> TT | {"ok":true,"result":{"id2etag":{},"id2error":{}}}
+  FAIL | 6. Delete task in TT | still active in Dexie
+  FAIL | 7. Close task in TT | expected 2 got 0
+  FAIL | 8. Close task in OBS -> TT | {"ok":true,"result":{"id2etag":{"1938d737b274b4eee0393dc8":"20k4jsa6"},"id2error":{}}}
+  FAIL | 9. Move task in TT | expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+  FAIL | 10. Move task in OBS -> TT | expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+  FAIL | 11. Move child in TT | expected 30d15600b1d0a2d046633ad1 got 58a419f2101af64ebeeee4bf
+  PASS | 12. Move child in OBS -> TT | parentId=90f6c37e6cdc1df37aff6fd4 (0.0s)
+========================================
+
+
+Done. SOME FAILED
+
+=== TickTickSync E2E — All 12 Use Cases === 2026-05-30T15:09:57.098Z
+
+[API] Login OK: inboxId=inbox122979062
+[INIT] Inbox: 6a0889088f08c4b80a0598f8
+[CONFIG] data.json written
+[BUILD] Building plugin...
+[BUILD] Deployed to E:\otherDev\test-vault\.obsidian\plugins\tickticksync
+[INIT] Launching Obsidian...
+[CLEAN] IndexedDB cleared
+[OBS] Launched PID: 4800
+[OBS] Waiting for page... 0s
+[INIT] Page: Orphan File - test-vault - Obsidian 1.12.7
+[CDP] Connected + console monitoring enabled
+[INIT] Waiting for plugin...
+[SETUP] Plugin ready, tasks=13 lastFullSync=1780153625630
+
+--- TEST 1a: Add TT task (default folder) ---
+
+  [PASS] 1a. Add TT -> OBS (default folder): found in Dexie (2.0s), file=EverythingElse/xyzzy.md
+
+--- TEST 1b: Add TT task (no default folder) ---
+
+  [PASS] 1b. Add TT -> OBS (no default folder): found in Dexie (10.1s)
+
+--- TEST 2: Add task from OBS ---
+
+  [FAIL] 2. Add task from OBS -> TT: not found: {"ok":true,"result":{"id":"8d4824ecb43608f775a6c6cc","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-21990232555520,"title":"E2E-20260530T151013-OBSAdd","content":"created from obsidian","desc":"","timeZone":"America/Chicago","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-05-30T15:10:13.000+0000","etag":"qvcbhq7s","deleted":0,"createdTime":"2026-05-30T15:10:13.850+0000","creator":122979062,"tags":[],"childIds":[],"kind":"TEXT","dateHolder":{"cancelled_date":null,"createdTime":null,"completedTime":null,"dueDate":null,"scheduled_date":null,"startDate":null,"isAllDay":true}}}
+
+--- TEST 3: Update task in TT ---
+
+  [FAIL] 3. Update task in TT: {"dbOk":true,"meta":{"lastFullSync":1780153867738,"lastDeltaSync":1780153625630,"deviceId":"c83359bc-d3bf-4656-a434-862370630ae5","schemaVersion":2,"deviceLabel":"Queeg","key":"sync"},"taskCount":107,"testTasks":[],"found":0}
+
+--- TEST 4: Update task in OBS ---
+
+  [FAIL] 4. Update task in OBS -> TT: {"ok":true,"result":{"id":"74c8bd492a1980c5c4c1af33","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-21990232555521,"title":"E2E-20260530T151147-OBSUpd-OBS","content":"","desc":"","timeZone":"America/New_York","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-05-30T15:11:49.396+0000","etag":"uml4i9uw","deleted":0,"createdTime":"2026-05-30T15:11:48.165+0000","creator":122979062,"childIds":[],"kind":"TEXT"}}
+
+--- TEST 5: Delete task in OBS ---
+
+  [FAIL] 5. Delete task in OBS -> TT: {"ok":true,"result":{"id2etag":{},"id2error":{}}}
+
+--- TEST 6: Delete task in TT ---
+[API] deleteTask OK: e2122db14b06d6853e0446fa
+
+  [FAIL] 6. Delete task in TT: still active in Dexie
+
+--- TEST 7: Close task in TT ---
+[API] closeTask WARN: "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>404 Not Found - TickTick</title>\n    \n<meta charset=\"utf-8\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\">\n<meta n
+
+  [FAIL] 7. Close task in TT: expected 2 got 0
+
+--- TEST 8: Close task in OBS ---
+
+  [FAIL] 8. Close task in OBS -> TT: {"ok":true,"result":{"id2etag":{"c082ffe45266221ab688c88b":"49nbp2yx"},"id2error":{}}}
+
+--- TEST 9: Move task in TT ---
+
+  [FAIL] 9. Move task in TT: expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+
+--- TEST 10: Move task in OBS ---
+
+  [FAIL] 10. Move task in OBS -> TT: expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+
+--- TEST 11: Move child in TT ---
+
+  [FAIL] 11. Move child in TT: expected 40b742bf52a546dd59ae9c65 got 315caf838bf66b9c75791ed5
+
+--- TEST 12: Move child in OBS ---
+
+  [PASS] 12. Move child in OBS -> TT: parentId=b1089978d6490e2e2ce329bd (0.0s)
+
+[CLEANUP] Removing test tasks...
+[API] deleteTask OK: 8a672bcf03146af1f76e8124
+[API] deleteTask OK: 242a674035df76bd7baf7511
+[API] deleteTask OK: 8d4824ecb43608f775a6c6cc
+[API] deleteTask OK: b984ba1cc4db5fd4dbfa810d
+[API] deleteTask OK: 74c8bd492a1980c5c4c1af33
+[API] deleteTask OK: 4c0ea3169168ee47e8c50d7f
+[API] deleteTask OK: c082ffe45266221ab688c88b
+[API] deleteTask OK: 1cc16e1b2cba42a5fc06c3bc
+[API] deleteTask OK: 1d5051be68cf2dd7af033637
+[API] deleteTask OK: 315caf838bf66b9c75791ed5
+[API] deleteTask OK: 40b742bf52a546dd59ae9c65
+[API] deleteTask OK: e9f530810e582e1d106ed57a
+[API] deleteTask OK: b1089978d6490e2e2ce329bd
+[API] deleteTask OK: 7e36b622694c0955e2a5438e
+
+========================================
+  RESULTS: 3/13 passed
+========================================
+  PASS | 1a. Add TT -> OBS (default folder) | found in Dexie (2.0s), file=EverythingElse/xyzzy.md
+  PASS | 1b. Add TT -> OBS (no default folder) | found in Dexie (10.1s)
+  FAIL | 2. Add task from OBS -> TT | not found: {"ok":true,"result":{"id":"8d4824ecb43608f775a6c6cc","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-21990232555520,"title":"E2E-20260530T151013-OBSAdd","content":"created from obsidian","desc":"","timeZone":"America/Chicago","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-05-30T15:10:13.000+0000","etag":"qvcbhq7s","deleted":0,"createdTime":"2026-05-30T15:10:13.850+0000","creator":122979062,"tags":[],"childIds":[],"kind":"TEXT","dateHolder":{"cancelled_date":null,"createdTime":null,"completedTime":null,"dueDate":null,"scheduled_date":null,"startDate":null,"isAllDay":true}}}
+  FAIL | 3. Update task in TT | {"dbOk":true,"meta":{"lastFullSync":1780153867738,"lastDeltaSync":1780153625630,"deviceId":"c83359bc-d3bf-4656-a434-862370630ae5","schemaVersion":2,"deviceLabel":"Queeg","key":"sync"},"taskCount":107,"testTasks":[],"found":0}
+  FAIL | 4. Update task in OBS -> TT | {"ok":true,"result":{"id":"74c8bd492a1980c5c4c1af33","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-21990232555521,"title":"E2E-20260530T151147-OBSUpd-OBS","content":"","desc":"","timeZone":"America/New_York","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-05-30T15:11:49.396+0000","etag":"uml4i9uw","deleted":0,"createdTime":"2026-05-30T15:11:48.165+0000","creator":122979062,"childIds":[],"kind":"TEXT"}}
+  FAIL | 5. Delete task in OBS -> TT | {"ok":true,"result":{"id2etag":{},"id2error":{}}}
+  FAIL | 6. Delete task in TT | still active in Dexie
+  FAIL | 7. Close task in TT | expected 2 got 0
+  FAIL | 8. Close task in OBS -> TT | {"ok":true,"result":{"id2etag":{"c082ffe45266221ab688c88b":"49nbp2yx"},"id2error":{}}}
+  FAIL | 9. Move task in TT | expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+  FAIL | 10. Move task in OBS -> TT | expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+  FAIL | 11. Move child in TT | expected 40b742bf52a546dd59ae9c65 got 315caf838bf66b9c75791ed5
+  PASS | 12. Move child in OBS -> TT | parentId=b1089978d6490e2e2ce329bd (0.0s)
+========================================
+
+
+Done. SOME FAILED
+
+=== TickTickSync E2E — All 12 Use Cases === 2026-06-01T16:46:07.329Z
+
+[API] Login OK: inboxId=inbox122979062
+[INIT] Inbox: 6a0889088f08c4b80a0598f8
+[CONFIG] data.json written
+[BUILD] Building plugin...
+[BUILD] Deployed to E:\otherDev\test-vault\.obsidian\plugins\tickticksync
+[INIT] Launching Obsidian...
+[CLEAN] IndexedDB cleared
+[OBS] Launched PID: 40004
+[OBS] Waiting for page... 0s
+[INIT] Page: Life - Obsidian 1.12.7
+[CDP] Connected + console monitoring enabled
+[INIT] Waiting for plugin...
+
+=== TickTickSync E2E — All 12 Use Cases === 2026-06-01T16:47:44.537Z
+
+[API] Login OK: inboxId=inbox122979062
+[INIT] Inbox: 6a0889088f08c4b80a0598f8
+[CONFIG] data.json written
+[BUILD] Building plugin...
+[BUILD] Deployed to E:\otherDev\test-vault\.obsidian\plugins\tickticksync
+[INIT] Launching Obsidian...
+[CLEAN] IndexedDB cleared
+[OBS] Launched PID: 40144
+[OBS] Waiting for page... 0s
+[INIT] Page: AWholeNewFileName - test-vault - Obsidian 1.12.7
+[CDP] Connected + console monitoring enabled
+[INIT] Waiting for plugin...
+[SETUP] Plugin ready, tasks=88 lastFullSync=1780332390860
+
+--- TEST 1a: Add TT task (default folder) ---
+
+  [PASS] 1a. Add TT -> OBS (default folder): found in Dexie (8.0s), file=?
+
+--- TEST 1b: Add TT task (no default folder) ---
+[CDP] evaluate exception: SyntaxError: Invalid left-hand side in assignment
+
+  [PASS] 1b. Add TT -> OBS (no default folder): found in Dexie (12.1s)
+
+--- TEST 2: Add task from OBS ---
+
+  [FAIL] 2. Add task from OBS -> TT: not found: {"ok":true,"result":{"id":"bfb0d6233299d1fea1b8b36d","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-3298534883328,"title":"E2E-20260601T164811-OBSAdd","content":"created from obsidian","desc":"","timeZone":"America/Chicago","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-06-01T16:48:11.060+0000","etag":"d8i9iurq","deleted":0,"createdTime":"2026-06-01T16:48:12.001+0000","creator":122979062,"tags":[],"childIds":[],"kind":"TEXT","dateHolder":{"cancelled_date":null,"createdTime":null,"completedTime":null,"dueDate":null,"scheduled_date":null,"startDate":null,"isAllDay":true}}}
+
+--- TEST 3: Update task in TT ---
+
+  [PASS] 3. Update task in TT: updated title in Dexie (2.0s)
+
+--- TEST 4: Update task in OBS ---
+
+  [FAIL] 4. Update task in OBS -> TT: {"ok":true,"result":{"id":"7736004790ed3d06defa4917","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-3298534883329,"title":"E2E-20260601T164847-OBSUpd-OBS","content":"","desc":"","timeZone":"America/New_York","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-06-01T16:48:49.261+0000","etag":"4aihwz5n","deleted":0,"createdTime":"2026-06-01T16:48:48.125+0000","creator":122979062,"childIds":[],"kind":"TEXT"}}
+
+--- TEST 5: Delete task in OBS ---
+
+  [FAIL] 5. Delete task in OBS -> TT: {"ok":true,"result":{"id2etag":{},"id2error":{}}}
+
+--- TEST 6: Delete task in TT ---
+[API] deleteTask OK: 0c85a96bf50c0d05043ce48d
+
+  [FAIL] 6. Delete task in TT: still active in Dexie
+
+--- TEST 7: Close task in TT ---
+[API] closeTask WARN: "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>404 Not Found - TickTick</title>\n    \n<meta charset=\"utf-8\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\">\n<meta n
+
+  [FAIL] 7. Close task in TT: expected 2 got 0
+
+--- TEST 8: Close task in OBS ---
+
+  [FAIL] 8. Close task in OBS -> TT: {"ok":true,"result":{"id2etag":{"1a346fa2043541b5a6d2538b":"5kbgdxd9"},"id2error":{}}}
+
+--- TEST 9: Move task in TT ---
+
+  [FAIL] 9. Move task in TT: expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+
+--- TEST 10: Move task in OBS ---
+
+  [FAIL] 10. Move task in OBS -> TT: expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+
+--- TEST 11: Move child in TT ---
+
+  [FAIL] 11. Move child in TT: expected 8f8b486b6ca7b85202dd4d4b got 1c0cda6c4d6a607aa579141a
+
+--- TEST 12: Move child in OBS ---
+
+  [PASS] 12. Move child in OBS -> TT: parentId=8c94168d5616f7906a1bccef (0.0s)
+
+[CLEANUP] Removing test tasks...
+[API] deleteTask OK: d12aabf8f10b364362bddc47
+[API] deleteTask OK: 9642211a1897438265170d28
+[API] deleteTask OK: bfb0d6233299d1fea1b8b36d
+[API] deleteTask OK: 6353236f3cf29d994600d57f
+[API] deleteTask OK: 7736004790ed3d06defa4917
+[API] deleteTask OK: 02aa844ca63e6d9aa9ad31c8
+[API] deleteTask OK: 1a346fa2043541b5a6d2538b
+[API] deleteTask OK: 85db6136f19bc78c9a9e1073
+[API] deleteTask OK: c1eb7552de741025f4a28eef
+[API] deleteTask OK: 1c0cda6c4d6a607aa579141a
+[API] deleteTask OK: 8f8b486b6ca7b85202dd4d4b
+[API] deleteTask OK: f51f0650693f6ec496ccbb49
+[API] deleteTask OK: 8c94168d5616f7906a1bccef
+[API] deleteTask OK: 18b7790651f0cddacdfd4f7b
+
+========================================
+  RESULTS: 4/13 passed
+========================================
+  PASS | 1a. Add TT -> OBS (default folder) | found in Dexie (8.0s), file=?
+  PASS | 1b. Add TT -> OBS (no default folder) | found in Dexie (12.1s)
+  FAIL | 2. Add task from OBS -> TT | not found: {"ok":true,"result":{"id":"bfb0d6233299d1fea1b8b36d","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-3298534883328,"title":"E2E-20260601T164811-OBSAdd","content":"created from obsidian","desc":"","timeZone":"America/Chicago","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-06-01T16:48:11.060+0000","etag":"d8i9iurq","deleted":0,"createdTime":"2026-06-01T16:48:12.001+0000","creator":122979062,"tags":[],"childIds":[],"kind":"TEXT","dateHolder":{"cancelled_date":null,"createdTime":null,"completedTime":null,"dueDate":null,"scheduled_date":null,"startDate":null,"isAllDay":true}}}
+  PASS | 3. Update task in TT | updated title in Dexie (2.0s)
+  FAIL | 4. Update task in OBS -> TT | {"ok":true,"result":{"id":"7736004790ed3d06defa4917","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-3298534883329,"title":"E2E-20260601T164847-OBSUpd-OBS","content":"","desc":"","timeZone":"America/New_York","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-06-01T16:48:49.261+0000","etag":"4aihwz5n","deleted":0,"createdTime":"2026-06-01T16:48:48.125+0000","creator":122979062,"childIds":[],"kind":"TEXT"}}
+  FAIL | 5. Delete task in OBS -> TT | {"ok":true,"result":{"id2etag":{},"id2error":{}}}
+  FAIL | 6. Delete task in TT | still active in Dexie
+  FAIL | 7. Close task in TT | expected 2 got 0
+  FAIL | 8. Close task in OBS -> TT | {"ok":true,"result":{"id2etag":{"1a346fa2043541b5a6d2538b":"5kbgdxd9"},"id2error":{}}}
+  FAIL | 9. Move task in TT | expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+  FAIL | 10. Move task in OBS -> TT | expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+  FAIL | 11. Move child in TT | expected 8f8b486b6ca7b85202dd4d4b got 1c0cda6c4d6a607aa579141a
+  PASS | 12. Move child in OBS -> TT | parentId=8c94168d5616f7906a1bccef (0.0s)
+========================================
+
+
+Done. SOME FAILED
+
+=== TickTickSync E2E — All 12 Use Cases === 2026-06-09T15:02:29.924Z
+
+[API] Login OK: inboxId=inbox122979062
+[INIT] Inbox: 6a0889088f08c4b80a0598f8
+[CONFIG] data.json written
+[BUILD] Building plugin...
+[BUILD] Deployed to E:\otherDev\test-vault\.obsidian\plugins\tickticksync
+[INIT] Launching Obsidian...
+[CLEAN] IndexedDB cleared
+[OBS] Launched PID: 50592
+[OBS] Waiting for page... 0s
+[INIT] Page: List 1 - test-vault - Obsidian 1.12.7
+[CDP] Connected + console monitoring enabled
+[INIT] Waiting for plugin...
+[SETUP] Plugin ready, tasks=98 lastFullSync=1781015555543
+
+--- TEST 1a: Add TT task (default folder) ---
+
+  [PASS] 1a. Add TT -> OBS (default folder): found in Dexie (10.1s), file=?
+
+--- TEST 1b: Add TT task (no default folder) ---
+[CDP] evaluate exception: SyntaxError: Invalid left-hand side in assignment
+
+  [PASS] 1b. Add TT -> OBS (no default folder): found in Dexie (20.1s)
+
+--- TEST 2: Add task from OBS ---
+
+  [FAIL] 2. Add task from OBS -> TT: not found: {"ok":true,"result":{"id":"6a5aca74d769ce51c60b525c","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-3298534883336,"title":"E2E-20260609T150306-OBSAdd","content":"created from obsidian","desc":"","timeZone":"America/Chicago","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-06-09T15:03:06.756+0000","etag":"vp5szzs4","deleted":0,"createdTime":"2026-06-09T15:03:07.720+0000","creator":122979062,"tags":[],"childIds":[],"kind":"TEXT","dateHolder":{"cancelled_date":null,"createdTime":null,"completedTime":null,"dueDate":null,"scheduled_date":null,"startDate":null,"isAllDay":true}}}
+
+--- TEST 3: Update task in TT ---
+
+  [PASS] 3. Update task in TT: updated title in Dexie (2.0s)
+
+--- TEST 4: Update task in OBS ---
+
+  [FAIL] 4. Update task in OBS -> TT: {"ok":true,"result":{"id":"288dacd586be470bca99f1e5","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-3298534883337,"title":"E2E-20260609T150342-OBSUpd-OBS","content":"","desc":"","timeZone":"America/New_York","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-06-09T15:03:44.909+0000","etag":"fa6wtspd","deleted":0,"createdTime":"2026-06-09T15:03:43.790+0000","creator":122979062,"childIds":[],"kind":"TEXT"}}
+
+--- TEST 5: Delete task in OBS ---
+
+  [FAIL] 5. Delete task in OBS -> TT: {"ok":true,"result":{"id2etag":{},"id2error":{}}}
+
+--- TEST 6: Delete task in TT ---
+[API] deleteTask OK: bc62f758736c469639af3eee
+
+  [FAIL] 6. Delete task in TT: still active in Dexie
+
+--- TEST 7: Close task in TT ---
+[API] closeTask WARN: "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>404 Not Found - TickTick</title>\n    \n<meta charset=\"utf-8\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\">\n<meta n
+
+  [FAIL] 7. Close task in TT: expected 2 got 0
+
+--- TEST 8: Close task in OBS ---
+
+  [FAIL] 8. Close task in OBS -> TT: {"ok":true,"result":{"id2etag":{"6e533907102c77c0fe5c8e71":"1oibe5h9"},"id2error":{}}}
+
+--- TEST 9: Move task in TT ---
+
+  [FAIL] 9. Move task in TT: expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+
+--- TEST 10: Move task in OBS ---
+
+  [FAIL] 10. Move task in OBS -> TT: expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+
+--- TEST 11: Move child in TT ---
+
+  [FAIL] 11. Move child in TT: expected ba6948a39de068adc35d5f8e got 82a76f45c5d756f2f8750926
+
+--- TEST 12: Move child in OBS ---
+
+  [PASS] 12. Move child in OBS -> TT: parentId=0c5d7ce1b3828f18b2ede797 (0.0s)
+
+[CLEANUP] Removing test tasks...
+[API] deleteTask OK: 6803acdee39e7d97e6b42181
+[API] deleteTask OK: e06e6607ccd2ff8fb7eda9d8
+[API] deleteTask OK: 6a5aca74d769ce51c60b525c
+[API] deleteTask OK: 1230b5936aa445c1e5df71ce
+[API] deleteTask OK: 288dacd586be470bca99f1e5
+[API] deleteTask OK: 35c5faac52edcc1a1be57d06
+[API] deleteTask OK: 6e533907102c77c0fe5c8e71
+[API] deleteTask OK: 80f2418118df1d424870f1e2
+[API] deleteTask OK: b1a0342f38fbedb9e4c135c1
+[API] deleteTask OK: 82a76f45c5d756f2f8750926
+[API] deleteTask OK: ba6948a39de068adc35d5f8e
+[API] deleteTask OK: 9af4d66d73b6a86d4ac97134
+[API] deleteTask OK: 0c5d7ce1b3828f18b2ede797
+[API] deleteTask OK: 3c898aa3a63c4f34f347a185
+
+========================================
+  RESULTS: 4/13 passed
+========================================
+  PASS | 1a. Add TT -> OBS (default folder) | found in Dexie (10.1s), file=?
+  PASS | 1b. Add TT -> OBS (no default folder) | found in Dexie (20.1s)
+  FAIL | 2. Add task from OBS -> TT | not found: {"ok":true,"result":{"id":"6a5aca74d769ce51c60b525c","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-3298534883336,"title":"E2E-20260609T150306-OBSAdd","content":"created from obsidian","desc":"","timeZone":"America/Chicago","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-06-09T15:03:06.756+0000","etag":"vp5szzs4","deleted":0,"createdTime":"2026-06-09T15:03:07.720+0000","creator":122979062,"tags":[],"childIds":[],"kind":"TEXT","dateHolder":{"cancelled_date":null,"createdTime":null,"completedTime":null,"dueDate":null,"scheduled_date":null,"startDate":null,"isAllDay":true}}}
+  PASS | 3. Update task in TT | updated title in Dexie (2.0s)
+  FAIL | 4. Update task in OBS -> TT | {"ok":true,"result":{"id":"288dacd586be470bca99f1e5","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-3298534883337,"title":"E2E-20260609T150342-OBSUpd-OBS","content":"","desc":"","timeZone":"America/New_York","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-06-09T15:03:44.909+0000","etag":"fa6wtspd","deleted":0,"createdTime":"2026-06-09T15:03:43.790+0000","creator":122979062,"childIds":[],"kind":"TEXT"}}
+  FAIL | 5. Delete task in OBS -> TT | {"ok":true,"result":{"id2etag":{},"id2error":{}}}
+  FAIL | 6. Delete task in TT | still active in Dexie
+  FAIL | 7. Close task in TT | expected 2 got 0
+  FAIL | 8. Close task in OBS -> TT | {"ok":true,"result":{"id2etag":{"6e533907102c77c0fe5c8e71":"1oibe5h9"},"id2error":{}}}
+  FAIL | 9. Move task in TT | expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+  FAIL | 10. Move task in OBS -> TT | expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+  FAIL | 11. Move child in TT | expected ba6948a39de068adc35d5f8e got 82a76f45c5d756f2f8750926
+  PASS | 12. Move child in OBS -> TT | parentId=0c5d7ce1b3828f18b2ede797 (0.0s)
+========================================
+
+
+Done. SOME FAILED
+
+=== TickTickSync E2E — All 12 Use Cases === 2026-06-09T15:08:02.252Z
+
+[API] Login OK: inboxId=inbox122979062
+[INIT] Inbox: 6a0889088f08c4b80a0598f8
+[CONFIG] data.json written
+[BUILD] Building plugin...
+[BUILD] Deployed to E:\otherDev\test-vault\.obsidian\plugins\tickticksync
+[INIT] Launching Obsidian...
+[CLEAN] IndexedDB cleared
+[OBS] Launched PID: 7060
+[OBS] Waiting for page... 0s
+[INIT] Page: xyzzy - test-vault - Obsidian 1.12.7
+[CDP] Connected + console monitoring enabled
+[INIT] Waiting for plugin...
+[SETUP] Plugin ready, tasks=102 lastFullSync=1781017553133
+
+--- TEST 1a: Add TT task (default folder) ---
+
+  [PASS] 1a. Add TT -> OBS (default folder): found in Dexie (10.1s), file=?
+
+--- TEST 1b: Add TT task (no default folder) ---
+[CDP] evaluate exception: SyntaxError: Invalid left-hand side in assignment
+
+  [PASS] 1b. Add TT -> OBS (no default folder): found in Dexie (26.1s)
+
+--- TEST 2: Add task from OBS ---
+
+  [FAIL] 2. Add task from OBS -> TT: not found: {"ok":true,"result":{"id":"53fb09566fce42781bb10473","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-4398046511114,"title":"E2E-20260609T150844-OBSAdd","content":"created from obsidian","desc":"","timeZone":"America/Chicago","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-06-09T15:08:44.973+0000","etag":"ln3qopap","deleted":0,"createdTime":"2026-06-09T15:08:45.943+0000","creator":122979062,"tags":[],"childIds":[],"kind":"TEXT","dateHolder":{"cancelled_date":null,"createdTime":null,"completedTime":null,"dueDate":null,"scheduled_date":null,"startDate":null,"isAllDay":true}}}
+
+--- TEST 3: Update task in TT ---
+
+  [FAIL] 3. Update task in TT: {"dbOk":true,"meta":{"lastFullSync":1781017759899,"lastDeltaSync":0,"deviceId":"bcb347a4-22da-409c-aded-f9250bee8e9c","schemaVersion":2,"deviceLabel":"Queeg","key":"sync"},"taskCount":109,"testTasks":[],"found":0}
+
+--- TEST 4: Update task in OBS ---
+
+  [FAIL] 4. Update task in OBS -> TT: {"ok":true,"result":{"id":"7c05ea035b9a5fa55181bc54","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-4398046511115,"title":"E2E-20260609T150959-OBSUpd-OBS","content":"","desc":"","timeZone":"America/New_York","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-06-09T15:10:01.539+0000","etag":"fkfpcinx","deleted":0,"createdTime":"2026-06-09T15:10:00.418+0000","creator":122979062,"childIds":[],"kind":"TEXT"}}
+
+--- TEST 5: Delete task in OBS ---
+
+  [FAIL] 5. Delete task in OBS -> TT: {"ok":true,"result":{"id2etag":{},"id2error":{}}}
+
+--- TEST 6: Delete task in TT ---
+[API] deleteTask OK: 9942a1c76ac9bbd22a8d5fd2
+
+  [FAIL] 6. Delete task in TT: still active in Dexie
+
+--- TEST 7: Close task in TT ---
+[API] closeTask WARN: "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>404 Not Found - TickTick</title>\n    \n<meta charset=\"utf-8\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\">\n<meta n
+
+  [FAIL] 7. Close task in TT: expected 2 got 0
+
+--- TEST 8: Close task in OBS ---
+
+  [FAIL] 8. Close task in OBS -> TT: {"ok":true,"result":{"id2etag":{"12d743e6f64ee9d57c076dec":"bzatcpeg"},"id2error":{}}}
+
+--- TEST 9: Move task in TT ---
+
+  [FAIL] 9. Move task in TT: expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+
+--- TEST 10: Move task in OBS ---
+
+  [FAIL] 10. Move task in OBS -> TT: expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+
+--- TEST 11: Move child in TT ---
+
+  [FAIL] 11. Move child in TT: expected 8f4b7cb75a9fc21f8ec3c77d got 2bcb0bc3aaaecb0fa4f4c40c
+
+--- TEST 12: Move child in OBS ---
+
+  [PASS] 12. Move child in OBS -> TT: parentId=b0e6cbf3b69c08ebc55a9477 (0.0s)
+
+[CLEANUP] Removing test tasks...
+[API] deleteTask OK: e860f6352986d7c352fbc6e9
+[API] deleteTask OK: ae230a8711f6251bc3d0738c
+[API] deleteTask OK: 53fb09566fce42781bb10473
+[API] deleteTask OK: 3dc6cfcc3550569e8ce45e35
+[API] deleteTask OK: 7c05ea035b9a5fa55181bc54
+[API] deleteTask OK: cbd307e0a7b9fda75fe95297
+[API] deleteTask OK: 12d743e6f64ee9d57c076dec
+[API] deleteTask OK: 031d64cdb02f55675c04e60f
+[API] deleteTask OK: 851bea676b37320f98315d25
+[API] deleteTask OK: 2bcb0bc3aaaecb0fa4f4c40c
+[API] deleteTask OK: 8f4b7cb75a9fc21f8ec3c77d
+[API] deleteTask OK: c807691601375400750c13b1
+[API] deleteTask OK: b0e6cbf3b69c08ebc55a9477
+[API] deleteTask OK: b08bb481b39d5312ac697d2a
+
+========================================
+  RESULTS: 3/13 passed
+========================================
+  PASS | 1a. Add TT -> OBS (default folder) | found in Dexie (10.1s), file=?
+  PASS | 1b. Add TT -> OBS (no default folder) | found in Dexie (26.1s)
+  FAIL | 2. Add task from OBS -> TT | not found: {"ok":true,"result":{"id":"53fb09566fce42781bb10473","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-4398046511114,"title":"E2E-20260609T150844-OBSAdd","content":"created from obsidian","desc":"","timeZone":"America/Chicago","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-06-09T15:08:44.973+0000","etag":"ln3qopap","deleted":0,"createdTime":"2026-06-09T15:08:45.943+0000","creator":122979062,"tags":[],"childIds":[],"kind":"TEXT","dateHolder":{"cancelled_date":null,"createdTime":null,"completedTime":null,"dueDate":null,"scheduled_date":null,"startDate":null,"isAllDay":true}}}
+  FAIL | 3. Update task in TT | {"dbOk":true,"meta":{"lastFullSync":1781017759899,"lastDeltaSync":0,"deviceId":"bcb347a4-22da-409c-aded-f9250bee8e9c","schemaVersion":2,"deviceLabel":"Queeg","key":"sync"},"taskCount":109,"testTasks":[],"found":0}
+  FAIL | 4. Update task in OBS -> TT | {"ok":true,"result":{"id":"7c05ea035b9a5fa55181bc54","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-4398046511115,"title":"E2E-20260609T150959-OBSUpd-OBS","content":"","desc":"","timeZone":"America/New_York","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-06-09T15:10:01.539+0000","etag":"fkfpcinx","deleted":0,"createdTime":"2026-06-09T15:10:00.418+0000","creator":122979062,"childIds":[],"kind":"TEXT"}}
+  FAIL | 5. Delete task in OBS -> TT | {"ok":true,"result":{"id2etag":{},"id2error":{}}}
+  FAIL | 6. Delete task in TT | still active in Dexie
+  FAIL | 7. Close task in TT | expected 2 got 0
+  FAIL | 8. Close task in OBS -> TT | {"ok":true,"result":{"id2etag":{"12d743e6f64ee9d57c076dec":"bzatcpeg"},"id2error":{}}}
+  FAIL | 9. Move task in TT | expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+  FAIL | 10. Move task in OBS -> TT | expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+  FAIL | 11. Move child in TT | expected 8f4b7cb75a9fc21f8ec3c77d got 2bcb0bc3aaaecb0fa4f4c40c
+  PASS | 12. Move child in OBS -> TT | parentId=b0e6cbf3b69c08ebc55a9477 (0.0s)
+========================================
+
+
+Done. SOME FAILED
+
+=== TickTickSync E2E — All 12 Use Cases === 2026-06-10T13:52:42.334Z
+
+[API] Login OK: inboxId=inbox122979062
+[INIT] Inbox: 6a0889088f08c4b80a0598f8
+[CONFIG] data.json written
+[BUILD] Building plugin...
+[BUILD] Deployed to E:\otherDev\test-vault\.obsidian\plugins\tickticksync
+[INIT] Launching Obsidian...
+[CLEAN] IndexedDB cleared
+[OBS] Launched PID: 6272
+[OBS] Waiting for page... 0s
+[INIT] Page: test-vault - Obsidian 1.12.7
+[CDP] Connected + console monitoring enabled
+[INIT] Waiting for plugin...
+[SETUP] Plugin ready, tasks=106 lastFullSync=1781097769679
+
+--- TEST 1a: Add TT task (default folder) ---
+
+  [PASS] 1a. Add TT -> OBS (default folder): found in Dexie (12.0s), file=?
+
+--- TEST 1b: Add TT task (no default folder) ---
+[CDP] evaluate exception: SyntaxError: Invalid left-hand side in assignment
+
+  [PASS] 1b. Add TT -> OBS (no default folder): found in Dexie (28.1s)
+
+--- TEST 2: Add task from OBS ---
+
+  [FAIL] 2. Add task from OBS -> TT: not found: {"ok":true,"result":{"id":"8b1217c247f2e46899bdbf66","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-5497558138892,"title":"E2E-20260610T135329-OBSAdd","content":"created from obsidian","desc":"","timeZone":"America/Chicago","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-06-10T13:53:29.380+0000","etag":"6vaxtncc","deleted":0,"createdTime":"2026-06-10T13:53:30.900+0000","creator":122979062,"tags":[],"childIds":[],"kind":"TEXT","dateHolder":{"cancelled_date":null,"createdTime":null,"completedTime":null,"dueDate":null,"scheduled_date":null,"startDate":null,"isAllDay":true}}}
+
+--- TEST 3: Update task in TT ---
+
+  [PASS] 3. Update task in TT: updated title in Dexie (2.0s)
+
+--- TEST 4: Update task in OBS ---
+
+  [FAIL] 4. Update task in OBS -> TT: {"ok":true,"result":{"id":"d57c3429a81247b588f88330","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-5497558138893,"title":"E2E-20260610T135405-OBSUpd-OBS","content":"","desc":"","timeZone":"America/New_York","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-06-10T13:54:07.271+0000","etag":"8gic4ee6","deleted":0,"createdTime":"2026-06-10T13:54:06.723+0000","creator":122979062,"childIds":[],"kind":"TEXT"}}
+
+--- TEST 5: Delete task in OBS ---
+
+  [FAIL] 5. Delete task in OBS -> TT: {"ok":true,"result":{"id2etag":{},"id2error":{}}}
+
+--- TEST 6: Delete task in TT ---
+[API] deleteTask OK: cb2cf1437bb21beed1b0b7d7
+
+  [FAIL] 6. Delete task in TT: still active in Dexie
+
+--- TEST 7: Close task in TT ---
+[API] closeTask WARN: "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>404 Not Found - TickTick</title>\n    \n<meta charset=\"utf-8\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\">\n<meta n
+
+  [FAIL] 7. Close task in TT: expected 2 got 0
+
+--- TEST 8: Close task in OBS ---
+
+  [FAIL] 8. Close task in OBS -> TT: {"ok":true,"result":{"id2etag":{"39ea61d838483630e6fc74ad":"6r5jldee"},"id2error":{}}}
+
+--- TEST 9: Move task in TT ---
+
+  [FAIL] 9. Move task in TT: expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+
+--- TEST 10: Move task in OBS ---
+
+  [FAIL] 10. Move task in OBS -> TT: expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+
+--- TEST 11: Move child in TT ---
+
+  [FAIL] 11. Move child in TT: expected 18e48309b20ac98850bf27ce got df998284d95a596a4b3ba229
+
+--- TEST 12: Move child in OBS ---
+
+  [PASS] 12. Move child in OBS -> TT: parentId=c918a71e8186599988eef319 (0.0s)
+
+[CLEANUP] Removing test tasks...
+[API] deleteTask OK: 0cf931543e81f4b14b90c30d
+[API] deleteTask OK: 2c8cf86ceb7e09b85c8580c9
+[API] deleteTask OK: 8b1217c247f2e46899bdbf66
+[API] deleteTask OK: 1a6f332fcfb34a58182a7d3c
+[API] deleteTask OK: d57c3429a81247b588f88330
+[API] deleteTask OK: 24bf4106fb57b5937ab9c02a
+[API] deleteTask OK: 39ea61d838483630e6fc74ad
+[API] deleteTask OK: b08647c6815eaeade04c3d90
+[API] deleteTask OK: 0d008e065e02d8251f22be51
+[API] deleteTask OK: df998284d95a596a4b3ba229
+[API] deleteTask OK: 18e48309b20ac98850bf27ce
+[API] deleteTask OK: de7dbb4a6413fc83ed26ed04
+[API] deleteTask OK: c918a71e8186599988eef319
+[API] deleteTask OK: f934e86603fd0c4881b0b336
+
+========================================
+  RESULTS: 4/13 passed
+========================================
+  PASS | 1a. Add TT -> OBS (default folder) | found in Dexie (12.0s), file=?
+  PASS | 1b. Add TT -> OBS (no default folder) | found in Dexie (28.1s)
+  FAIL | 2. Add task from OBS -> TT | not found: {"ok":true,"result":{"id":"8b1217c247f2e46899bdbf66","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-5497558138892,"title":"E2E-20260610T135329-OBSAdd","content":"created from obsidian","desc":"","timeZone":"America/Chicago","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-06-10T13:53:29.380+0000","etag":"6vaxtncc","deleted":0,"createdTime":"2026-06-10T13:53:30.900+0000","creator":122979062,"tags":[],"childIds":[],"kind":"TEXT","dateHolder":{"cancelled_date":null,"createdTime":null,"completedTime":null,"dueDate":null,"scheduled_date":null,"startDate":null,"isAllDay":true}}}
+  PASS | 3. Update task in TT | updated title in Dexie (2.0s)
+  FAIL | 4. Update task in OBS -> TT | {"ok":true,"result":{"id":"d57c3429a81247b588f88330","projectId":"6a0889088f08c4b80a0598f8","sortOrder":-5497558138893,"title":"E2E-20260610T135405-OBSUpd-OBS","content":"","desc":"","timeZone":"America/New_York","isFloating":false,"isAllDay":true,"reminder":"","reminders":[],"priority":0,"status":0,"items":[],"progress":0,"modifiedTime":"2026-06-10T13:54:07.271+0000","etag":"8gic4ee6","deleted":0,"createdTime":"2026-06-10T13:54:06.723+0000","creator":122979062,"childIds":[],"kind":"TEXT"}}
+  FAIL | 5. Delete task in OBS -> TT | {"ok":true,"result":{"id2etag":{},"id2error":{}}}
+  FAIL | 6. Delete task in TT | still active in Dexie
+  FAIL | 7. Close task in TT | expected 2 got 0
+  FAIL | 8. Close task in OBS -> TT | {"ok":true,"result":{"id2etag":{"39ea61d838483630e6fc74ad":"6r5jldee"},"id2error":{}}}
+  FAIL | 9. Move task in TT | expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+  FAIL | 10. Move task in OBS -> TT | expected 6a0889088f08c4b80a0598f9 got 6a0889088f08c4b80a0598f8
+  FAIL | 11. Move child in TT | expected 18e48309b20ac98850bf27ce got df998284d95a596a4b3ba229
+  PASS | 12. Move child in OBS -> TT | parentId=c918a71e8186599988eef319 (0.0s)
+========================================
+
+
+Done. SOME FAILED
+[CDP] Connected + console monitoring enabled
+[CDP] Connected + console monitoring enabled
+[CDP] Connected + console monitoring enabled
+[CDP] Connected + console monitoring enabled
+[CDP] Connected + console monitoring enabled
+[CDP] Connected + console monitoring enabled
+[CDP] Connected + console monitoring enabled
