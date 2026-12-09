@@ -129,3 +129,62 @@ describe('TickTickRestAPI.createTask', () => {
 		expect(result.reminders).toEqual([{ id: 'r1', trigger: 'TRIGGER:PT0S' }]);
 	});
 });
+
+describe('TickTickRestAPI.createProject', () => {
+	beforeEach(() => {
+		vi.clearAllMocks();
+	});
+
+	function makeApi(createResult: unknown, lastError?: unknown) {
+		const api = {
+			createProject: vi.fn().mockResolvedValue(createResult),
+			lastError,
+		};
+		const plugin = { dateMan: { addDateHolderToTask: vi.fn() }, saveSettings: vi.fn() };
+		return new TickTickRestAPI({} as never, plugin as never, api as never);
+	}
+
+	it('returns the new project on success', async () => {
+		const rest = makeApi({ id: 'new-id', name: 'New List' });
+
+		const result = await rest.createProject('New List', -1);
+
+		expect(result).toEqual({ id: 'new-id', name: 'New List' });
+	});
+
+	it('throws a TickTickApiError with the quota details when the limit is reached', async () => {
+		const payload = {
+			errorId: 'e0w9rvg4@tw10',
+			errorCode: 'exceed_quota',
+			errorMessage: 'exceed_quota',
+			data: null,
+		};
+		const rest = makeApi(null, {
+			operation: 'Create Project',
+			statusCode: 403,
+			errorMessage: payload,
+		});
+
+		await expect(rest.createProject('New List')).rejects.toMatchObject({
+			name: 'TickTickApiError',
+			code: 'exceed_quota',
+			errorId: 'e0w9rvg4@tw10',
+			statusCode: 403,
+			message: 'exceed_quota',
+		});
+	});
+
+	it('throws a TickTickApiError with a plain server message', async () => {
+		const rest = makeApi(null, {
+			operation: 'Create Project',
+			statusCode: 400,
+			errorMessage: 'invalid project name',
+		});
+
+		await expect(rest.createProject('New List')).rejects.toMatchObject({
+			name: 'TickTickApiError',
+			statusCode: 400,
+			message: 'invalid project name',
+		});
+	});
+});

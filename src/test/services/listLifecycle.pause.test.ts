@@ -23,6 +23,7 @@ vi.mock('@/settings', () => ({
 		archivedListsFolder: 'Archived',
 		keepProjectFolders: true,
 	})),
+	getDefaultFolder: vi.fn(() => 'Tasks'),
 }));
 
 vi.mock('@/db/dexie', () => ({

@@ -3,7 +3,7 @@
  * Extracts event handling logic from main.ts
  */
 
-import { App, Editor, type MarkdownFileInfo, MarkdownView, TFolder } from 'obsidian';
+import { App, Editor, type MarkdownFileInfo, MarkdownView, TFile, TFolder } from 'obsidian';
 import type TickTickSync from '@/main';
 import { getSettings } from '@/settings';
 import log from '@/utils/logger';
@@ -26,6 +26,7 @@ export class EventHandlerService {
 		this.registerClickEvents();
 		this.registerEditorChangeEvents();
 		this.registerFileEvents();
+		this.registerFileMenuEvents();
 		this.registerWorkspaceEvents();
 	}
 
@@ -204,6 +205,61 @@ export class EventHandlerService {
 				}
 			})
 		);
+	}
+
+	/**
+	 * Register the file explorer context menu entries for list actions.
+	 */
+	private registerFileMenuEvents(): void {
+		void this.plugin.listLifecycleService?.refreshFileMenuIndex();
+
+		this.plugin.registerEvent(
+			this.app.workspace.on('file-menu', (menu, file) => {
+				if (!getSettings().token) return;
+				if (!(file instanceof TFile) || !this.plugin.fileOperation.isMarkdownFile(file.path)) return;
+
+				const lifecycle = this.plugin.listLifecycleService;
+				if (!lifecycle) return;
+
+				try {
+					if (!lifecycle.addFileMenuItems(menu, file)) {
+						// Index may be cold or stale (for example a file created
+						// since the last sync). Refresh it for the next menu.
+						void lifecycle.refreshFileMenuIndex();
+					}
+				} catch (error) {
+					log.error('Failed to add TickTick list actions to the file menu:', error);
+				}
+			})
+		);
+
+		// Folder right-clicks pass the folder, and blank-space right-clicks in
+		// the file explorer pass the vault root, so this one handler covers
+		// both. Other sources (tabs, bookmarks, links) are ignored.
+		this.plugin.registerEvent(
+			this.app.workspace.on('file-menu', (menu, file, source) => {
+				if (!getSettings().token) return;
+				if (source !== 'file-explorer-context-menu') return;
+				if (!(file instanceof TFolder)) return;
+				if (!this.plugin.listLifecycleService) return;
+
+				const targetFolder = file.isRoot() ? '' : file.path;
+				menu.addItem(item => item
+					.setTitle('Create a TickTick list')
+					.setIcon('plus')
+					.setSection('action')
+					.onClick(() => {
+						void this.createListInFolder(targetFolder);
+					}));
+			})
+		);
+	}
+
+	private async createListInFolder(folder: string): Promise<void> {
+		const { CreateListModal } = await import('@/modals/CreateListModal');
+		const result = await new CreateListModal(this.app, { initialFolder: folder }).showModal();
+		if (!result) return;
+		await this.plugin.listLifecycleService?.createList(result.name, result.folder);
 	}
 
 	/**

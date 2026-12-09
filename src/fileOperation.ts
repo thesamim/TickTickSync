@@ -142,7 +142,18 @@ export class FileOperation {
 	}
 
 	// sync updated task content to file
-	async synchronizeToVault(taskFile: string, tasks: ITask[], bUpdating: boolean): Promise<boolean> {
+	/**
+	 * @param sourceLines Task id -> the line the task currently occupies in
+	 *   another file. Used when a task is moved between files: the destination
+	 *   has no old line of its own, so fields TickTick doesn't model (Tasks'
+	 *   `🆔`, `⛔`, `🏁`, custom Dataview fields) could otherwise be dropped.
+	 */
+	async synchronizeToVault(
+		taskFile: string,
+		tasks: ITask[],
+		bUpdating: boolean,
+		sourceLines?: Map<string, string>
+	): Promise<boolean> {
 		if (!tasks || tasks.length === 0) {
 			log.error('No tasks to process.');
 			return false;
@@ -154,7 +165,7 @@ export class FileOperation {
 		// sortedTasks.forEach(t => {
 		// 	log.debug(`Task: id=${t.id}, ParentID=${t.parentId}, title=${t.title.substring(0, 20)}`);
 		// });
-		const result = await this.synchronizeToFile(taskFile, sortedTasks, bUpdating);
+		const result = await this.synchronizeToFile(taskFile, sortedTasks, bUpdating, sourceLines);
 
 		// Sleep for 1 second if successful to allow vault to settle
 		if (result) {
@@ -426,7 +437,12 @@ export class FileOperation {
 		return extension.toLowerCase() === 'md';
 	}
 
-	private async synchronizeToFile(taskFile: string, projectTasks: ITask[], bUpdating: boolean) {
+	private async synchronizeToFile(
+		taskFile: string,
+		projectTasks: ITask[],
+		bUpdating: boolean,
+		sourceLines?: Map<string, string>
+	) {
 		let file;
 		let result;
 
@@ -462,13 +478,18 @@ export class FileOperation {
 			return false;
 		}
 
-		result = await this.syncTasks(file, projectTasks, bUpdating);
+		result = await this.syncTasks(file, projectTasks, bUpdating, sourceLines);
 		return result;
 	}
 
-	private async syncTasks(file: TFile, tasks: ITask[], bUpdating: boolean): Promise<boolean> {
+	private async syncTasks(
+		file: TFile,
+		tasks: ITask[],
+		bUpdating: boolean,
+		sourceLines?: Map<string, string>
+	): Promise<boolean> {
 		try {
-			const newData = await this.persistToFile(tasks, file, bUpdating);
+			const newData = await this.persistToFile(tasks, file, bUpdating, sourceLines);
 			const currentData = await this.readFileContent(file);
 			if (newData === currentData) {
 				log.debug(`No changes to write for ${file.path}, skipping write`);
@@ -485,7 +506,12 @@ export class FileOperation {
 		}
 	}
 
-	private async persistToFile(tasks: ITask[], file: TFile, bUpdating: boolean): Promise<string> {
+	private async persistToFile(
+		tasks: ITask[],
+		file: TFile,
+		bUpdating: boolean,
+		sourceLines?: Map<string, string>
+	): Promise<string> {
 		// Go through the tasks.
 		// For every task
 		// 	if it has a parent, add it after the parent.
@@ -516,7 +542,11 @@ export class FileOperation {
 			//record a vault sync for it.
 			let bLinePersisted = true;
 
-			lineText = await this.plugin.taskParser?.convertTaskToLine(task, numParentTabs);
+			// Preserve inline fields the plugin doesn't model (e.g. Tasks'
+			// `[id::]`, `[dependsOn::]`) when rewriting an existing line. For a
+			// move, the old line comes from the source file instead.
+			const sourceLine = sourceLines?.get(task.id) ?? fileMap.getTaskString(task.id);
+			lineText = await this.plugin.taskParser?.convertTaskToLine(task, numParentTabs, sourceLine);
 			//Tired of seeing duplicates because of Sync conflicts.
 			if (!bUpdating) {
 				if (fileMap.getTaskIndex(task.id) != -1) {

@@ -7,6 +7,7 @@ const API_ENDPOINTS = {
 	allProjectsEndPoint: 'projects',
 	projectEndPoint: 'project',
 	updateProjectEndPoint: 'batch/project',
+	batchProjectGroupEndPoint: 'batch/projectGroup',
 	allHabitsEndPoint: 'habits',
 	allTagsEndPoint: 'tags',
 	batchTagEndPoint: 'batch/tag',

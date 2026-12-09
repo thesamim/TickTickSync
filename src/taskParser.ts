@@ -26,6 +26,21 @@ import {
 	normalizeTaskStatus,
 	statusFromCheckboxAndCompletionDate
 } from '@/taskStatus';
+import {
+	DATAVIEW_PRIORITY_BY_TICKTICK,
+	DATAVIEW_PRIORITY_FIELD,
+	DATAVIEW_REPEAT_FIELD,
+	TASK_FORMAT,
+	TICKTICK_PRIORITY_BY_DATAVIEW,
+	formatDataviewField,
+	getDataviewFieldValue,
+	mergeUnknownDataviewFields,
+	mergeVaultMetadata,
+	normalizeTaskFormat,
+	stripDataviewMetadata,
+	stripEmojiVaultMetadata,
+	stripUnknownDataviewFields
+} from '@/taskFormat';
 
 const prioritySymbols = {
 	Highest: '🔺', High: '⏫', Medium: '🔼', Low: '🔽', Lowest: '⏬', None: ''
@@ -51,7 +66,7 @@ const keywords = {
 	TASK_COMPLETE: '✅',
 	RECURRENCE: '🔁',
 	REMINDER: '⏰',
-	ALL_TASK_EMOJI: '➕|⏳|🛫|📅|✅|❌|🔁|⏰',
+	ALL_TASK_EMOJI: '➕|⏳|🛫|📅|✅|❌|🔁|⏰|🆔|⛔|🏁|🔺|⏫|🔼|🔽|⏬',
 	// priorityIcons: "⏬|🔽|🔼|⏫|🔺",
 	priority: `\\s([\u{23EC}\u{1F53D}\u{1F53C}\u{23EB}\u{1F53A}])\\s`
 };
@@ -118,8 +133,8 @@ export const REGEX = {
 		REMOVE_DATE: new RegExp(due_date_strip_regex, 'gum'),
 		REMOVE_COMPLETION_DATE: new RegExp(completion_date_strip_regex, 'gmu'),
 		REMOVE_INLINE_METADATA: /%%\[\w+::\s*\w+\]%%/g,
-		REMOVE_RECURRENCE: /🔁\s+[^🔁➕⏳🛫📅✅❌⏰\n]+/gu,
-		REMOVE_REMINDER: /⏰\s+[^⏰➕⏳🛫📅✅❌🔁🔺⏫🔼🔽⏬\n]+/gu,
+		REMOVE_RECURRENCE: /🔁\s+[^🔁➕⏳🛫📅✅❌⏰🆔⛔🏁🔺⏫🔼🔽⏬\n]+/gu,
+		REMOVE_REMINDER: /⏰\s+[^⏰➕⏳🛫📅✅❌🔁🔺⏫🔼🔽⏬🆔⛔🏁\n]+/gu,
 		REMOVE_CHECKBOX: new RegExp(`^(-|\\*)\\s+${TASK_CHECKBOX_SOURCE}\\s`),
 		REMOVE_CHECKBOX_WITH_INDENTATION: new RegExp(`^([ \\t]*)?(-|\\*)\\s+${TASK_CHECKBOX_SOURCE}\\s`),
 		REMOVE_TickTick_LINK: /\[link\]\(.*?\)/
@@ -132,8 +147,8 @@ export const REGEX = {
 	TASK_PRIORITY: new RegExp(keywords.priority, 'u'),
 	priorityRegex: /^.*([🔺⏫🔼🔽⏬]).*$/u,
 	BLANK_LINE: /^\s*$/,
-	RECURRENCE_RULE: /🔁\s+([^🔁➕⏳🛫📅✅❌⏰]+?)(?=\s*[➕⏳🛫📅✅❌⏰]|\s*$)/u,
-	REMINDER_RULE: /⏰\s+([^⏰➕⏳🛫📅✅❌🔁🔺⏫🔼🔽⏬\n]+?)(?=\s*(?:[➕⏳🛫📅✅❌🔁⏰🔺⏫🔼🔽⏬]|#|%%|\[)|\s*$)/gu,
+	RECURRENCE_RULE: /🔁\s+([^🔁➕⏳🛫📅✅❌⏰🆔⛔🏁🔺⏫🔼🔽⏬]+?)(?=\s*[➕⏳🛫📅✅❌⏰🆔⛔🏁🔺⏫🔼🔽⏬]|\s*$)/u,
+	REMINDER_RULE: /⏰\s+([^⏰➕⏳🛫📅✅❌🔁🔺⏫🔼🔽⏬🆔⛔🏁\n]+?)(?=\s*(?:[➕⏳🛫📅✅❌🔁⏰🔺⏫🔼🔽⏬🆔⛔🏁]|#|%%|\[)|\s*$)/gu,
 	TickTick_EVENT_DATE: /(\d{4})-(\d{2})-(\d{2})/,
 	ITEM_LINE: /\[(.*?)\]\s*(.*?)\s*%%(.*?)%%/,
 	LINE_ITEM_ID: /%%(?!\[ticktick_id::\s)[a-f0-9]{24}%%/g
@@ -150,7 +165,9 @@ export class TaskParser {
 	}
 
 	//convert a task object to a task line.
-	async convertTaskToLine(task: ITask, numTabs: number): Promise<string> {
+	//When sourceLineText is supplied (an update/rewrite of an existing line),
+	//inline fields TickTickSync does not model are carried over verbatim.
+	async convertTaskToLine(task: ITask, numTabs: number, sourceLineText?: string): Promise<string> {
 
 		const tabs = '\t'.repeat(numTabs);
 		let resultLine = tabs;
@@ -187,7 +204,11 @@ export class TaskParser {
 			const recurrenceText = rruleToTasksText(task.repeatFlag);
 			if (recurrenceText) {
 				const suffix = task.repeatFrom === 'completedDate' ? ' when done' : '';
-				resultLine += ` ${keywords.RECURRENCE} ${recurrenceText}${suffix}`;
+				if (normalizeTaskFormat(getSettings().taskFormat) === TASK_FORMAT.DATAVIEW) {
+					resultLine += ` ${formatDataviewField(DATAVIEW_REPEAT_FIELD, `${recurrenceText}${suffix}`)}`;
+				} else {
+					resultLine += ` ${keywords.RECURRENCE} ${recurrenceText}${suffix}`;
+				}
 			}
 		}
 
@@ -209,7 +230,12 @@ export class TaskParser {
 			resultLine = this.addItems(resultLine, task.items, numTabs);
 		}
 
-		return resultLine;
+		resultLine = mergeVaultMetadata(
+			resultLine,
+			sourceLineText,
+			normalizeTaskFormat(getSettings().taskFormat)
+		);
+		return mergeUnknownDataviewFields(resultLine, sourceLineText);
 	}
 
 	stripOBSUrl(title: string | undefined): string {
@@ -273,6 +299,19 @@ export class TaskParser {
 		return { reminders, clear: false };
 	}
 
+	/**
+	 * Recurrence text from either the emoji (`🔁 every day`) or Dataview
+	 * (`[repeat:: every day]`) format.
+	 */
+	getRecurrenceTextFromLine(lineText: string): string | null {
+		const dataviewRepeat = getDataviewFieldValue(lineText, DATAVIEW_REPEAT_FIELD);
+		if (dataviewRepeat) {
+			return dataviewRepeat;
+		}
+		const match = lineText.match(REGEX.RECURRENCE_RULE);
+		return match ? match[1].trim() : null;
+	}
+
 	//True when the reminder sets (by trigger value) differ between the line task
 	//and the last-known state. Triggers are compared in their normalized form,
 	//so `TRIGGER:PT35M` (as written in a line) matches `TRIGGER:-PT35M` (as
@@ -324,13 +363,25 @@ export class TaskParser {
 	getTaskContentFromLineText(lineText: string) {
 		let taskContent = lineText.replace(REGEX.TASK_CONTENT.REMOVE_INLINE_METADATA, '')
 			.replace(REGEX.TASK_CONTENT.REMOVE_TickTick_LINK, '')
-			.replace(REGEX.TASK_CONTENT.REMOVE_PRIORITY, '')
+			.replace(REGEX.TASK_CONTENT.REMOVE_PRIORITY, '');
+
+		// 🆔 / ⛔ / 🏁 are Tasks metadata, never part of the TickTick title.
+		// Strip them before recurrence so `🔁 ... 🏁 delete` can't absorb them.
+		taskContent = stripEmojiVaultMetadata(taskContent);
+
+		taskContent = taskContent
 			.replace(REGEX.TASK_CONTENT.REMOVE_RECURRENCE, '')
 			.replace(REGEX.TASK_CONTENT.REMOVE_REMINDER, '')
 			.replace(REGEX.TASK_CONTENT.REMOVE_TAGS, ' ')
 			.replace(REGEX.TASK_CONTENT.REMOVE_CHECKBOX, '')
-			.replace(REGEX.TASK_CONTENT.REMOVE_CHECKBOX_WITH_INDENTATION, '')
-			.replace(REGEX.TASK_CONTENT.REMOVE_SPACE, '');
+			.replace(REGEX.TASK_CONTENT.REMOVE_CHECKBOX_WITH_INDENTATION, '');
+
+		// Dataview fields are line metadata, not part of the task title. This
+		// includes fields we do not model: they are preserved on the line, but
+		// must never leak into the TickTick title.
+		taskContent = stripDataviewMetadata(taskContent);
+		taskContent = stripUnknownDataviewFields(taskContent);
+		taskContent = taskContent.replace(REGEX.TASK_CONTENT.REMOVE_SPACE, '');
 
 		taskContent = this.stripOBSUrl(taskContent);
 		taskContent = this.plugin.dateMan?.stripDatesFromLine(taskContent) ?? taskContent;
@@ -477,8 +528,8 @@ export class TaskParser {
 
 		const allDatesStruct = this.plugin.dateMan?.parseDates(textWithoutIndentation);
 
-		const recurrenceMatch = textWithoutIndentation.match(REGEX.RECURRENCE_RULE);
-		const recurrenceResult = recurrenceMatch ? tasksTextToRRule(recurrenceMatch[1]) : null;
+		const recurrenceText = this.getRecurrenceTextFromLine(textWithoutIndentation);
+		const recurrenceResult = recurrenceText ? tasksTextToRRule(recurrenceText) : null;
 
 		const reminderResult = this.getRemindersFromLine(textWithoutIndentation);
 
@@ -1035,6 +1086,14 @@ export class TaskParser {
 
 	// Task priority from 0 (none) to 4 (urgent).
 	getTaskPriority(lineText: string) {
+		const dataviewPriority = getDataviewFieldValue(lineText, DATAVIEW_PRIORITY_FIELD);
+		if (dataviewPriority) {
+			const tickTickPriority = TICKTICK_PRIORITY_BY_DATAVIEW[dataviewPriority.toLowerCase()];
+			if (tickTickPriority !== undefined) {
+				return String(tickTickPriority);
+			}
+		}
+
 		let priority = '0';
 		const priorityMatch = lineText.match(REGEX.priorityRegex);
 		if (priorityMatch !== null) {
@@ -1320,7 +1379,15 @@ export class TaskParser {
 	}
 
 	private addPriorityToLine(resultLine: string, task: ITask) {
-		let priority = this.translateTickTickToObsidian(task.priority);
+		if (normalizeTaskFormat(getSettings().taskFormat) === TASK_FORMAT.DATAVIEW) {
+			const dataviewPriority = DATAVIEW_PRIORITY_BY_TICKTICK[task.priority];
+			if (dataviewPriority) {
+				resultLine = `${resultLine} ${formatDataviewField(DATAVIEW_PRIORITY_FIELD, dataviewPriority)}`;
+			}
+			return resultLine;
+		}
+
+		const priority = this.translateTickTickToObsidian(task.priority);
 		if (priority != null) {
 			// log.debug("task pri: ", task.priority, " emoji num: ", priority, priorityEmojis[priority])
 			// log.debug("task pri: ", task.priority, " emoji num: ", priority)

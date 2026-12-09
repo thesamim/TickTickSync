@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
 import { TFile } from 'obsidian';
 import { VaultSyncCoordinator } from '@/services/VaultSyncCoordinator';
 import { db } from '@/db/dexie';
+import { getSettings } from '@/settings';
 import type { LocalTask } from '@/db/schema';
 import type { ITask } from '@/api/types/Task';
 
@@ -32,6 +33,7 @@ vi.mock('@/db/dexie', () => ({
 		},
 		files: {
 			toArray: vi.fn().mockResolvedValue([]),
+			get: vi.fn().mockResolvedValue(undefined),
 		},
 		projects: {
 			toArray: vi.fn().mockResolvedValue([]),
@@ -298,6 +300,62 @@ describe('VaultSyncCoordinator', () => {
 		});
 	});
 
+	describe('moving a task to another file', () => {
+		it('captures the old line so vault-only fields can be carried over', async () => {
+			const decorated = '- [ ] Decorated 🆔 rjdl5o ⛔ joiyqb %%[ticktick_id:: task-1]%%';
+			const cachedRead = vi.fn().mockResolvedValue(`- [ ] Other\n${decorated}`);
+			const app = {
+				vault: {
+					getAbstractFileByPath: vi.fn().mockReturnValue(new TFile()),
+					cachedRead,
+				},
+			};
+			const localCoordinator = new VaultSyncCoordinator(app as unknown, {} as unknown, undefined);
+
+			const line = await (localCoordinator as unknown as {
+				readTaskLineFromFile(
+					filePath: string,
+					taskId: string,
+					cache: Map<string, string[]>
+				): Promise<string | undefined>;
+			}).readTaskLineFromFile('Old/File.md', 'task-1', new Map());
+
+			expect(line).toBe(decorated);
+			expect(cachedRead).toHaveBeenCalledTimes(1);
+		});
+
+		it('forwards the captured line to synchronizeToVault', async () => {
+			const synchronizeToVault = vi.fn().mockResolvedValue(true);
+			const sourceLines = new Map([['task-1', '- [ ] Decorated 🆔 rjdl5o']]);
+			const app = {
+				vault: { getAbstractFileByPath: vi.fn().mockReturnValue(new TFile()) },
+			};
+			const plugin = {
+				fileOperation: {
+					synchronizeToVault,
+					deleteTasksFromSpecificFile: vi.fn().mockResolvedValue([]),
+				},
+			};
+			const localCoordinator = new VaultSyncCoordinator(app as unknown, plugin as unknown, undefined);
+			const task = { id: 'task-1', projectId: 'proj-1' } as ITask;
+			const fileGroups = new Map([
+				['New/File.md', { toAdd: [task], toUpdate: [], toDelete: [] }],
+			]);
+
+			await (localCoordinator as unknown as {
+				processFileGroups(
+					fileGroups: Map<string, unknown>,
+					proceedWithDeletions: boolean,
+					allTasks: LocalTask[],
+					dbUpdates: unknown[],
+					sourceLines: Map<string, string>
+				): Promise<void>;
+			}).processFileGroups(fileGroups, true, [], [], sourceLines);
+
+			expect(synchronizeToVault).toHaveBeenCalledWith('New/File.md', [task], false, sourceLines);
+		});
+	});
+
 	describe('syncVaultWithDatabase - tasks from deleted lists', () => {
 		let deleteTasksFromSpecificFile: Mock;
 		let synchronizeToVault: Mock;
@@ -346,6 +404,140 @@ describe('VaultSyncCoordinator', () => {
 			await localCoordinator.syncVaultWithDatabase();
 
 			expect(deleteTasksFromSpecificFile).toHaveBeenCalledWith(vaultFile, [task], false);
+		});
+	});
+
+	describe('syncVaultWithDatabase - list mapped to an existing file', () => {
+		it('writes a new task to the mapped deep-folder file instead of creating one at the folder layout path', async () => {
+			const deepFile = new TFile();
+			const deepPath = 'this/is/deep/List.md';
+			const app = {
+				vault: {
+					getAbstractFileByPath: vi.fn((path: string) => (path === deepPath ? deepFile : undefined)),
+				},
+			};
+			const folderSyncService = {
+				getFilePathForTask: vi.fn().mockResolvedValue('Tasks/Group/List.md'),
+				getFolderPathForTask: vi.fn().mockResolvedValue('Tasks/Group'),
+				ensureFolderExists: vi.fn(),
+			};
+			const synchronizeToVault = vi.fn().mockResolvedValue(true);
+			const task = { id: 'task-1', projectId: 'deep-list' } as ITask;
+			const plugin = {
+				fileMetadataService: {
+					getFilepathForProjectId: vi.fn().mockResolvedValue(deepPath),
+				},
+				fileOperation: {
+					deleteTasksFromSpecificFile: vi.fn().mockResolvedValue([]),
+					synchronizeToVault,
+				},
+			};
+			(getSettings as Mock).mockReturnValue({
+				SyncTag: undefined,
+				SyncProject: undefined,
+				tagAndOr: 0,
+				defaultProjectId: 'default-project-id',
+				keepProjectFolders: true,
+			});
+
+			vi.mocked(db.tasks.toArray).mockResolvedValue([
+				makeLocalTask({ localId: 'local-1', taskId: 'task-1', task, file: '' }),
+			] as never);
+			vi.mocked(db.projects.toArray).mockResolvedValue([
+				{ id: 'deep-list', project: { id: 'deep-list' } },
+			] as never);
+			vi.mocked(db.files.toArray).mockResolvedValue([] as never);
+
+			const localCoordinator = new VaultSyncCoordinator(
+				app as unknown,
+				plugin as unknown,
+				folderSyncService as unknown
+			);
+
+			await localCoordinator.syncVaultWithDatabase();
+
+			expect(folderSyncService.getFilePathForTask).not.toHaveBeenCalled();
+			expect(synchronizeToVault).toHaveBeenCalledWith(
+				deepPath,
+				[task],
+				false,
+				expect.any(Map)
+			);
+		});
+
+		it('moves tasks out of a stray plugin-managed duplicate into the user-managed file', async () => {
+			const deepPath = 'this/is/deep/List.md';
+			const strayPath = 'Tasks/Group/List.md';
+			const deepFile = new TFile();
+			const strayFile = new TFile();
+			const app = {
+				vault: {
+					getAbstractFileByPath: vi.fn((path: string) => {
+						if (path === deepPath) return deepFile;
+						if (path === strayPath) return strayFile;
+						return undefined;
+					}),
+					cachedRead: vi.fn().mockResolvedValue('- [ ] Task %%[ticktick_id:: task-1]%%'),
+				},
+			};
+			const synchronizeToVault = vi.fn().mockResolvedValue(true);
+			const deleteTasksFromSpecificFile = vi.fn().mockResolvedValue(['task-1']);
+			const task = { id: 'task-1', projectId: 'deep-list' } as ITask;
+			const plugin = {
+				fileMetadataService: {
+					getFilepathForProjectId: vi.fn().mockResolvedValue(deepPath),
+				},
+				fileOperation: {
+					deleteTasksFromSpecificFile,
+					synchronizeToVault,
+				},
+			};
+			(getSettings as Mock).mockReturnValue({
+				SyncTag: undefined,
+				SyncProject: undefined,
+				tagAndOr: 0,
+				defaultProjectId: 'default-project-id',
+				keepProjectFolders: true,
+			});
+
+			vi.mocked(db.tasks.toArray).mockResolvedValue([
+				makeLocalTask({ localId: 'local-1', taskId: 'task-1', task, file: strayPath }),
+			] as never);
+			vi.mocked(db.projects.toArray).mockResolvedValue([
+				{ id: 'deep-list', project: { id: 'deep-list' } },
+			] as never);
+			vi.mocked(db.files.toArray).mockResolvedValue([
+				{ path: strayPath, defaultProjectId: 'deep-list' },
+				{ path: deepPath, defaultProjectId: 'deep-list', managedByPlugin: false },
+			] as never);
+			vi.mocked(db.files.get).mockImplementation((async (path: string) =>
+				path === strayPath
+					? { path: strayPath, defaultProjectId: 'deep-list' }
+					: undefined) as never);
+
+			const localCoordinator = new VaultSyncCoordinator(
+				app as unknown,
+				plugin as unknown,
+				undefined
+			);
+
+			await localCoordinator.syncVaultWithDatabase();
+
+			expect(deleteTasksFromSpecificFile).toHaveBeenCalledWith(
+				strayFile,
+				[task],
+				false
+			);
+			expect(synchronizeToVault).toHaveBeenCalledWith(
+				deepPath,
+				[task],
+				false,
+				expect.any(Map)
+			);
+			expect(db.tasks.update).toHaveBeenCalledWith(
+				'local-1',
+				expect.objectContaining({ file: deepPath })
+			);
 		});
 	});
 });

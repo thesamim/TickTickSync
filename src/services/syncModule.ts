@@ -411,7 +411,7 @@ export class SyncMan {
 					}
 					const updatedTask = <ITask>await this.plugin.tickTickRestAPI?.updateTask(lineTask);
 					//let's go ahead and do the file while we're at it.
-					const updatedLineText = await this.plugin.taskParser.convertTaskToLine(updatedTask, this.plugin.taskParser.getNumTabs(lineText))
+					const updatedLineText = await this.plugin.taskParser.convertTaskToLine(updatedTask, this.plugin.taskParser.getNumTabs(lineText), lineText)
 					fileMap.updateTask(updatedTask, updatedLineText )
 					await this.plugin.taskRepository.upsertTask(updatedTask, undefined, Date.now());
 				}

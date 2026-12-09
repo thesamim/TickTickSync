@@ -1,5 +1,6 @@
 import type { DeviceInfo } from '@/db/schema';
 import { settingsStore } from '@/ui/settings/settingsstore';
+import { DEFAULT_TASK_FORMAT, type TaskFormat } from '@/taskFormat';
 
 export interface TaskDisplayModeSettings {
 	link: 'show' | 'hide' | 'hover';
@@ -26,6 +27,9 @@ export interface ITickTickSyncSettings {
 	noteDelimiter: string;
 	fileLinksInTickTick: string;
 	taskLinksInObsidian: string;
+	// Which Obsidian Tasks line format new/updated task lines are written in.
+	// Parsing always accepts both formats.
+	taskFormat: TaskFormat;
 	bkupFolder: string;
 	// Opt-in: stop injecting the "#ticktick" control tag as a real TickTick
 	// tag. Historically the plugin force-added "ticktick" to every synced
@@ -86,6 +90,7 @@ export const DEFAULT_SETTINGS: ITickTickSyncSettings = {
 	noteDelimiter: '-------------------------------------------------------------',
 	fileLinksInTickTick: 'taskLink',
 	taskLinksInObsidian: 'taskLink',
+	taskFormat: DEFAULT_TASK_FORMAT,
 	bkupFolder: '/',
 	stopInjectingTickTickTag: false,
 	stripTickTickTagOnReset: false,

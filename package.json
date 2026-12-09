@@ -9,6 +9,9 @@
 		"dev": " vite build --mode development --watch",
 		"build": "vite build --mode production",
 		"test": "vitest",
+		"test:unit": "vitest run",
+		"test:e2e": "node testEndToEnd/realRegression.mjs",
+		"test:e2e:g13": "node testEndToEnd/realRegression.mjs --group G13 --skip-deploy --skip-reload",
 		"sync-changelog": "node sync-notable-changes.mjs",
 		"version": "node version-bump.mjs && git add manifest.json versions.json"
 	},

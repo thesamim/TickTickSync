@@ -678,6 +678,67 @@ export default class TickTickSync extends Plugin {
 		});
 
 		this.addCommand({
+			id: 'tts-create-list',
+			name: 'Create a TickTick list',
+			callback: async () => {
+				const { CreateListModal } = await import('./modals/CreateListModal');
+				const result = await new CreateListModal(this.app).showModal();
+				if (!result) return;
+				await this.listLifecycleService?.createList(result.name, result.folder);
+			}
+		});
+
+		this.addCommand({
+			id: 'tts-archive-list',
+			name: 'Archive a TickTick list',
+			callback: async () => {
+				const lists = (await this.listLifecycleService?.getActionableLists() ?? [])
+					.filter(list => !list.archived);
+				if (lists.length === 0) {
+					new Notice('No active lists available to archive.');
+					return;
+				}
+				const { ListPickerModal } = await import('./modals/ListPickerModal');
+				new ListPickerModal(this.app, lists, 'Select a list to archive', async (list) => {
+					await this.listLifecycleService?.archiveList(list.id);
+				}).open();
+			}
+		});
+
+		this.addCommand({
+			id: 'tts-restore-list',
+			name: 'Restore an archived TickTick list',
+			callback: async () => {
+				const lists = (await this.listLifecycleService?.getActionableLists() ?? [])
+					.filter(list => list.archived);
+				if (lists.length === 0) {
+					new Notice('No archived lists available to restore.');
+					return;
+				}
+				const { ListPickerModal } = await import('./modals/ListPickerModal');
+				new ListPickerModal(this.app, lists, 'Select a list to restore', async (list) => {
+					await this.listLifecycleService?.restoreList(list.id);
+				}).open();
+			}
+		});
+
+		this.addCommand({
+			id: 'tts-delete-list',
+			name: 'Delete a TickTick list',
+			callback: async () => {
+				const lists = await this.listLifecycleService?.getActionableLists() ?? [];
+				if (lists.length === 0) {
+					new Notice('No lists available to delete.');
+					return;
+				}
+				const { ListPickerModal } = await import('./modals/ListPickerModal');
+				new ListPickerModal(this.app, lists, 'Select a list to delete', async (list) => {
+					await this.listLifecycleService?.requestDeleteList(list.id);
+				}).open();
+			}
+		});
+
+		this.addCommand({
 			id: 'tts-delete-permanent',
 			name: 'Permanently delete tasks',
 			callback: async () => {

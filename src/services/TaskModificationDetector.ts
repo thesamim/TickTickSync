@@ -918,7 +918,7 @@ export class TaskModificationDetector {
 		}
 
 		const numTabs = this.plugin.taskParser.getNumTabs(lineTxt);
-		const decoratedText = await this.plugin.taskParser?.convertTaskToLine(newTaskCopy, numTabs);
+		const decoratedText = await this.plugin.taskParser?.convertTaskToLine(newTaskCopy, numTabs, lineTxt);
 
 
 		try {
