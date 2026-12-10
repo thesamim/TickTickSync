@@ -12,15 +12,18 @@
 // https://forum.obsidian.md/t/task-time-editing-ux-ui-advice/86124/2?u=thesamim
 import type { ITask } from './api/types/Task';
 import log from '@/utils/logger';
-
-enum date_emoji {
-	createdTime = '➕',
-	scheduled_date = '⏳',
-	startDate = '🛫',
-	dueDate = '📅',
-	completedTime = '✅',
-	cancelled_date = '❌'
-}
+import { TASK_STATUS, isCancelledStatus, isClosedStatus } from '@/taskStatus';
+import { getSettings } from '@/settings';
+import {
+	DATE_EMOJI,
+	DATAVIEW_DATE_FIELDS,
+	TASK_FORMAT,
+	formatDataviewField,
+	getDataviewDateValue,
+	normalizeTaskFormat,
+	stripDataviewFields,
+	type TaskDateKey
+} from '@/taskFormat';
 
 interface date_time_type {
 	hasATime: boolean,
@@ -71,8 +74,8 @@ export class DateMan {
 		}
 		// log.debug('fromTime: ', fromTime, 'toTime: ', toTime);
 
-		for (const [key, value] of Object.entries(date_emoji)) {
-			// log.debug("--", dateEmojiKey, date_emoji[dateEmojiKey]);
+		for (const [key, value] of Object.entries(DATE_EMOJI)) {
+			// log.debug("--", dateEmojiKey, DATE_EMOJI[dateEmojiKey]);
 			let dateItem = this.extractDates(key, inString, value, timeZone);
 			if (dateItem) {
 				if ((key == 'scheduled_date') || (key == 'startDate')) {
@@ -123,6 +126,7 @@ export class DateMan {
 	//Assume that dateholder is populated by the time we get here.
 	addDatesToLine(inString: string, task: ITask): string {
 
+		this.normalizeCompletionDatesForStatus(task);
 		let dateStrings: string[] = [];
 		let startDatetimeString: string = '';
 		let dueDatetimeString: string = '';
@@ -146,7 +150,7 @@ export class DateMan {
 				const thisDate = task.dateHolder[thisKey] as date_time_type | null;
 				if (thisDate && thisDate.isoDate) {
 
-					const thisTimeString = this.buildDateLineComponent(thisDate.isoDate, thisDate.emoji ?? '', dateStrings);
+					const thisTimeString = this.buildDateLineComponent(thisDate.isoDate, thisKey, thisDate.emoji, dateStrings);
 					switch (thisKey) {
 						case 'scheduled_date':
 						case 'startDate':
@@ -190,13 +194,86 @@ export class DateMan {
 		return inString;
 	}
 
+	/** Remove Tasks done/cancelled dates (emoji or Dataview) from a line. */
+	stripCompletionDatesFromLine(inString: string): string {
+		const withoutEmoji = inString
+			.replace(new RegExp(`\\s+${DATE_EMOJI.completedTime}\\s\\d{4}-\\d{2}-\\d{2}(\\s\\d{1,}:\\d{2})*`, 'gu'), '')
+			.replace(new RegExp(`\\s+${DATE_EMOJI.cancelled_date}\\s\\d{4}-\\d{2}-\\d{2}(\\s\\d{1,}:\\d{2})*`, 'gu'), '');
+		return stripDataviewFields(withoutEmoji, [
+			DATAVIEW_DATE_FIELDS.completedTime,
+			DATAVIEW_DATE_FIELDS.cancelled_date
+		]).trimEnd();
+	}
+
+	/** Format a completion/cancelled date in the configured task format. */
+	private formatCompletionDateToken(task: ITask, localDate: string): string {
+		const key: TaskDateKey = isCancelledStatus(task.status) ? 'cancelled_date' : 'completedTime';
+		if (normalizeTaskFormat(getSettings().taskFormat) === TASK_FORMAT.DATAVIEW) {
+			return formatDataviewField(DATAVIEW_DATE_FIELDS[key], localDate);
+		}
+		return `${DATE_EMOJI[key]} ${localDate}`;
+	}
+
+	/**
+	 * Build the Tasks completion token for a task's stored completion time.
+	 * Cancelled tasks use ❌ / `cancelled::`; completed tasks use ✅ /
+	 * `completion::`. Older cache records can hold the date under either key, so
+	 * fall back to whichever one is present.
+	 */
+	completionDateTokenForLine(task: ITask): string | null {
+		// OPEN tasks (including the vault-only `[/]` marker) have no completion
+		// date, even when an older cache record still holds a timestamp.
+		if (!isClosedStatus(task.status)) {
+			return null;
+		}
+		const completedTime = task.completedTime
+			|| task.dateHolder?.completedTime?.isoDate
+			|| task.dateHolder?.cancelled_date?.isoDate;
+		if (!completedTime || isNaN(new Date(completedTime).getTime())) {
+			return null;
+		}
+		const localDate = this.utcToLocal(completedTime).split(' ')[0];
+		if (!localDate) {
+			return null;
+		}
+		return this.formatCompletionDateToken(task, localDate);
+	}
+
+	/**
+	 * Reconcile legacy/mixed date-holder keys with the task status before
+	 * rendering. This is what prevents a won't-do task from ever producing a
+	 * ✅ token even when an old cache record stored the date under
+	 * `completedTime`.
+	 */
+	private normalizeCompletionDatesForStatus(task: ITask): void {
+		const dates = task.dateHolder;
+		if (!dates) return;
+		if (isCancelledStatus(task.status)) {
+			if (dates.completedTime) {
+				dates.cancelled_date = { ...dates.completedTime, emoji: DATE_EMOJI.cancelled_date };
+				dates.completedTime = null;
+			}
+		} else if (task.status === TASK_STATUS.COMPLETED) {
+			if (dates.cancelled_date) {
+				dates.completedTime = { ...dates.cancelled_date, emoji: DATE_EMOJI.completedTime };
+				dates.cancelled_date = null;
+			}
+		} else {
+			// An open task must not carry a completion date of either kind.
+			dates.completedTime = null;
+			dates.cancelled_date = null;
+		}
+	}
+
 	//Strip new data representation format is going to be.
 	//      and also get the times right.
 	stripDatesFromLine(inString: string): string | null {
 		let retString;
 		// log.debug('stripDatesFromLine - in :', inString);
-		let datesRegEx = /[➕⏳🛫📅✅❌]\s(\d{4}-\d{2}-\d{2})(\s\d{1,}:\d{2})?/gus;
+		const datesRegEx = /[➕⏳🛫📅✅❌]\s(\d{4}-\d{2}-\d{2})(\s\d{1,}:\d{2})?/gus;
 		retString = inString.replace(datesRegEx, '');
+		// Dataview date fields (`[due:: 2024-11-19]`) are metadata, not title.
+		retString = stripDataviewFields(retString, Object.values(DATAVIEW_DATE_FIELDS));
 		// log.debug('stripDatesFromLine - dates :', retString);
 		const times_regex = /\[\s*(\d{1,2}:\d{2})(?:\s*-\s*(\d{1,2}:\d{2}))?\s*\]/gus;
 		retString = retString.replace(times_regex, '');
@@ -212,7 +289,7 @@ export class DateMan {
 			//Just a task with no dates.
 			(task as { dateHolder: date_holder_type }).dateHolder = dates;
 		} else {
-			const dueDate = this.getDateAndTime(task.dueDate, task.isAllDay, date_emoji.dueDate);
+			const dueDate = this.getDateAndTime(task.dueDate, task.isAllDay, DATE_EMOJI.dueDate);
 			if (dueDate) {
 				dates.dueDate = dueDate;
 			}
@@ -226,21 +303,35 @@ export class DateMan {
 			// date -- issue #209).
 			if (task.startDate && task.startDate !== task.dueDate) {
 				//If they're different also save off the startdate because it's a duration.
-				const startDate = this.getDateAndTime(task.startDate, task.isAllDay, date_emoji.startDate);
+				const startDate = this.getDateAndTime(task.startDate, task.isAllDay, DATE_EMOJI.startDate);
 				if (startDate) {
 					dates.startDate = startDate;
 				}
 			}
 		}
+		// TickTick has a single completedTime field. Tasks renders it as ✅ for
+		// DONE and ❌ for CANCELLED, so store it under the matching dateHolder
+		// key based on the task status.
 		if (task.completedTime) {
-			const completedTime = this.getDateAndTime(task.completedTime, false, date_emoji.completedTime);
-			if (completedTime) {
-				dates.completedTime = completedTime;
+			const isCancelled = isCancelledStatus(task.status);
+			const completionDate = this.getDateAndTime(
+				task.completedTime,
+				false,
+				isCancelled ? DATE_EMOJI.cancelled_date : DATE_EMOJI.completedTime
+			);
+			if (completionDate) {
+				if (isCancelled) {
+					dates.cancelled_date = completionDate;
+				} else {
+					dates.completedTime = completionDate;
+				}
 			}
 		}
 		//Pick up the times that TickTick doesn't care about, but Obsidian does.
 		if (oldTask && oldTask.dateHolder) {
-			if (oldTask.dateHolder.cancelled_date) {
+			// A cancelled date is derived from the current status/completedTime.
+			// Never copy it blindly: that would leave a ❌ on a reopened task.
+			if (!dates.cancelled_date && (isCancelledStatus(task.status) || task.status === undefined) && oldTask.dateHolder.cancelled_date) {
 				dates.cancelled_date = oldTask.dateHolder.cancelled_date;
 			}
 			if (oldTask.dateHolder.createdTime) {
@@ -460,62 +551,95 @@ export class DateMan {
 		return targetDate;
 	}
 
-	private buildDateLineComponent(date: string, emoji: string, dateStrings: string[]) {
-		let dateTime = this.utcToLocal(date);
+	private buildDateLineComponent(date: string, key: string, originalEmoji: string | null, dateStrings: string[]) {
+		const dateTime = this.utcToLocal(date);
 		let timeString: string = '';
-		let dateComponents = dateTime.split(' ');
-		let dateString = emoji + ' ' + dateComponents[0];
-		dateStrings.push(dateString);
+		const dateComponents = dateTime.split(' ');
+		const datePart = dateComponents[0];
+		const dateKey = key as TaskDateKey;
+
+		if (normalizeTaskFormat(getSettings().taskFormat) === TASK_FORMAT.DATAVIEW) {
+			const field = DATAVIEW_DATE_FIELDS[dateKey];
+			if (field) {
+				dateStrings.push(formatDataviewField(field, datePart));
+			}
+		} else {
+			// Keep a recognised alternate emoji (e.g. 🗓️ for due dates) so an
+			// emoji-format vault isn't rewritten to a different glyph on sync.
+			const emoji = originalEmoji ?? DATE_EMOJI[dateKey];
+			if (emoji) {
+				dateStrings.push(`${emoji} ${datePart}`);
+			}
+		}
 
 		if (dateComponents[1]) {
-			// log.debug('Date component: ' + dateComponents[1] + ' - ' + dateString);
+			// log.debug('Date component: ' + dateComponents[1] + ' - ' + datePart);
 			timeString = dateComponents[1];
 		}
 		return timeString;
 	}
 
-	private extractDates(key: string, inString: string, dateEmoji: date_emoji, timeZone: string) {
+	/**
+	 * Read a date from either the emoji format or the Dataview format. The
+	 * emoji form wins when a line somehow contains both.
+	 */
+	private extractDates(key: string, inString: string, dateEmoji: string, timeZone: string) {
+		const dateKey = key as TaskDateKey;
+		const emoji_regex = `(${dateEmoji})\\s(\\d{4}-\\d{2}-\\d{2})\\s*(\\d{1,}:\\d{2})*`;
+		const emojiData = inString.match(emoji_regex);
 
-		let dateItem: date_time_type | null = null;
-		const date_regex = `(${dateEmoji})\\s(\\d{4}-\\d{2}-\\d{2})\\s*(\\d{1,}:\\d{2})*`;
+		let rawDate: string | undefined;
+		let rawTime: string | undefined;
+		let matchedEmoji: string | null = null;
 
-		let dateData = inString.match(date_regex);
-
-		if (dateData) {
-			let returnDate: string;
-			let bhasATime = false;
-			if (!dateData[3]) {
-				// TickTick interprets an all-day task's dueDate relative to
-				// the task's own timeZone field, not UTC -- confirmed live
-				// (#366 follow-up, 2026-07-27): a naive UTC midnight showed
-				// up a day early in TickTick's own UI for a UTC-negative
-				// host. Compute the actual UTC instant that corresponds to
-				// midnight of this date in `timeZone`, so it round-trips as
-				// the same calendar day in TickTick's UI regardless of host
-				// OS timezone.
-				bhasATime = false;
-				returnDate = this.formatDateToISO(this.zonedMidnightToUTC(dateData[2], timeZone));
-			} else {
-				if (dateData[3].includes('24:')) {
-					dateData[3] = dateData[3].replace('24:', '00:');
-				}
-				let [hours, minutes] = dateData[3].split(':');
-				hours = String(hours).padStart(2, '0');
-				minutes = String(minutes).padStart(2, '0');
-				bhasATime = true;
-				returnDate = this.formatDateToISO(new Date(`${dateData[2]}T${hours}:${minutes}`));
-			}
-
-			dateItem = {
-				hasATime: bhasATime,
-				date: dateData[2],
-				time: dateData[3],
-				isoDate: returnDate,
-				emoji: dateData[1]
-			};
+		if (emojiData) {
+			rawDate = emojiData[2];
+			rawTime = emojiData[3];
+			matchedEmoji = emojiData[1];
 		} else {
-			dateItem = null;
+			const dataviewDate = getDataviewDateValue(inString, dateKey);
+			if (dataviewDate) {
+				rawDate = dataviewDate.date;
+				rawTime = dataviewDate.time;
+				matchedEmoji = DATE_EMOJI[dateKey] ?? null;
+			}
 		}
+
+		if (!rawDate) {
+			return null;
+		}
+
+		let returnDate: string;
+		let bhasATime = false;
+		if (!rawTime) {
+			// TickTick interprets an all-day task's dueDate relative to
+			// the task's own timeZone field, not UTC -- confirmed live
+			// (#366 follow-up, 2026-07-27): a naive UTC midnight showed
+			// up a day early in TickTick's own UI for a UTC-negative
+			// host. Compute the actual UTC instant that corresponds to
+			// midnight of this date in `timeZone`, so it round-trips as
+			// the same calendar day in TickTick's UI regardless of host
+			// OS timezone.
+			bhasATime = false;
+			returnDate = this.formatDateToISO(this.zonedMidnightToUTC(rawDate, timeZone));
+		} else {
+			if (rawTime.includes('24:')) {
+				rawTime = rawTime.replace('24:', '00:');
+			}
+			let [hours, minutes] = rawTime.split(':');
+			hours = String(hours).padStart(2, '0');
+			minutes = String(minutes).padStart(2, '0');
+			bhasATime = true;
+			returnDate = this.formatDateToISO(new Date(`${rawDate}T${hours}:${minutes}`));
+		}
+
+		const dateItem: date_time_type = {
+			hasATime: bhasATime,
+			date: rawDate,
+			time: rawTime ?? null,
+			isoDate: returnDate,
+			emoji: matchedEmoji
+		};
 		return dateItem;
 	}
 

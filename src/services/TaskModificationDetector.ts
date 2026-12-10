@@ -28,6 +28,14 @@ import { getSettings } from '@/settings';
 import log from '@/utils/logger';
 import ObjectID from 'bson-objectid';
 import { normalizeRepeatFlag } from '@/utils/RecurrenceConverter';
+import {
+	TASK_STATUS,
+	checkboxCharacterFromLineText,
+	getTaskStatusFromLineText,
+	isCancelledStatus,
+	isOpenStatus,
+	normalizeTaskStatus
+} from '@/taskStatus';
 
 export interface TaskModifications {
 	titleModified: boolean;
@@ -135,10 +143,21 @@ export class TaskModificationDetector {
 
 				new Notice(`New task created: ${newTask.title} (ID: ${newTask.id})`);
 
-				// If task was created as completed, close it in TickTick
-				if (currentTask.status != 0) {
-					await this.plugin.tickTickRestAPI?.CloseTask(newTask.id, newTask.projectId);
-					await this.plugin.taskRepository.closeTask(newTask.id);
+				// A line can be created directly in any of the three states.
+				// The create payload already carries the status, but the explicit
+				// status call makes the transition consistent with edits to an
+				// existing task (and with older TickTick versions).
+				const createdStatus = normalizeTaskStatus(currentTask.status);
+				if (createdStatus !== TASK_STATUS.OPEN) {
+					if (isCancelledStatus(createdStatus)) {
+						await this.plugin.tickTickRestAPI?.AbandonTask(newTask.id, newTask.projectId);
+					} else {
+						await this.plugin.tickTickRestAPI?.CloseTask(newTask.id, newTask.projectId);
+					}
+					// Do this before the final upsert: otherwise the created task
+					// object would overwrite the repository's status change.
+					newTask.status = createdStatus;
+					newTask.completedTime = currentTask.completedTime || newTask.completedTime;
 				}
 
 				// Preserve date holder (Obsidian-specific data)
@@ -314,6 +333,15 @@ export class TaskModificationDetector {
 			const parentChanged = (taskRecord.parentId || '') !== (savedTask.parentId || '');
 
 			if (!moveCheck.moved && !parentChanged) {
+				// A cancelled task pulled from TickTick can still have the old
+				// `[ ] … ✅` line when the vault update was suppressed by a
+				// stale timestamp. Repair it instead of treating the unchanged
+				// line as a user request to reopen the task.
+				if (isCancelledStatus(savedTask.status) && getTaskStatusFromLineText(lineText) !== TASK_STATUS.WONT_DO) {
+					await this.plugin.fileOperation?.abandonTaskInTheFile(taskId);
+					return true;
+				}
+
 				// Task hasn't changed, ensure sync timestamps are current
 				const localTask = await this.plugin.taskRepository.loadLocalTaskById(taskId);
 				if (localTask && (!localTask.lastVaultSync || localTask.lastVaultSync < localTask.updatedAt || !localTask.file)) {
@@ -718,15 +746,23 @@ export class TaskModificationDetector {
 	}
 
 	/**
-	 * Handle task status change (complete/incomplete)
+	 * Handle task status change (complete / won't do / incomplete)
 	 */
 	private async handleStatusChange(lineTask: ITask): Promise<void> {
-		if (lineTask.status != 0) {
-			await this.plugin.tickTickRestAPI?.CloseTask(lineTask.id, lineTask.projectId);
-			await this.plugin.taskRepository.closeTask(lineTask.id);
-		} else {
-			await this.plugin.tickTickRestAPI?.OpenTask(lineTask.id, lineTask.projectId);
-			await this.plugin.taskRepository.reopenTask(lineTask.id);
+		const status = normalizeTaskStatus(lineTask.status);
+		switch (status) {
+			case TASK_STATUS.WONT_DO:
+				await this.plugin.tickTickRestAPI?.AbandonTask(lineTask.id, lineTask.projectId);
+				await this.plugin.taskRepository.abandonTask(lineTask.id);
+				break;
+			case TASK_STATUS.COMPLETED:
+				await this.plugin.tickTickRestAPI?.CloseTask(lineTask.id, lineTask.projectId);
+				await this.plugin.taskRepository.closeTask(lineTask.id);
+				break;
+			default:
+				await this.plugin.tickTickRestAPI?.OpenTask(lineTask.id, lineTask.projectId);
+				await this.plugin.taskRepository.reopenTask(lineTask.id);
+				break;
 		}
 		new Notice(`Task ${lineTask.id} status updated`);
 	}
@@ -801,9 +837,9 @@ export class TaskModificationDetector {
 				const oldItem = parentTask.items.find((item) => item.id == itemId);
 				if (oldItem) {
 					if (oldItem.title.trim() != newItem!.description.trim() ||
-						oldItem.status != (newItem!.status ? 2 : 0)) {
+						oldItem.status != newItem!.status) {
 						oldItem.title = newItem!.description.trim();
-						oldItem.status = newItem!.status ? 2 : 0;
+						oldItem.status = newItem!.status;
 						modified = true;
 					}
 				} else {
@@ -812,7 +848,7 @@ export class TaskModificationDetector {
 					parentTask.items.push({
 						id: itemId,
 						title: newItem!.description,
-						status: newItem!.status ? 2 : 0
+						status: newItem!.status
 					});
 					modified = true;
 				}
@@ -823,7 +859,7 @@ export class TaskModificationDetector {
 				parentTask.items.push({
 					id: OidHexString,
 					title: newItem!.description,
-					status: newItem!.status ? 2 : 0
+					status: newItem!.status
 				});
 
 				// CRITICAL: Get the file from fileMap, not from active workspace
@@ -876,9 +912,13 @@ export class TaskModificationDetector {
 	): Promise<void> {
 		const newTaskCopy = { ...newTask };
 		newTaskCopy.items = [];
+		const lineCheckboxCharacter = checkboxCharacterFromLineText(lineTxt);
+		if (lineCheckboxCharacter && isOpenStatus(newTaskCopy.status)) {
+			newTaskCopy.checkboxCharacter = lineCheckboxCharacter;
+		}
 
 		const numTabs = this.plugin.taskParser.getNumTabs(lineTxt);
-		const decoratedText = await this.plugin.taskParser?.convertTaskToLine(newTaskCopy, numTabs);
+		const decoratedText = await this.plugin.taskParser?.convertTaskToLine(newTaskCopy, numTabs, lineTxt);
 
 
 		try {

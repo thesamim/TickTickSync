@@ -15,6 +15,9 @@ Cut and paste the task between files.
 - If the target file has no default project, the task moves to the global default project
 - If neither is assigned, the task moves to **Inbox**
 
+!!! warning "Cut the whole line"
+    Tasks-only fields (`🆔`, `⛔`, `🏁`, or their Dataview equivalents `[id::]`, `[dependsOn::]`, `[onCompletion::]`) and any custom Dataview fields live only on the task's line. When cutting and pasting, include the entire line — trailing fields and all — so they move with the task. Fields left behind are lost, because TickTick has no copy to restore them from.
+
 ## Changing Task Hierarchy
 
 Move tasks between parent-child relationships (e.g., converting a task to a sub-task or vice versa). All hierarchy changes are reflected after the next synchronization cycle.

@@ -122,12 +122,18 @@ export class FileMetadataService {
 
 	/**
 	 * Get the filepath for a project ID (based on file's default project)
+	 *
+	 * A project can temporarily have more than one file record, for example
+	 * after an earlier version created a file at the folder-layout path while
+	 * the user's file lived in a deeper folder. The file the user placed
+	 * explicitly is authoritative, so it wins over plugin-managed records.
 	 */
 	async getFilepathForProjectId(projectId: string): Promise<string | undefined> {
 		try {
 			const files = await getAllFiles();
-			const file = files.find(f => f.defaultProjectId === projectId);
-			return file?.path;
+			const matches = files.filter(f => f.defaultProjectId === projectId);
+			const userManaged = matches.find(f => f.managedByPlugin === false);
+			return (userManaged ?? matches[0])?.path;
 		} catch (error) {
 			log.error(`Error getting filepath for project ${projectId}:`, error);
 			return undefined;
@@ -231,11 +237,14 @@ export class FileMetadataService {
 				await db.tasks.update(lt.localId, { file: newPath });
 			}
 
-			// Update the file record
+			// Move the file record as-is so its project mapping and the
+			// user-managed flag survive renames and moves. Archiving an
+			// explicitly placed file must keep it user-managed, otherwise the
+			// restore would drag it into the plugin's folder layout.
 			const file = await getFile(oldPath);
 			if (file) {
 				await deleteFile(oldPath);
-				await upsertFile(newPath, file.defaultProjectId);
+				await db.files.put({ ...file, path: newPath });
 			}
 		} catch (error) {
 			log.error(`Error updating file path from ${oldPath} to ${newPath}:`, error);

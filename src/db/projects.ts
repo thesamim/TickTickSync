@@ -78,6 +78,28 @@ export async function updateProjectState(
 }
 
 /**
+ * Apply a server-confirmed lifecycle change to the cached project so the UI
+ * reflects it before the next sync.
+ */
+export async function updateCachedProjectLifecycle(
+	id: string,
+	changes: { closed?: IProject['closed']; etag?: string }
+): Promise<void> {
+	const existing = await db.projects.get(id);
+	if (!existing) return;
+
+	const project: IProject = { ...existing.project };
+	if (changes.closed !== undefined) {
+		project.closed = changes.closed;
+	}
+	if (changes.etag) {
+		project.etag = changes.etag;
+	}
+
+	await db.projects.put({ ...existing, project });
+}
+
+/**
  * Remove a project from the cache entirely.
  */
 export async function deleteProject(id: string): Promise<void> {

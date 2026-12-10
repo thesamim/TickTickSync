@@ -79,6 +79,8 @@ Pausing a list in the plugin does not change anything in TickTick. Resume it fro
 
 ## Archived and Deleted Lists
 
+You can archive, restore and delete lists directly from Obsidian; see [Lists and Folders](../lists-and-folders.md) for the commands and file behavior.
+
 When a list is archived (closed) or deleted in TickTick, TickTickSync asks what to do with its file the next time it syncs:
 
 - **Move to archive folder** — the file is moved to the configured archive folder and syncing for that list is paused.
@@ -86,6 +88,8 @@ When a list is archived (closed) or deleted in TickTick, TickTickSync asks what 
 - **Trash file and clean database** — the file is removed, and the list's tasks are marked as deleted instead of being moved to another project.
 
 Archived, deleted and paused lists are excluded from the **Default Project** dropdown and from all pull, push and move operations. Task edits are ignored while a list is in that state. If the list is unarchived or restored in TickTick, syncing resumes automatically and its file is returned to its original location.
+
+The **Archived lists folder** setting (default `Archived`) is the vault folder that **Move to archive folder** — and the plugin's own **Archive a TickTick list** command — uses to collect archived list files. It is a normal vault folder, not a TickTick folder, and files in it are left alone by folder reorganization while their list stays archived.
 
 ## Conflict Handling
 

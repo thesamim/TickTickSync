@@ -55,6 +55,15 @@ export class VaultSyncCoordinator {
 		for (const record of fileRecords) {
 			if (record.defaultProjectId) knownProjectIds.add(record.defaultProjectId);
 		}
+		// A list can have a stray plugin-managed duplicate next to the file the
+		// user placed in a deeper folder. Remember the user's file so tasks in
+		// the duplicate are moved to it instead of staying split.
+		const userManagedFileByProject = new Map<string, string>();
+		for (const record of fileRecords) {
+			if (record.defaultProjectId && record.managedByPlugin === false) {
+				userManagedFileByProject.set(record.defaultProjectId, record.path);
+			}
+		}
 		// Only detect orphans once we have something to compare against. An
 		// empty cache must not make every task look orphaned.
 		const canDetectOrphans = knownProjectIds.size > 0;
@@ -65,6 +74,11 @@ export class VaultSyncCoordinator {
 		const dbUpdates: { localId: string, changes: Partial<LocalTask> }[] = [];
 		const projectIdToFilepathCache: Map<string, string> = new Map();
 		const movedTaskIds: Set<string> = new Set();
+		// Old line text for tasks being moved to another file. The destination
+		// has no line yet, so the old one is the only place fields TickTick
+		// doesn't model (Tasks' `🆔`, `⛔`, `🏁`, custom Dataview fields) live.
+		const sourceLinesByTaskId: Map<string, string> = new Map();
+		const sourceFileLinesCache: Map<string, string[]> = new Map();
 
 		// Categorize tasks by their target file and action needed
 		for (const lt of tasks) {
@@ -108,8 +122,16 @@ export class VaultSyncCoordinator {
 						const fileRecord = await getFile(lt.file);
 						const oldProjectId = fileRecord?.defaultProjectId;
 						const oldProjectGone = !!oldProjectId && pausedProjects.has(oldProjectId);
+						const userManagedTarget = userManagedFileByProject.get(task.projectId);
+						// The current file is a stray plugin-managed duplicate of
+						// the same list. Treat the user's file as the target so the
+						// task moves there instead of staying in the duplicate.
+						const isStrayDuplicate = fileRecord?.defaultProjectId === task.projectId
+							&& fileRecord?.managedByPlugin !== false
+							&& !!userManagedTarget
+							&& userManagedTarget !== lt.file;
 						if (!oldProjectGone) {
-							targetFile = lt.file;
+							targetFile = isStrayDuplicate ? userManagedTarget : lt.file;
 						}
 					}
 				}
@@ -146,6 +168,10 @@ export class VaultSyncCoordinator {
 					const oldFile = lt.file;
 					const taskId = (task.id || (task as { taskId?: string }).taskId) ?? '';
 					movedTaskIds.add(taskId);
+					const oldLine = await this.readTaskLineFromFile(oldFile, taskId, sourceFileLinesCache);
+					if (oldLine) {
+						sourceLinesByTaskId.set(taskId, oldLine);
+					}
 					if (!fileGroups.has(oldFile)) {
 						fileGroups.set(oldFile, { toAdd: [], toUpdate: [], toDelete: [] });
 					}
@@ -167,7 +193,7 @@ export class VaultSyncCoordinator {
 		const proceedWithDeletions = await this.confirmDeletions(fileGroups, movedTaskIds);
 
 		// Process each file group
-		await this.processFileGroups(fileGroups, proceedWithDeletions, tasks, dbUpdates);
+		await this.processFileGroups(fileGroups, proceedWithDeletions, tasks, dbUpdates, sourceLinesByTaskId);
 
 		// Tasks belonging to deleted lists may still have lines left behind in
 		// other files (for example when a previous cleanup failed). Remove those
@@ -212,8 +238,10 @@ export class VaultSyncCoordinator {
 	 * Priority:
 	 * 1. If task has default project ID, check if it exists in any unassociated vault files
 	 *    (handles multi-device sync where files arrive before DB is updated)
-	 * 2. File associated with the task's specific project (with folder structure if enabled)
-	 * 3. File associated with the default project
+	 * 2. The file the list is already mapped to, when it still exists (honors
+	 *    user-chosen folders that the one-level TickTick layout cannot express)
+	 * 3. File derived from the project/folder structure (if enabled)
+	 * 4. File associated with the default project
 	 */
 	private async determineTargetFile(
 		task: ITask,
@@ -234,6 +262,18 @@ export class VaultSyncCoordinator {
 
 		if (cache.has(task.projectId)) {
 			return cache.get(task.projectId)!;
+		}
+
+		// Prefer the file the list is already mapped to. A list created in a
+		// user-chosen folder can live below several folder levels, which the
+		// one-level TickTick folder layout cannot reproduce. Deriving the path
+		// from the folder rules would create a stray duplicate instead of
+		// using the existing file.
+		const mappedFile = await this.plugin.fileMetadataService.getFilepathForProjectId(task.projectId);
+		if (mappedFile && this.app.vault.getAbstractFileByPath(mappedFile) instanceof TFile) {
+			log.debug(`Using existing file for task ${task.id}'s list: ${mappedFile}`);
+			cache.set(task.projectId, mappedFile);
+			return mappedFile;
 		}
 
 		// Use FolderSyncService if available (handles folder structure)
@@ -370,13 +410,43 @@ export class VaultSyncCoordinator {
 	}
 
 	/**
+	 * Find the line a task currently occupies in a file. Used to carry fields
+	 * TickTick doesn't model across a move to another file.
+	 */
+	private async readTaskLineFromFile(
+		filePath: string | undefined,
+		taskId: string,
+		cache: Map<string, string[]>
+	): Promise<string | undefined> {
+		if (!filePath || !taskId) {
+			return undefined;
+		}
+		let lines = cache.get(filePath);
+		if (!lines) {
+			const file = this.app.vault.getAbstractFileByPath(filePath);
+			if (!(file instanceof TFile)) {
+				return undefined;
+			}
+			try {
+				lines = (await this.app.vault.cachedRead(file)).split('\n');
+			} catch (error) {
+				log.warn(`Could not read ${filePath} while moving a task:`, error);
+				return undefined;
+			}
+			cache.set(filePath, lines);
+		}
+		return lines.find(line => /^\s*[-*+] \[[^\]]*\]/.test(line) && line.includes(taskId));
+	}
+
+	/**
 	 * Process file groups - handle deletions, updates, and additions
 	 */
 	private async processFileGroups(
 		fileGroups: Map<string, { toAdd: ITask[], toUpdate: ITask[], toDelete: ITask[] }>,
 		proceedWithDeletions: boolean,
 		allTasks: LocalTask[],
-		dbUpdates: { localId: string, changes: Partial<LocalTask> }[]
+		dbUpdates: { localId: string, changes: Partial<LocalTask> }[],
+		sourceLines?: Map<string, string>
 	): Promise<void> {
 		for (const [filePath, group] of fileGroups) {
 			const file = this.app.vault.getAbstractFileByPath(filePath);
@@ -397,12 +467,12 @@ export class VaultSyncCoordinator {
 
 			// 2. Handle Updates
 			if (group.toUpdate.length > 0) {
-				await this.plugin.fileOperation?.synchronizeToVault(filePath, group.toUpdate, true);
+				await this.plugin.fileOperation?.synchronizeToVault(filePath, group.toUpdate, true, sourceLines);
 			}
 
 			// 3. Handle Additions
 			if (group.toAdd.length > 0) {
-				await this.plugin.fileOperation?.synchronizeToVault(filePath, group.toAdd, false);
+				await this.plugin.fileOperation?.synchronizeToVault(filePath, group.toAdd, false, sourceLines);
 			}
 		}
 	}

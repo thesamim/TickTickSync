@@ -159,6 +159,9 @@ export class TickTickService {
 		} finally {
 			// NEW: Clear TaskCache
 			this.plugin.taskCache?.clear();
+			// Keep the synchronous file-menu index aligned with the files and
+			// lists produced by this sync.
+			await this.plugin.listLifecycleService?.refreshFileMenuIndex();
 			const endTime = performance.now();
 			log.debug(`TickTick scheduled synchronization task completed at ${new Date().toLocaleString()}, took ${(endTime - startTime).toFixed(2)} ms`);
 		}
@@ -592,6 +595,12 @@ export class TickTickService {
 				const dbFile = await getFile(file.path);
 				if (!dbFile) {
 					await this.registerNewVaultFile(file, allProjects);
+				} else if (dbFile.managedByPlugin === false) {
+					// The user explicitly placed this file in a folder, so its
+					// project mapping is authoritative. The basename may not
+					// match the list name exactly (sanitized characters), and
+					// re-deriving it here would clear the mapping.
+					log.debug(`[checkDB] Skipping ${file.path}: user-managed file keeps its project mapping`);
 				} else {
 					const fileName = file.basename;
 					const matchingProject = allProjects.find(p => p.name === fileName);
@@ -900,6 +909,10 @@ export class TickTickService {
 	async openTask(taskId: string): Promise<void> {
 		//NEW: Use TaskOperationsService
 		await this.plugin.taskOperationsService.reopenTask(taskId);
+	}
+
+	async abandonTask(taskId: string): Promise<void> {
+		await this.plugin.taskOperationsService.abandonTask(taskId);
 	}
 
 	// private async syncTickTickToObsidian(): Promise<boolean> {

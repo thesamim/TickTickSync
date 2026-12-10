@@ -21,6 +21,7 @@
 - [Getting Started](getting-started.md) — install and set up the plugin
 - [Configuration](configuration/index.md) — customize sync behavior, defaults, and limits
 - [Task Format](task-format.md) — syntax reference for dates, priorities, and projects
+- [Lists and Folders](lists-and-folders.md) — create, archive, restore and delete lists from Obsidian
 - [Notes](configuration/notes.md) — how notes are synchronized
 - [Changelog](changelog.md) — version history and notable changes
 
@@ -28,21 +29,21 @@
 
 ###  From Obsidian
 
-    1. Open Obsidian **Settings** → **Community plugins**
-    2. Make sure **Restricted mode** is off
-    3. Click **Browse** and search for "TickTickSync"
-    4. Click **Install**, then **Enable**
+1. Open Obsidian **Settings** → **Community plugins**
+2. Make sure **Restricted mode** is off
+3. Click **Browse** and search for "TickTickSync"
+4. Click **Install**, then **Enable**
 
 ###  Via BRAT
+1. Install [Obsidian42 - BRAT](https://obsidian.md/plugins?id=obsidian42-brat) from Community Plugins
+2. Add `https://github.com/thesamim/TickTickSync` via BRAT
 
-    1. Install [Obsidian42 - BRAT](https://obsidian.md/plugins?id=obsidian42-brat) from Community Plugins
-    2. Add `https://github.com/thesamim/TickTickSync` via BRAT
 
 ###  Manual
 
-    1. Download the [latest release](https://github.com/thesamim/TickTickSync/releases)
-    2. Extract the zip to your vault's `.obsidian/plugins/tickticksync/` folder
-    3. Enable the plugin in Obsidian settings
+1. Download the [latest release](https://github.com/thesamim/TickTickSync/releases)
+2. Extract the zip to your vault's `.obsidian/plugins/tickticksync/` folder
+3. Enable the plugin in Obsidian settings
 
 ## License
 

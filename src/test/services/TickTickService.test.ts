@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
+import { TFile } from 'obsidian';
 import { TickTickService } from '@/services/index';
 import { getSettings, getDefaultFolder } from '@/settings';
 import { getAllProjects } from '@/db/projects';
@@ -479,6 +480,41 @@ describe('TickTickService', () => {
 			expect(upsertFile).not.toHaveBeenCalledWith(expect.any(String), 'proj-a');
 			const folderSync = (mockPlugin as { folderSyncService: { resolveFileLocationConflict: Mock } }).folderSyncService;
 			expect(folderSync.resolveFileLocationConflict).not.toHaveBeenCalled();
+		});
+	});
+
+	describe('checkDataBase - user-managed files', () => {
+		it('keeps an explicitly placed file mapped to its project', async () => {
+			(getSettings as Mock).mockReturnValue({ keepProjectFolders: false });
+			const path = 'this/is/deep/List Name.md';
+			const vaultFile = Object.create(TFile.prototype);
+			const plugin = mockPlugin as {
+				saveSettings: Mock;
+				app: {
+					vault: {
+						getMarkdownFiles: Mock;
+						getAbstractFileByPath: Mock;
+					};
+				};
+			};
+			plugin.saveSettings = vi.fn();
+			plugin.app.vault.getMarkdownFiles.mockReturnValue([
+				{ path, basename: 'List Name', name: 'List Name.md' },
+			]);
+			plugin.app.vault.getAbstractFileByPath.mockReturnValue(vaultFile);
+			(getFile as Mock).mockResolvedValue({
+				path,
+				defaultProjectId: 'proj-a',
+				managedByPlugin: false,
+			});
+			vi.spyOn(service, 'getProjects').mockResolvedValue([
+				{ id: 'proj-a', name: 'List Name: Deep' },
+			] as never);
+			service.api = undefined as never;
+
+			await service.checkDataBase();
+
+			expect(upsertFile).not.toHaveBeenCalled();
 		});
 	});
 });

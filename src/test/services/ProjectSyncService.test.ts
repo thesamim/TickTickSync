@@ -19,7 +19,7 @@ vi.mock('@/utils/logger', () => ({
 }));
 
 const projectsTable = new Map<string, { id: string; project: IProject }>();
-const filesTable = new Map<string, { path: string; defaultProjectId?: string }>();
+const filesTable = new Map<string, { path: string; defaultProjectId?: string; managedByPlugin?: boolean }>();
 
 vi.mock('@/db/dexie', () => ({
 	db: {
@@ -158,6 +158,28 @@ describe('ProjectSyncService.saveProjectsToCache', () => {
 		await svc.checkProjectRename('proj-a', 'Work Stuff');
 
 		expect(updateFilePath).toHaveBeenCalledWith('Work.md', 'Work Stuff.md');
+	});
+
+	it('keeps a user-managed file in its folder when the list is renamed', async () => {
+		const { plugin, updateFilePath } = makePlugin();
+		const svc = new ProjectSyncService(
+			{ vault: { getAbstractFileByPath: () => null } } as never,
+			plugin as never
+		);
+
+		projectsTable.set('proj-a', { id: 'proj-a', project: { id: 'proj-a', name: 'Old Name' } as IProject });
+		filesTable.set('this/is/deep/Old Name.md', {
+			path: 'this/is/deep/Old Name.md',
+			defaultProjectId: 'proj-a',
+			managedByPlugin: false,
+		});
+
+		await svc.checkProjectRename('proj-a', 'New Name');
+
+		expect(updateFilePath).toHaveBeenCalledWith(
+			'this/is/deep/Old Name.md',
+			'this/is/deep/New Name.md'
+		);
 	});
 
 	it('re-creates a file entry for a cached project whose vault file is gone', async () => {

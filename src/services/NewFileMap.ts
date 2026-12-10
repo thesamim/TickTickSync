@@ -3,6 +3,9 @@ import type { ITask } from '@/api/types/Task';
 import type TickTickSync from '@/main';
 import { getSettings } from '@/settings';
 import log from '@/utils/logger';
+import { TASK_CHECKBOX_SOURCE } from '@/taskStatus';
+
+const TWO_SPACE_CHECKLIST = new RegExp(`^\\s{2}- ${TASK_CHECKBOX_SOURCE}`);
 
 export interface ITaskRecord {
 	ID?: string;
@@ -288,7 +291,7 @@ export class NewFileMap {
 			if (this.plugin.taskParser.isNoteLevel(line, parentTabs)) {
 				continue;
 			}
-			const isTwoSpaceChecklist = /^\s{2}- \[([xX ])]/.test(line);
+			const isTwoSpaceChecklist = TWO_SPACE_CHECKLIST.test(line);
 			const hasItemId = !!this.plugin.taskParser?.getLineItemId(line);
 			const hasTickId = this.plugin.taskParser?.hasTickTickId(line);
 			const hasTag = this.plugin.taskParser?.hasTickTickTag(line);

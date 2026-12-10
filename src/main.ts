@@ -28,6 +28,7 @@ import { MarkdownProcessor } from '@/query/MarkdownProcessor';
 import store from '@/store';
 import { DateMan } from '@/dateMan';
 import { NewFileMap } from '@/services/NewFileMap';
+import { TASK_STATUS, VAULT_ONLY_OPEN_CHECKBOX, getTaskStatusFromLineText, statusAfterCheckboxClick } from '@/taskStatus';
 
 //logging
 import log from '@/utils/logger';
@@ -384,7 +385,31 @@ export default class TickTickSync extends Plugin {
 			if (this.taskParser.isMarkdownTask(clickedText)) {
 				const taskId = this.taskParser.getTickTickId(clickedText);
 				if (taskId) {
-					if (bOpenTask) {
+					const localTask = await this.taskRepository.loadTaskById(taskId);
+					const { getPausedProjectIds } = await import('@/db/projects');
+					const pausedProjectIds = await getPausedProjectIds();
+					if (localTask?.projectId && pausedProjectIds.has(localTask.projectId)) {
+						log.debug(`Ignoring checkbox click for task ${taskId} in paused list ${localTask.projectId}`);
+						return;
+					}
+
+					// `target.checked` cannot distinguish DONE from CANCELLED,
+					// so combine it with the status rendered in the line.
+					const lineStatus = getTaskStatusFromLineText(clickedText);
+					const nextStatus = statusAfterCheckboxClick(bOpenTask, lineStatus);
+
+					// `[/]` is vault-only OPEN. Obsidian may render it as checked
+					// and toggle it back to `[ ]`; keep the in-progress marker
+					// unless the task was actually closed or marked won't do.
+					if (nextStatus === TASK_STATUS.OPEN && localTask?.checkboxCharacter === VAULT_ONLY_OPEN_CHECKBOX) {
+						await this.service.openTask(taskId);
+						await this.fileOperation.uncompleteTaskInTheFile(taskId);
+						return;
+					}
+
+					if (nextStatus === TASK_STATUS.WONT_DO) {
+						await this.service.abandonTask(taskId);
+					} else if (nextStatus === TASK_STATUS.COMPLETED) {
 						await this.service.closeTask(taskId);
 					} else {
 						await this.service.openTask(taskId);
@@ -648,6 +673,67 @@ export default class TickTickSync extends Plugin {
 				const { PauseResumeListModal } = await import('./modals/PauseResumeListModal');
 				new PauseResumeListModal(this.app, lists, async (list) => {
 					await this.listLifecycleService?.setListPaused(list.id, !list.paused);
+				}).open();
+			}
+		});
+
+		this.addCommand({
+			id: 'tts-create-list',
+			name: 'Create a TickTick list',
+			callback: async () => {
+				const { CreateListModal } = await import('./modals/CreateListModal');
+				const result = await new CreateListModal(this.app).showModal();
+				if (!result) return;
+				await this.listLifecycleService?.createList(result.name, result.folder);
+			}
+		});
+
+		this.addCommand({
+			id: 'tts-archive-list',
+			name: 'Archive a TickTick list',
+			callback: async () => {
+				const lists = (await this.listLifecycleService?.getActionableLists() ?? [])
+					.filter(list => !list.archived);
+				if (lists.length === 0) {
+					new Notice('No active lists available to archive.');
+					return;
+				}
+				const { ListPickerModal } = await import('./modals/ListPickerModal');
+				new ListPickerModal(this.app, lists, 'Select a list to archive', async (list) => {
+					await this.listLifecycleService?.archiveList(list.id);
+				}).open();
+			}
+		});
+
+		this.addCommand({
+			id: 'tts-restore-list',
+			name: 'Restore an archived TickTick list',
+			callback: async () => {
+				const lists = (await this.listLifecycleService?.getActionableLists() ?? [])
+					.filter(list => list.archived);
+				if (lists.length === 0) {
+					new Notice('No archived lists available to restore.');
+					return;
+				}
+				const { ListPickerModal } = await import('./modals/ListPickerModal');
+				new ListPickerModal(this.app, lists, 'Select a list to restore', async (list) => {
+					await this.listLifecycleService?.restoreList(list.id);
+				}).open();
+			}
+		});
+
+		this.addCommand({
+			id: 'tts-delete-list',
+			name: 'Delete a TickTick list',
+			callback: async () => {
+				const lists = await this.listLifecycleService?.getActionableLists() ?? [];
+				if (lists.length === 0) {
+					new Notice('No lists available to delete.');
+					return;
+				}
+				const { ListPickerModal } = await import('./modals/ListPickerModal');
+				new ListPickerModal(this.app, lists, 'Select a list to delete', async (list) => {
+					await this.listLifecycleService?.requestDeleteList(list.id);
 				}).open();
 			}
 		});

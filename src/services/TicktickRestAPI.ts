@@ -1,13 +1,16 @@
 import type { ITask } from '@/api/types/Task';
 import type { ITag } from '@/api/types/Tag';
 import { type IBatch, Tick } from '@/api';
+import { TickTickApiError, type ITickTickErrorPayload } from '@/api/errors';
 import { App, Notice } from 'obsidian';
 import TickTickSync from '@/main';
-import type { IProject } from '@/api/types/Project';
+import type { IProject, IProjectCreateResult } from '@/api/types/Project';
+import type { IProjectGroupCreateResult } from '@/api/types/ProjectGroup';
 import { getSettings, updateSettings } from '@/settings';
 //logging
 import log from '@/utils/logger';
 import { getTick } from '@/api/tick_singleton_factory';
+import { TASK_STATUS, isOpenStatus, normalizeTaskStatus } from '@/taskStatus';
 
 export class TickTickRestAPI {
 	get checkpoint(): number {
@@ -155,12 +158,115 @@ export class TickTickRestAPI {
 		}
 	}
 
+	async createProject(name: string, sortOrder?: number, groupId?: string) {
+		await this.initializeAPI();
+		let result: IProjectCreateResult | null | undefined;
+		try {
+			result = await this.api?.createProject(name, sortOrder, groupId);
+		} catch (error) {
+			if (error instanceof TickTickApiError) throw error;
+			throw new Error(`Error creating project: ${error instanceof Error ? error.message : String(error)}`);
+		}
+		// The low-level client returns null on failure; the reason lives in
+		// lastError. Surface it instead of letting the caller guess.
+		if (!result) {
+			throw this.buildApiError('Create Project');
+		}
+		return result;
+	}
+
+	/**
+	 * Create a TickTick folder (project group). Used when the user picks a vault
+	 * folder that does not exist as a TickTick folder yet, so the new list can
+	 * be created inside it.
+	 */
+	async createProjectGroup(name: string, sortOrder?: number, id?: string): Promise<IProjectGroupCreateResult> {
+		await this.initializeAPI();
+		let result: IProjectGroupCreateResult | null | undefined;
+		try {
+			result = await this.api?.createProjectGroup(name, sortOrder, id);
+		} catch (error) {
+			if (error instanceof TickTickApiError) throw error;
+			throw new Error(`Error creating project group: ${error instanceof Error ? error.message : String(error)}`);
+		}
+		if (!result) {
+			throw this.buildApiError('Create Project Group');
+		}
+		return result;
+	}
+
+	/**
+	 * Convert the low-level client's `lastError` into a typed error. TickTick
+	 * puts `{ errorId, errorCode, errorMessage }` in the body, but older paths
+	 * may leave plain strings, so both shapes are handled.
+	 */
+	private buildApiError(operation: string): TickTickApiError {
+		const lastError = this.api?.lastError as
+			{ operation?: string; statusCode?: number; errorMessage?: unknown } | undefined;
+		const statusCode = lastError?.statusCode;
+		const raw = lastError?.errorMessage;
+
+		let code: string | undefined;
+		let errorId: string | undefined;
+		let message: string | undefined;
+
+		if (typeof raw === 'string') {
+			message = raw;
+		} else if (raw && typeof raw === 'object') {
+			const payload = raw as ITickTickErrorPayload;
+			code = typeof payload.errorCode === 'string' ? payload.errorCode : undefined;
+			errorId = typeof payload.errorId === 'string' ? payload.errorId : undefined;
+			message = typeof payload.errorMessage === 'string' ? payload.errorMessage : undefined;
+			// TickTick often repeats the code as the message (exceed_quota).
+			// Prefer the code in that case so the modal does not repeat itself.
+			if (message && code && message === code) {
+				message = undefined;
+			}
+		}
+
+		log.error(`${operation} failed:`, lastError ?? 'no error details');
+
+		return new TickTickApiError(
+			message
+			?? code
+			?? (statusCode ? `TickTick returned HTTP ${statusCode}.` : 'TickTick returned an unknown error.'),
+			{ code, statusCode, errorId, payload: raw }
+		);
+	}
+
 	async updateProject(projectId: IProject) {
 		await this.initializeAPI();
 		try {
 			return await this.api?.updateProject(projectId);
 		} catch (error) {
 			throw new Error(`Error updating project: ${error instanceof Error ? error.message : String(error)}`);
+		}
+	}
+
+	async archiveProject(project: IProject) {
+		await this.initializeAPI();
+		try {
+			return await this.api?.archiveProject(project);
+		} catch (error) {
+			throw new Error(`Error archiving project: ${error instanceof Error ? error.message : String(error)}`);
+		}
+	}
+
+	async restoreProject(project: IProject) {
+		await this.initializeAPI();
+		try {
+			return await this.api?.restoreProject(project);
+		} catch (error) {
+			throw new Error(`Error restoring project: ${error instanceof Error ? error.message : String(error)}`);
+		}
+	}
+
+	async deleteProject(projectId: string) {
+		await this.initializeAPI();
+		try {
+			return await this.api?.deleteProject(projectId);
+		} catch (error) {
+			throw new Error(`Error deleting project: ${error instanceof Error ? error.message : String(error)}`);
 		}
 	}
 
@@ -201,6 +307,7 @@ export class TickTickRestAPI {
 		try {
 			const saveDateHolder = taskToUpdate.dateHolder;
 			const saveLineHash = taskToUpdate.lineHash;
+			const saveCheckboxCharacter = taskToUpdate.checkboxCharacter;
 			const updateResult = await this.api?.updateTask(taskToUpdate);
 			if (!updateResult) {
 				//bad shit happened.
@@ -216,12 +323,19 @@ export class TickTickRestAPI {
 				if (serverTask) {
 					serverTask.dateHolder = saveDateHolder;
 					serverTask.lineHash = saveLineHash;
+					// The server response has no knowledge of vault-only statuses.
+					serverTask.checkboxCharacter = isOpenStatus(serverTask.status)
+						? saveCheckboxCharacter
+						: undefined;
 					return serverTask;
 				}
 			}
 			// Return original input when update failed so callers don't save a corrupt empty object
 			taskToUpdate.dateHolder = saveDateHolder;
 			taskToUpdate.lineHash = saveLineHash;
+			taskToUpdate.checkboxCharacter = isOpenStatus(taskToUpdate.status)
+				? saveCheckboxCharacter
+				: undefined;
 			return taskToUpdate;
 		} catch (error) {
 			throw new Error(`Error updating task: ${error instanceof Error ? error.message : String(error)}`);
@@ -234,7 +348,11 @@ export class TickTickRestAPI {
 		try {
 			let task = await this.api?.getTask(taskId, projectId);
 			if (task) {
-				task.status = taskStatus;
+				task.status = normalizeTaskStatus(taskStatus);
+				// A reopened task must not retain a done/cancelled emoji date.
+				if (isOpenStatus(task.status)) {
+					task.completedTime = '';
+				}
 				const isSuccess = await this.api?.updateTask(task);
 				// log.debug(`Task ${taskId} is reopened`)
 				return (isSuccess);
@@ -252,7 +370,7 @@ export class TickTickRestAPI {
 	async OpenTask(taskId: string, projectId: string) {
 		await this.initializeAPI();
 		try {
-			void this.modifyTaskStatus(taskId, projectId, 0);
+			void this.modifyTaskStatus(taskId, projectId, TASK_STATUS.OPEN);
 		} catch (error) {
 			log.error('Error open a task:', error);
 			return;
@@ -263,11 +381,23 @@ export class TickTickRestAPI {
 	async CloseTask(taskId: string, projectId: string): Promise<boolean> {
 		await this.initializeAPI();
 		try {
-			const result = await this.modifyTaskStatus(taskId, projectId, 2);
+			const result = await this.modifyTaskStatus(taskId, projectId, TASK_STATUS.COMPLETED);
 			return Boolean(result);
 		} catch (error) {
 			log.error('Error closing task:', error);
 			throw error; // Throw an error so that the caller can catch and handle it
+		}
+	}
+
+	// Mark a task as "Won't do" in TickTick API
+	async AbandonTask(taskId: string, projectId: string): Promise<boolean> {
+		await this.initializeAPI();
+		try {
+			const result = await this.modifyTaskStatus(taskId, projectId, TASK_STATUS.WONT_DO);
+			return Boolean(result);
+		} catch (error) {
+			log.error("Error marking task won't do:", error);
+			throw error;
 		}
 	}
 

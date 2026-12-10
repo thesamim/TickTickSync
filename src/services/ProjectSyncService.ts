@@ -190,12 +190,19 @@ export class ProjectSyncService {
 				currentFilePath = currentFile.path;
 			}
 
+			const safeProjectName = ttProjectName.replace(/[\\/:*?"<>|]/g, '-').replace(/\s+/g, ' ').trim();
 			let newFilePath: string;
-			if (this.folderSyncService) {
+			if (currentFile?.managedByPlugin === false) {
+				// A file the user placed in a specific folder keeps that folder;
+				// only its filename follows the new list name.
+				const parent = currentFile.path.includes('/')
+					? currentFile.path.substring(0, currentFile.path.lastIndexOf('/'))
+					: '';
+				newFilePath = parent ? `${parent}/${safeProjectName}.md` : `${safeProjectName}.md`;
+			} else if (this.folderSyncService) {
 				newFilePath = await this.folderSyncService.getFilePathForProject(ttProjectId, ttProjectName, ttProject?.groupId);
 			} else {
 				const folder = getDefaultFolder();
-				const safeProjectName = ttProjectName.replace(/[\\/:*?"<>|]/g, '-').replace(/\s+/g, ' ').trim();
 				newFilePath = (folder ? folder + "/" : "") + safeProjectName + '.md';
 			}
 

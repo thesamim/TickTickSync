@@ -103,7 +103,8 @@ function makeFileOperationEnv(options: {
 	fileContent: string;
 	loadTaskById?: (id: string) => Promise<ITask | null>;
 	isParentIdChanged?: (lineTask: ITask, savedTask: ITask) => boolean;
-}): FileOperationEnv {
+	convertTaskToLine?: (task: ITask, numTabs: number, sourceLine?: string) => Promise<string>;
+}): FileOperationEnv & { convertTaskToLine: ReturnType<typeof vi.fn> } {
 	let written = '';
 	const file = makeTFile('TODO/Work.md');
 
@@ -119,13 +120,16 @@ function makeFileOperationEnv(options: {
 	} as unknown as App;
 
 	const upsertTask = vi.fn(async (_task: ITask, _file?: string, _timestamp?: number) => {});
+	const convertTaskToLine = vi.fn(
+		options.convertTaskToLine
+			?? (async (task: ITask) => `- [ ] ${task.title} #ticktick %%[ticktick_id:: ${task.id}]%%`)
+	);
 	const plugin = {
 		app,
 		fileOperation: { readFileContent: async () => options.fileContent },
 		taskParser: {
 			...taskParserStub,
-			convertTaskToLine: async (task: ITask) =>
-				`- [ ] ${task.title} #ticktick %%[ticktick_id:: ${task.id}]%%`,
+			convertTaskToLine,
 			isProjectIdChanged: async () => false,
 			isParentIdChanged: options.isParentIdChanged ?? (() => false),
 			getNoteString: () => '',
@@ -147,7 +151,7 @@ function makeFileOperationEnv(options: {
 	} as unknown as TickTickSync;
 
 	const fileOperation = new FileOperation(app, plugin);
-	return { fileOperation, upsertTask, getWritten: () => written };
+	return { fileOperation, upsertTask, convertTaskToLine, getWritten: () => written };
 }
 
 describe('NewFileMap.updateTask', () => {
@@ -215,6 +219,49 @@ describe('persistToFile: a task marked for update but missing from the file', ()
 		const [taskArg, pathArg] = upsertTask.mock.calls[0];
 		expect(taskArg.id).toBe('task-1');
 		expect(pathArg).toBeUndefined();
+	});
+});
+
+describe('persistToFile: fields TickTick does not model', () => {
+	const DECORATED_LINE = '- [ ] a task 🆔 rjdl5o ⛔ joiyqb #ticktick %%[ticktick_id:: task-1]%%';
+
+	it('passes the existing line to convertTaskToLine on an update', async () => {
+		const { fileOperation, convertTaskToLine } = makeFileOperationEnv({
+			fileContent: `${STUB}\n${DECORATED_LINE}`,
+		});
+
+		await fileOperation.synchronizeToVault('TODO/Work.md', [aTask], true);
+
+		expect(convertTaskToLine).toHaveBeenCalledWith(
+			expect.objectContaining({ id: 'task-1' }),
+			0,
+			DECORATED_LINE
+		);
+	});
+
+	it('uses a supplied source line when the task is added to a file with no line yet', async () => {
+		const convertTaskToLine = vi.fn(async (task: ITask, _numTabs: number, sourceLine?: string) =>
+			`- [ ] ${task.title} #ticktick %%[ticktick_id:: ${task.id}]%%`
+			+ (sourceLine?.match(/🆔 \S+/)?.[0] ? ` ${sourceLine.match(/🆔 \S+/)![0]}` : '')
+		);
+		const { fileOperation, getWritten } = makeFileOperationEnv({
+			fileContent: STUB,
+			convertTaskToLine,
+		});
+
+		await fileOperation.synchronizeToVault(
+			'TODO/Work.md',
+			[aTask],
+			false,
+			new Map([['task-1', DECORATED_LINE]])
+		);
+
+		expect(convertTaskToLine).toHaveBeenCalledWith(
+			expect.objectContaining({ id: 'task-1' }),
+			0,
+			DECORATED_LINE
+		);
+		expect(getWritten()).toContain('🆔 rjdl5o');
 	});
 });
 

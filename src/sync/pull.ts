@@ -6,6 +6,7 @@ import type { LocalTask, SyncMeta } from "@/db/schema";
 import { updateSettings } from '@/settings';
 import log from '@/utils/logger';
 import { getPausedProjectIds } from '@/db/projects';
+import { isOpenStatus, normalizeTaskStatus } from '@/taskStatus';
 
 /** Resolve a task identifier that may appear as `id` or `taskId`. */
 function resolveTaskId(task: { id?: string; taskId?: string }): string | undefined {
@@ -39,7 +40,7 @@ export async function pullFromTickTick(
 	const toPut: LocalTask[] = [];
 
 	for (const rt of update) {
-		if (pausedProjectIds.has((rt as any).projectId)) {
+		if (pausedProjectIds.has(rt.projectId)) {
 			continue;
 		}
 		const remoteId = resolveTaskId(rt);
@@ -51,9 +52,14 @@ export async function pullFromTickTick(
 		const local = localMap.get(remoteId);
 		const remoteUpdatedAt = rt.modifiedTime ? new Date(rt.modifiedTime).getTime() : Date.now();
 
+		// Keep the three supported statuses consistent even when a cached or
+		// restored record contains a numeric value as a string.
+		rt.status = normalizeTaskStatus(rt.status);
+		const statusChanged = !!local && normalizeTaskStatus(local.task.status) !== rt.status;
+
 		// Echo suppression: skip pulling tasks that this device last modified
 		// and that haven't been changed on TickTick since our push.
-		if (local && local.lastModifiedByDeviceId === meta.deviceId && local.task.modifiedTime === rt.modifiedTime) {
+		if (local && !statusChanged && local.lastModifiedByDeviceId === meta.deviceId && local.task.modifiedTime === rt.modifiedTime) {
 			// log.debug("[TickTickSync] Skipping echo update for task", remoteId);
 			continue;
 		}
@@ -61,6 +67,12 @@ export async function pullFromTickTick(
 		// Ensure dateHolder is correctly merged with local task if available
 		if (local) {
 			ticktickRestApi.plugin.dateMan?.addDateHolderToTask(rt, local.task);
+			// `[/]` is a vault-only OPEN presentation. Carry it across a pull so
+			// an open task is not silently rewritten to `[ ]`, but drop it as
+			// soon as either side is closed/cancelled.
+			rt.checkboxCharacter = isOpenStatus(rt.status) && isOpenStatus(local.task.status)
+				? local.task.checkboxCharacter
+				: undefined;
 		}
 
 		const remoteLocalTask: LocalTask = {
@@ -71,7 +83,10 @@ export async function pullFromTickTick(
 			file: local?.file ?? "",
 			source: "ticktick",
 			deleted: rt.deleted === 1,
-			lastVaultSync: local?.lastVaultSync
+			// A status change must always be rewritten to the vault, even when
+			// TickTick did not advance modifiedTime or the local clock makes
+			// the old lastVaultSync look newer than the remote update.
+			lastVaultSync: statusChanged ? undefined : local?.lastVaultSync
 		};
 
 		const { resolved, conflictDetected, winner } = resolveTaskConflict(local, remoteLocalTask);
