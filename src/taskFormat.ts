@@ -39,6 +39,24 @@ export const DATE_EMOJI = {
 
 export type TaskDateKey = keyof typeof DATE_EMOJI;
 
+/** `[09:00]` or `[09:00 - 17:00]` time range, with capture groups 1 and 2. */
+export const TIMES_SOURCE = '\\[\\s*(\\d{1,2}:\\d{2})(?:\\s*-\\s*(\\d{1,2}:\\d{2}))?\\s*\\]';
+
+/**
+ * Strip a Tasks emoji date plus its optional trailing time. Used when deriving
+ * a title from a rendered task line, so metadata never reaches TickTick.
+ */
+export const DATE_EMOJI_STRIP_SOURCE = `[${Object.values(DATE_EMOJI)
+	.map(dateEmoji => escapeRegExp(dateEmoji))
+	.join('')}]\\s(\\d{4}-\\d{2}-\\d{2})(\\s\\d{1,}:\\d{2})?`;
+
+/**
+ * One Tasks emoji date. Capture groups: 1 = emoji, 2 = date, 3 = optional time.
+ */
+export function emojiDateSource(dateEmoji: string): string {
+	return `(${escapeRegExp(dateEmoji)})\\s(\\d{4}-\\d{2}-\\d{2})\\s*(\\d{1,}:\\d{2})*`;
+}
+
 /**
  * Dataview field names used by the Tasks plugin, keyed by the dateHolder key
  * TickTickSync already uses internally.
@@ -116,7 +134,7 @@ const RESERVED_DATAVIEW_FIELDS = new Set(
 // at the first closing bracket, which matches how Tasks reads inline fields.
 const DATAVIEW_INLINE_FIELD_SCAN = /[[(]\s*([A-Za-z][\w-]*)\s*::\s*([^\])]*?)\s*,?\s*[\])]/gu;
 
-function escapeRegExp(value: string): string {
+export function escapeRegExp(value: string): string {
 	return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
@@ -257,8 +275,21 @@ export function mergeUnknownDataviewFields(
 }
 
 // Matches the Tasks plugin's id grammar (`TaskSerializer/DefaultTaskSerializer`).
-const TASK_ID_SOURCE = '[a-zA-Z0-9-_]+';
-const TASK_ID_SEQUENCE_SOURCE = `${TASK_ID_SOURCE}(?: *, *${TASK_ID_SOURCE})*`;
+export const TASK_ID_SOURCE = '[a-zA-Z0-9-_]+';
+export const TASK_ID_SEQUENCE_SOURCE = `${TASK_ID_SOURCE}(?: *, *${TASK_ID_SOURCE})*`;
+
+/**
+ * A single inline task-id marker. With no argument this captures the id in
+ * group 1 and accepts both formats the plugin reads: `%%[ticktick_id:: id]%%`
+ * and `[ticktick_id:: id]`. With an id, it matches only that id and escapes it
+ * so runtime values can never be interpreted as regex syntax.
+ */
+export function taskIdMarkerSource(taskId?: string): string {
+	const idSource = taskId === undefined ? `(${TASK_ID_SOURCE})` : escapeRegExp(taskId);
+	return `(?:%%)?\\[ticktick_id::\\s*${idSource}\\s*\\](?:%%)?`;
+}
+
+export const TASK_ID_MARKER_SOURCE = taskIdMarkerSource();
 // Tasks tolerates an optional Unicode variation selector after its emojis.
 const EMOJI_VARIATION_SELECTOR = '\uFE0F?';
 

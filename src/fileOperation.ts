@@ -9,6 +9,7 @@ import { TaskDeletionModal } from './modals/TaskDeletionModal';
 import { getProjectById } from '@/db/projects';
 import { db } from '@/db/dexie';
 import { TASK_STATUS, replaceTaskCheckbox } from '@/taskStatus';
+import { TASK_ID_MARKER_SOURCE, taskIdMarkerSource } from '@/taskFormat';
 
 export class FileOperation {
 	app: App;
@@ -300,9 +301,9 @@ export class FileOperation {
 				try {
 					const content = await this.readFileContent(currentFile);
 					for (let taskListKey in taskList) {
-						// Only consider task ids that appear in the exact TickTick metadata pattern
-						// %%[ticktick_id:: <hex>]%% where <hex> is 24 hex chars
-						const pattern = new RegExp(`%%\\[ticktick_id::\\s*${taskListKey}\\]%%`, 'i');
+						// Only consider task ids that appear in a TickTick id marker:
+						// %%[ticktick_id:: <id>]%% or [ticktick_id:: <id>].
+						const pattern = new RegExp(taskIdMarkerSource(taskListKey), 'i');
 						if (pattern.test(content)) {
 							if (taskIds[taskListKey]) {
 								if (!duplicates[taskListKey]) {
@@ -393,7 +394,7 @@ export class FileOperation {
 			const line = fileLines[i];
 
 			if (line.includes(searchTerm)) {
-				const regexResult = /\[ticktick_id::\s*([a-zA-Z0-9]+)]/.exec(line);
+				const regexResult = new RegExp(TASK_ID_MARKER_SOURCE, 'i').exec(line);
 
 				if (regexResult) {
 					TickTickId = regexResult[1];
