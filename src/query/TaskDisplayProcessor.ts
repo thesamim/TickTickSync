@@ -234,10 +234,10 @@ export class TaskDisplayProcessor {
 	/**
 	 * Wraps each non-empty text node inside `root` in a `.tt-link-text` span.
 	 *
-	 * Important: do not use `document.createSpan(...)` here. Obsidian's DOM helper
-	 * creates the element and appends it to `document`, and a document can only
-	 * have one root element — that throws `HierarchyRequestError` ("Only one
-	 * element on document allowed"). Creating the span detached avoids this.
+	 * Important: use Obsidian's detached `createSpan(...)` helper here. Calling
+	 * `doc.createSpan(...)` would append the span to `document`, and a document
+	 * can only have one root element — that throws `HierarchyRequestError`
+	 * ("Only one element on document allowed").
 	 */
 	private wrapTextNodes(root: HTMLElement): void {
 		const doc = root.ownerDocument;
@@ -251,9 +251,7 @@ export class TaskDisplayProcessor {
 			node = walker.nextNode();
 		}
 		for (const textNode of textNodes) {
-			const span = doc.createElement('span');
-			span.classList.add('tt-link-text');
-			span.textContent = textNode.textContent;
+			const span = createSpan({ text: textNode.textContent ?? '', cls: 'tt-link-text' });
 			textNode.parentNode?.replaceChild(span, textNode);
 		}
 	}

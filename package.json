@@ -33,6 +33,7 @@
 		"url": "https://github.com/thesamim/TickTickSync/issues"
 	},
 	"dependencies": {
+		"@codemirror/view": "^6.43.13",
 		"@types/lowdb": "^1.0.15",
 		"bson-objectid": "^2.0.4",
 		"crypto-hash": "^3.1.0",
