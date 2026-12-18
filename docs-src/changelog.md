@@ -4,6 +4,11 @@
 
 ## Notable Changes
 
+### 2.0.17 → 2.0.18 Minor Code Enhancements { #2.0.18 }
+
+- **Centralize Regex Evaluation** — Eliminate the possibility of change drifts.
+- **Resolve Lint Issues** — Address Obsidian lint issues
+
 ### 2.0.16 → 2.0.17 — List Management, Dataview Format & Status Support { #2.0.17 }
 
 - **Manage lists from Obsidian** — create, archive, restore and delete TickTick lists with the new **Create a TickTick list**, **Archive a TickTick list**, **Restore an archived TickTick list** and **Delete a TickTick list** commands, or by right-clicking in the file explorer. Deleting always asks for confirmation first. See [Lists and Folders](lists-and-folders.md).

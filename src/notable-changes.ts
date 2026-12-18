@@ -95,5 +95,11 @@ export const NOTABLE_CHANGES: NotableChange[] = [
 		title: "**Manage lists from Obsidian** — create, archive, restore and delete TickTick lists with the new **Create a TickTick list**, **Archive a TickTick list**, **Restore an archived TickTick list** and **Delete a TickTick list** commands, or by right-clicking in the file explorer. Deleting always asks for confirmation first. See [Lists and Folders](lists-and-folders.md).",
 		description: "**Create lists in folders** — the create dialog can place the list file in a vault folder, and the list is created inside the matching TickTick folder (created first if missing). TickTick only supports one folder level, so for a nested vault folder you're warned that the deepest folder name becomes the TickTick folder while the full local path is still created. Files you place yourself stay where you put them during later folder reorganizations, and their tasks keep syncing to that file.\n**Dataview task format** — choose **Tasks Emoji Format** or **Tasks Dataview Format** under **Settings → TickTickSync → Task format**. Both formats are always read, so a vault can move to the new format gradually; writing follows the selected format. Dates, priority and recurrence convert either way, and Tasks-only fields (`🆔`/`[id::]`, `⛔`/`[dependsOn::]`, `🏁`/`[onCompletion::]`) plus unknown Dataview fields are preserved on the task line. See [Task Format](task-format.md).\n**\"Won't do\" status is supported** — tasks marked won't do in TickTick now appear as cancelled `[-]` tasks with their `❌` date in Obsidian, and marking a task `[-]` in Obsidian marks it won't do in TickTick.\n**\"In Progress\" is preserved** — the Tasks checkbox `[/]` is kept as a vault-only state while the task is open in TickTick; it survives syncs and is replaced only when the task is closed or marked won't do. Cancelled checklist items are shown as completed.\nGeneral stability and performance improvements",
 		anchor: '2.0.17',
+	},
+	{
+		version: '2.0.18',
+		title: "**Centralize Regex Evaluation** — Eliminate the possibility of change drifts.",
+		description: "**Resolve Lint Issues** — Address Obsidian lint issues",
+		anchor: '2.0.18',
 	}
 ];
