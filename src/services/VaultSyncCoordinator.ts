@@ -12,6 +12,7 @@ import { getSettings } from '@/settings';
 import { TaskDeletionModal } from '@/modals/TaskDeletionModal';
 import { FolderSyncService } from '@/services/FolderSyncService';
 import log from '@/utils/logger';
+import { taskIdMarkerSource } from '@/taskFormat';
 
 export class VaultSyncCoordinator {
 	private app: App;
@@ -322,7 +323,7 @@ export class VaultSyncCoordinator {
 				try {
 					const content = await this.app.vault.cachedRead(file);
 					// Check if this file contains the task ID in TickTick metadata format
-					const pattern = new RegExp(`%%\\[ticktick_id::\\s*${taskId}\\]%%`, 'i');
+					const pattern = new RegExp(taskIdMarkerSource(taskId), 'i');
 					if (pattern.test(content)) {
 						return fileRecord.path;
 					}

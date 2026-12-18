@@ -43,6 +43,24 @@
 	cursor: pointer;
 }
 
+/* Archived / deleted list lifecycle modal */
+.tt-list-lifecycle-item {
+	margin: 12px 0;
+	padding: 8px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+}
+
+.tt-list-lifecycle-header {
+	display: flex;
+	justify-content: space-between;
+}
+
+.tt-list-lifecycle-path {
+	color: var(--text-muted);
+	font-size: 0.9em;
+}
+
 
 .project-table-table {
 	width: 100%;

@@ -16,8 +16,11 @@ import { TASK_STATUS, isCancelledStatus, isClosedStatus } from '@/taskStatus';
 import { getSettings } from '@/settings';
 import {
 	DATE_EMOJI,
+	DATE_EMOJI_STRIP_SOURCE,
 	DATAVIEW_DATE_FIELDS,
 	TASK_FORMAT,
+	TIMES_SOURCE,
+	emojiDateSource,
 	formatDataviewField,
 	getDataviewDateValue,
 	normalizeTaskFormat,
@@ -62,9 +65,7 @@ export class DateMan {
 		let myDateHolder = this.getEmptydateHolder();
 
 		//look for times at the beginning of the line and save them.
-		const times_regex = '\\[\\s*(\\d{1,2}:\\d{2})(?:\\s*-\\s*(\\d{1,2}:\\d{2}))?\\s*\\]';
-
-		const regEx = new RegExp(times_regex, 'i');
+		const regEx = new RegExp(TIMES_SOURCE, 'i');
 		const times = inString.match(regEx);
 		let fromTime;
 		let toTime;
@@ -270,13 +271,13 @@ export class DateMan {
 	stripDatesFromLine(inString: string): string | null {
 		let retString;
 		// log.debug('stripDatesFromLine - in :', inString);
-		const datesRegEx = /[➕⏳🛫📅✅❌]\s(\d{4}-\d{2}-\d{2})(\s\d{1,}:\d{2})?/gus;
+		const datesRegEx = new RegExp(DATE_EMOJI_STRIP_SOURCE, 'gus');
 		retString = inString.replace(datesRegEx, '');
 		// Dataview date fields (`[due:: 2024-11-19]`) are metadata, not title.
 		retString = stripDataviewFields(retString, Object.values(DATAVIEW_DATE_FIELDS));
 		// log.debug('stripDatesFromLine - dates :', retString);
-		const times_regex = /\[\s*(\d{1,2}:\d{2})(?:\s*-\s*(\d{1,2}:\d{2}))?\s*\]/gus;
-		retString = retString.replace(times_regex, '');
+		const timesRegEx = new RegExp(TIMES_SOURCE, 'gus');
+		retString = retString.replace(timesRegEx, '');
 		// log.debug('stripDatesFromLine - out :', retString);
 		return retString;
 	}
@@ -585,8 +586,8 @@ export class DateMan {
 	 */
 	private extractDates(key: string, inString: string, dateEmoji: string, timeZone: string) {
 		const dateKey = key as TaskDateKey;
-		const emoji_regex = `(${dateEmoji})\\s(\\d{4}-\\d{2}-\\d{2})\\s*(\\d{1,}:\\d{2})*`;
-		const emojiData = inString.match(emoji_regex);
+		const emojiRegEx = new RegExp(emojiDateSource(dateEmoji));
+		const emojiData = inString.match(emojiRegEx);
 
 		let rawDate: string | undefined;
 		let rawTime: string | undefined;

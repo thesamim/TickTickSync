@@ -50,23 +50,16 @@ export class ListLifecycleModal extends Modal {
 		});
 
 		for (const item of this.items) {
-			const section = contentEl.createEl('div');
-			section.style.marginTop = '12px';
-			section.style.marginBottom = '12px';
-			section.style.padding = '8px';
-			section.style.border = '1px solid var(--background-modifier-border)';
-			section.style.borderRadius = '6px';
+			const section = contentEl.createDiv({ cls: 'tt-list-lifecycle-item' });
 
-			const header = section.createEl('div');
-			header.style.display = 'flex';
-			header.style.justifyContent = 'space-between';
-			const name = header.createEl('strong', { text: item.project.name });
-			header.createEl('span', { text: item.reason === 'archived' ? 'archived' : 'deleted' });
+			const header = section.createDiv({ cls: 'tt-list-lifecycle-header' });
+			header.createEl('strong', { text: item.project.name });
+			header.createSpan({ text: item.reason === 'archived' ? 'archived' : 'deleted' });
 
 			if (item.filePath) {
-				section.createEl('div', {
+				section.createDiv({
 					text: `File: ${item.filePath}`,
-					attr: { style: 'color: var(--text-muted); font-size: 0.9em;' }
+					cls: 'tt-list-lifecycle-path'
 				});
 			}
 
@@ -74,10 +67,10 @@ export class ListLifecycleModal extends Modal {
 				.setName('Action')
 				.addDropdown(dropdown => {
 					dropdown
-						.addOption('keep', '1) Keep file — stop syncing tasks')
-						.addOption('stop', '1b) Keep file — keep but mark list as paused (no sync)')
-						.addOption('move', '2) Move file to a folder')
-						.addOption('trash', '3) Trash the file from the vault and clean DB')
+						.addOption('keep', '1) keep file — stop syncing tasks')
+						.addOption('stop', '1B) keep file — keep but mark list as paused (no sync)')
+						.addOption('move', '2) move file to a folder')
+						.addOption('trash', '3) trash the file from the vault and clean db')
 						.setValue('keep')
 						.onChange(value => {
 							if (value === 'move') {
@@ -125,7 +118,7 @@ export class ListLifecycleModal extends Modal {
 		super.onClose();
 		if (this.resolvePromise) {
 			// Cancel / Escape / clicking outside aborts: resolve with no actions
-			this.resolvePromise(this.confirmed ? this.actions : new Map());
+			this.resolvePromise(this.confirmed ? this.actions : new Map<string, ListLifecycleAction>());
 		}
 	}
 
