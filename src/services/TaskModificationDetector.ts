@@ -198,7 +198,7 @@ export class TaskModificationDetector {
 		}
 
 		// Ensure file is registered in metadata before scanning
-		await this.plugin.fileMetadataService?.getFileMetadata(file_path);
+		await this.plugin.fileTaskQueries?.getDefaultProjectForFile(file_path);
 
 		if (!(file instanceof TFile)) { return false; }
 		const fileMap = new NewFileMap(this.app, this.plugin, file);
@@ -613,7 +613,7 @@ export class TaskModificationDetector {
 		oldFilePath: string;
 		restored: boolean;
 	}> {
-		const oldFilePath = await this.plugin.fileMetadataService.getFilepathForTask(taskId);
+		const oldFilePath = await this.plugin.fileTaskQueries.getFilepathForTask(taskId);
 		let moved = !!(oldFilePath && oldFilePath !== currentPath);
 		// `restored` marks a task that was automatically restored out of a
 		// deleted/paused list. It is a consequence of the list lifecycle, not a

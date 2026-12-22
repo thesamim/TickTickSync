@@ -39,7 +39,6 @@ import { migrateFromDataJson } from '@/db/migrations';
 import type { DeviceInfo } from '@/db/schema';
 
 //NEW: Repository layer
-import { FileMetadataService } from '@/repositories/FileMetadataService';
 import { TaskRepository } from '@/repositories/TaskRepository';
 import { FileTaskQueries } from '@/repositories/FileTaskQueries';
 import { TaskCache } from '@/repositories/TaskCache';
@@ -62,7 +61,6 @@ export default class TickTickSync extends Plugin {
 	readonly service: TickTickService = new TickTickService(this);
 	readonly taskParser: TaskParser = new TaskParser(this.app, this);
 	readonly fileOperation: FileOperation = new FileOperation(this.app, this);
-	readonly fileMetadataService: FileMetadataService = new FileMetadataService();
 	readonly dateMan: DateMan = new DateMan();
 	readonly tagService: TagService = new TagService();
 
@@ -421,7 +419,7 @@ export default class TickTickSync extends Plugin {
 						if (markDownView?.file) {
 							const fileMap = new NewFileMap(this.app, this, markDownView.file);
 							await fileMap.init();
-							await this.service.tickTickSync.handleTaskItem(clickedText, fileMap, line);
+							await this.service.handleTaskItem(clickedText, fileMap, line);
 						}
 					}
 				}
@@ -454,7 +452,7 @@ export default class TickTickSync extends Plugin {
 		}
 
 		const filepath = markDownView.file.path;
-		let defaultProjectName = await this.fileMetadataService.getDefaultProjectNameForFilepath(filepath);
+		let defaultProjectName = await this.fileTaskQueries.getDefaultProjectNameForFile(filepath);
 		if (!defaultProjectName) {
 			if (filepath.startsWith('Inbox')) {
 				defaultProjectName = 'Inbox';

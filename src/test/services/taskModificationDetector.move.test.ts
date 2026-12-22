@@ -23,7 +23,7 @@ interface MoveCheck {
 
 function makeDetector(oldFilePath: string): TaskModificationDetector {
 	const plugin = {
-		fileMetadataService: {
+		fileTaskQueries: {
 			getFilepathForTask: vi.fn().mockResolvedValue(oldFilePath),
 		},
 	};

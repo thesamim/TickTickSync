@@ -31,3 +31,6 @@ pnpm-lock.yaml
 
 # MkDocs build output
 site/
+
+#Testing foo
+.env

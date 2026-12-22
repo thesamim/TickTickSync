@@ -7,6 +7,7 @@ import log from '@/utils/logger';
 import type { DeletionItem } from './modals/TaskDeletionModal';
 import { TaskDeletionModal } from './modals/TaskDeletionModal';
 import { getProjectById } from '@/db/projects';
+import { getFilepathForProjectId, upsertFile } from '@/db/files';
 import { db } from '@/db/dexie';
 import { TASK_STATUS, replaceTaskCheckbox } from '@/taskStatus';
 import { TASK_ID_MARKER_SOURCE, taskIdMarkerSource } from '@/taskFormat';
@@ -45,7 +46,7 @@ export class FileOperation {
 	 * ✅ and CANCELLED uses ❌, while reopening removes both.
 	 */
 	private async setTaskStatusInTheFile(taskId: string, status: number): Promise<void> {
-		const filepath = await this.plugin.fileMetadataService?.getFilepathForTask(taskId);
+		const filepath = await this.plugin.fileTaskQueries.getFilepathForTask(taskId);
 		if (!filepath) return;
 
 		const file = this.app.vault.getAbstractFileByPath(filepath);
@@ -235,14 +236,14 @@ export class FileOperation {
 				file = await this.app.vault.create(taskFile, `== Added by ${whoAdded} == `);
 				if (projectId) {
 					// Associate this file with the project in DB (used for folder management decisions)
-					await this.plugin.fileMetadataService.updateFileMetadata(taskFile, { defaultProjectId: projectId, TickTickTasks: [], TickTickCount: 0 });
+					await upsertFile(taskFile, projectId);
 				}
 			} catch (error) {
 				if ((error as Error).message.includes('File already exists')) {
 					log.debug('Attempting to find existing file', taskFile);
 					file = this.app.vault.getAbstractFileByPath(taskFile);
 					if (projectId) {
-						await this.plugin.fileMetadataService.updateFileMetadata(taskFile, { defaultProjectId: projectId, TickTickTasks: [], TickTickCount: 0 });
+						await upsertFile(taskFile, projectId);
 					}
 					if (!file) {
 						const fileName = taskFile.split('/').pop();
@@ -370,7 +371,7 @@ export class FileOperation {
 		const taskId = task.id;
 		// Get the task file path
 
-		const filepath = await this.plugin.fileMetadataService?.getFilepathForTask(taskId);
+		const filepath = await this.plugin.fileTaskQueries.getFilepathForTask(taskId);
 		if (!filepath) {
 			throw new Error(`File not found for ${task.title}. File path found is ${filepath}`);
 		}
@@ -466,9 +467,9 @@ export class FileOperation {
 					const projectId = projectTasks[0].projectId;
 					// Only associate if this file is actually the one intended for this project,
 					// or if it's the global default project file.
-					const expectedFilepath = await this.plugin.fileMetadataService.getFilepathForProjectId(projectId);
+					const expectedFilepath = await getFilepathForProjectId(projectId);
 					if (expectedFilepath && expectedFilepath.replace(/^\//, '') === taskFile) {
-						await this.plugin.fileMetadataService.updateFileMetadata(taskFile, { defaultProjectId: projectId, TickTickTasks: [], TickTickCount: 0 });
+						await upsertFile(taskFile, projectId);
 					}
 				}
 			}
@@ -742,7 +743,7 @@ export class FileOperation {
 	//Just the notification now.
 	private async handleTickTickStructureMove(newTask: ITask, oldTask: ITask, lineText: string, fileMap: NewFileMap) {
 		log.debug('deleting old task: ', oldTask.id, oldTask.title, ' from file');
-		let filePathForNewProject = await this.plugin.fileMetadataService?.getFilepathForProjectId(newTask.projectId);
+		let filePathForNewProject = await getFilepathForProjectId(newTask.projectId);
 		if (!filePathForNewProject) {
 			let errmsg = `File not found for moved newTask:  ${newTask.id}, ${newTask.title}`;
 			throw new Error(errmsg);
@@ -801,7 +802,7 @@ export class FileOperation {
 
 
 	private async deleteTaskFromOldFile(oldTask: ITask, newTask: ITask, fileMap: NewFileMap) {
-		const oldFilePath = await this.plugin.fileMetadataService?.getFilepathForTask(oldTask.id);
+		const oldFilePath = await this.plugin.fileTaskQueries.getFilepathForTask(oldTask.id);
 		log.debug('oldFilePath: ', oldFilePath);
 		if (!oldFilePath) {
 			let errmsg = `File not found for moved newTask:  ${newTask.id}, ${newTask.title}`;

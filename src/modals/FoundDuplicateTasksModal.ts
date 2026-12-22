@@ -4,6 +4,7 @@ import log from '@/utils/logger';
 import type { ITask } from '@/api/types/Task';
 import { db } from "@/db/dexie";
 import { getFile } from "@/db/files";
+import { clearTaskFromFile } from "@/db/tasks";
 
 export interface DuplicateSelection {
     taskId: string;
@@ -165,7 +166,7 @@ export class FoundDuplicateTasksModal extends Modal {
             log.info(`Removing ${taskIds.length} duplicate task references from metadata and file ${filePath}`);
             
             for (const taskId of taskIds) {
-                await this.plugin.fileMetadataService.removeTaskFromFile(filePath, taskId);
+                await clearTaskFromFile(taskId, filePath);
             }
 
             const file = this.app.vault.getAbstractFileByPath(filePath);

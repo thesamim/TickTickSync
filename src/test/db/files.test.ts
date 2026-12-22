@@ -1,6 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-const filesTable = new Map<string, { path: string; defaultProjectId?: string; managedByPlugin?: boolean }>();
+type FileRow = {
+	path: string;
+	defaultProjectId?: string;
+	managedByPlugin?: boolean;
+};
+
+const filesTable = new Map<string, FileRow>();
 const tasksTable: Array<{ localId: string; file: string }> = [];
 
 vi.mock('@/utils/logger', () => ({
@@ -10,8 +16,13 @@ vi.mock('@/utils/logger', () => ({
 vi.mock('@/db/dexie', () => ({
 	db: {
 		files: {
-			put: vi.fn(async (row: { path: string }) => {
+			get: vi.fn(async (path: string) => filesTable.get(path)),
+			toArray: vi.fn(async () => [...filesTable.values()]),
+			put: vi.fn(async (row: FileRow) => {
 				filesTable.set(row.path, row);
+			}),
+			delete: vi.fn(async (path: string) => {
+				filesTable.delete(path);
 			}),
 		},
 		tasks: {
@@ -29,18 +40,9 @@ vi.mock('@/db/dexie', () => ({
 	},
 }));
 
-vi.mock('@/db/files', () => ({
-	getFile: vi.fn(async (path: string) => filesTable.get(path)),
-	deleteFile: vi.fn(async (path: string) => {
-		filesTable.delete(path);
-	}),
-	upsertFile: vi.fn(async () => undefined),
-	getAllFiles: vi.fn(async () => [...filesTable.values()]),
-}));
+import { getFilepathForProjectId, updateFilePathAndTasks } from '@/db/files';
 
-import { FileMetadataService } from '@/repositories/FileMetadataService';
-
-describe('FileMetadataService.updateFilePath', () => {
+describe('updateFilePathAndTasks', () => {
 	beforeEach(() => {
 		filesTable.clear();
 		tasksTable.length = 0;
@@ -54,7 +56,7 @@ describe('FileMetadataService.updateFilePath', () => {
 		});
 		tasksTable.push({ localId: 't1', file: 'Custom/List.md' });
 
-		await new FileMetadataService().updateFilePath('Custom/List.md', 'Archived/List.md');
+		await updateFilePathAndTasks('Custom/List.md', 'Archived/List.md');
 
 		expect(filesTable.has('Custom/List.md')).toBe(false);
 		expect(filesTable.get('Archived/List.md')).toEqual({
@@ -66,7 +68,7 @@ describe('FileMetadataService.updateFilePath', () => {
 	});
 });
 
-describe('FileMetadataService.getFilepathForProjectId', () => {
+describe('getFilepathForProjectId', () => {
 	beforeEach(() => {
 		filesTable.clear();
 		tasksTable.length = 0;
@@ -83,7 +85,7 @@ describe('FileMetadataService.getFilepathForProjectId', () => {
 			managedByPlugin: false,
 		});
 
-		const path = await new FileMetadataService().getFilepathForProjectId('p1');
+		const path = await getFilepathForProjectId('p1');
 
 		expect(path).toBe('this/is/deep/ThisOneIsDeep.md');
 	});

@@ -86,7 +86,7 @@ describe('FileOperation status rewrites', () => {
 		let content = '- [x] Task ✅ 2025-01-11 #ticktick %%[ticktick_id:: abc123]%%';
 		const file = new TFile();
 		const plugin = {
-			fileMetadataService: { getFilepathForTask: vi.fn().mockResolvedValue('test.md') },
+			fileTaskQueries: { getFilepathForTask: vi.fn().mockResolvedValue('test.md') },
 			taskRepository: {
 				loadTaskById: vi.fn().mockResolvedValue(makeTask({
 					status: TASK_STATUS.WONT_DO,
@@ -121,7 +121,7 @@ describe('FileOperation status rewrites', () => {
 		let content = '- [/] Task #ticktick %%[ticktick_id:: abc123]%%';
 		const file = new TFile();
 		const plugin = {
-			fileMetadataService: { getFilepathForTask: vi.fn().mockResolvedValue('test.md') },
+			fileTaskQueries: { getFilepathForTask: vi.fn().mockResolvedValue('test.md') },
 			taskRepository: { loadTaskById: vi.fn().mockResolvedValue(makeTask()) },
 			dateMan: new DateMan(),
 			taskParser: { hasTickTickTag: (line: string) => line.includes('#ticktick') },

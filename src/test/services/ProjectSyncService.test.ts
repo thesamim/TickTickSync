@@ -47,12 +47,20 @@ vi.mock('@/db/projects', () => ({
 const upsertFile = vi.fn(async (path: string, defaultProjectId?: string) => {
 	filesTable.set(path, { path, defaultProjectId });
 });
+const updateFilePath = vi.fn(async () => {});
+const getFilepathForProjectId = vi.fn(async (id: string) => {
+	const matches = [...filesTable.values()].filter(f => f.defaultProjectId === id);
+	const userManaged = matches.find(f => f.managedByPlugin === false);
+	return (userManaged ?? matches[0])?.path;
+});
 
 vi.mock('@/db/files', () => ({
 	upsertFile: (path: string, id?: string) => upsertFile(path, id),
 	getAllFiles: vi.fn(async () => [...filesTable.values()]),
 	getFile: vi.fn(async (p: string) => filesTable.get(p)),
 	deleteFile: vi.fn(),
+	getFilepathForProjectId: (id: string) => getFilepathForProjectId(id),
+	updateFilePathAndTasks: (oldPath: string, newPath: string) => updateFilePath(oldPath, newPath),
 }));
 
 vi.mock('@/settings', () => ({
@@ -79,18 +87,10 @@ const remoteProjects = (): IProject[] => ([
 ]);
 
 function makePlugin() {
-	const updateFilePath = vi.fn(async () => {});
 	return {
 		plugin: {
-			fileMetadataService: {
+			fileTaskQueries: {
 				getAllFileMetadata: vi.fn(async () => ({})),
-				getFilepathForProjectId: vi.fn(async (id: string) => {
-					for (const f of filesTable.values()) {
-						if (f.defaultProjectId === id) return f.path;
-					}
-					return undefined;
-				}),
-				updateFilePath,
 			},
 		},
 		updateFilePath,
@@ -102,6 +102,8 @@ describe('ProjectSyncService.saveProjectsToCache', () => {
 		projectsTable.clear();
 		filesTable.clear();
 		upsertFile.mockClear();
+		updateFilePath.mockClear();
+		getFilepathForProjectId.mockClear();
 	});
 
 	it('maps every project to a file on the very first sync', async () => {
@@ -138,7 +140,7 @@ describe('ProjectSyncService.saveProjectsToCache', () => {
 
 		await svc.saveProjectsToCache(remoteProjects());
 
-		const resolve = plugin.fileMetadataService.getFilepathForProjectId;
+		const resolve = getFilepathForProjectId;
 		expect(await resolve('proj-a')).toBe('Work.md');
 		expect(await resolve('proj-b')).toBe('Home.md');
 		expect(await resolve('inbox-1')).toBe('Inbox.md');

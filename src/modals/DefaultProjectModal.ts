@@ -1,7 +1,7 @@
 import { App, Modal, Setting } from 'obsidian';
 import TickTickSync from '@/main';
 import { getAllProjects } from "@/db/projects";
-import { getAllFiles } from "@/db/files";
+import { getAllFiles, upsertFile } from "@/db/files";
 import { db } from "@/db/dexie";
 
 
@@ -48,7 +48,7 @@ export class SetDefaultProjectForFileModal extends Modal {
 					.addOption('', '')
 					.addOptions(myProjectsOptions)
 					.onChange(async (value) => {
-						await this.plugin.fileMetadataService?.updateFileMetadata(this.filepath, { defaultProjectId: value, TickTickTasks: [], TickTickCount: 0 });
+						await upsertFile(this.filepath, value);
 						await this.plugin.setStatusBarText();
 						this.close();
 					})

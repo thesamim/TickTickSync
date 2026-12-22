@@ -37,8 +37,6 @@ function makePlugin(parser: TaskParser) {
 		},
 		fileTaskQueries: {
 			getDefaultProjectIdForFilepath: (_: string) => 'proj-1',
-		},
-		fileMetadataService: {
 			getFilepathForTask: (_: string) => 'Some/Path.md',
 		},
 		dateMan: {

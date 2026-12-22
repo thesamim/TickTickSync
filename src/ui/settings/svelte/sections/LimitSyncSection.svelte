@@ -42,7 +42,7 @@
 		settingsStore.update((s) => ({ ...s, SyncProject: value }));
 		selectedSyncProject = value;
 
-		const fileMetaData = await plugin.fileMetadataService?.getAllFileMetadata() ?? {};
+		const fileMetaData = await plugin.fileTaskQueries?.getAllFileMetadata() ?? {};
 		const defaultProjectFileEntry = Object.values(fileMetaData).find(
 			(obj: any) => obj.defaultProjectId === value
 		);

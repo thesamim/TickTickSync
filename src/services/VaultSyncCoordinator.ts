@@ -8,6 +8,7 @@ import type TickTickSync from '@/main';
 import type { ITask } from '@/api/types/Task';
 import type { LocalTask } from '@/db/schema';
 import { db } from "@/db/dexie";
+import { getFilepathForProjectId } from '@/db/files';
 import { getSettings } from '@/settings';
 import { TaskDeletionModal } from '@/modals/TaskDeletionModal';
 import { FolderSyncService } from '@/services/FolderSyncService';
@@ -270,7 +271,7 @@ export class VaultSyncCoordinator {
 		// one-level TickTick folder layout cannot reproduce. Deriving the path
 		// from the folder rules would create a stray duplicate instead of
 		// using the existing file.
-		const mappedFile = await this.plugin.fileMetadataService.getFilepathForProjectId(task.projectId);
+		const mappedFile = await getFilepathForProjectId(task.projectId);
 		if (mappedFile && this.app.vault.getAbstractFileByPath(mappedFile) instanceof TFile) {
 			log.debug(`Using existing file for task ${task.id}'s list: ${mappedFile}`);
 			cache.set(task.projectId, mappedFile);
@@ -296,9 +297,9 @@ export class VaultSyncCoordinator {
 
 		// Fallback to legacy behavior
 		if (!targetFile) {
-			targetFile = await this.plugin.fileMetadataService.getFilepathForProjectId(task.projectId);
+			targetFile = await getFilepathForProjectId(task.projectId);
 			if (!targetFile) {
-				targetFile = await this.plugin.fileMetadataService.getFilepathForProjectId(defaultProjectId);
+				targetFile = await getFilepathForProjectId(defaultProjectId);
 			}
 		}
 
@@ -394,7 +395,7 @@ export class VaultSyncCoordinator {
 			return true;
 		}
 
-		const items = await this.plugin.fileMetadataService.getDeletionItems(tasksToConfirmDeletionIds);
+		const items = await this.plugin.fileTaskQueries.getDeletionItems(tasksToConfirmDeletionIds);
 		const modal = new TaskDeletionModal(
 			this.app,
 			items,

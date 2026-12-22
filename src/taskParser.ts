@@ -1003,7 +1003,7 @@ export class TaskParser {
 		if (lineTask.projectId !== TickTickTask.projectId) {
 			log.debug('Project ID changed: ', lineTask.projectId, TickTickTask.projectId);
 			//make sure that they're not in a non-project file.
-			const taskFile = await this.plugin.fileMetadataService.getFilepathForTask(TickTickTask.id);
+			const taskFile = await this.plugin.fileTaskQueries.getFilepathForTask(TickTickTask.id);
 			if (taskFile) {
 				// log.debug('Task file: ', taskFile);
 				const hasADefaultProject = await this.plugin.fileTaskQueries.filepathHasDefaultProjectID(taskFile)
