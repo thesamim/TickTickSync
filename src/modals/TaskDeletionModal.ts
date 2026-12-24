@@ -48,9 +48,9 @@ export class TaskDeletionModal extends Modal {
 
 		for (const [filePath, titles] of Object.entries(groupedItems)) {
 			if (filePath !== 'Unknown File' || Object.keys(groupedItems).length > 1) {
-				contentEl.createEl('strong', { text: filePath, attr: { style: 'display: block; margin-top: 10px;' } });
+				contentEl.createEl('strong', { text: filePath, cls: 'tts-modal-file-heading' });
 			}
-			const unorderedList = contentEl.createEl('ul', { attr: { style: 'margin-top: 5px;' } });
+			const unorderedList = contentEl.createEl('ul', { cls: 'tts-modal-task-list' });
 			titles.forEach((title) => {
 				unorderedList.createEl('li', { text: title });
 			});

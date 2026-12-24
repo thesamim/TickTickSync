@@ -1,3 +1,8 @@
+/* plugin-namespaced minimum touch target for interactive controls */
+:root {
+	--tts-touch-target: 44px;
+}
+
 /* Note To Self: This relies on task lines we care about being decorated with the .cm-tag-ticktick class */
 /*hide task item ID*/
 .HyperMD-task-line span.cm-comment {
@@ -220,6 +225,7 @@
 .tt-sortable-header {
 	cursor: pointer;
 	user-select: none;
+	min-height: var(--tts-touch-target, 44px);
 }
 
 /* Sync Journal Modal */
@@ -251,4 +257,92 @@
 	display: flex;
 	gap: 0.5em;
 	justify-content: flex-end;
+}
+
+/* --- Accessibility: focus indicators, touch targets, and modal classes --- */
+.tt-sortable-header:focus-visible,
+.ts_button:focus-visible,
+.ts_login_button:focus-visible,
+.tt-list-lifecycle-item button:focus-visible,
+.sync-journal-btn-group button:focus-visible,
+.tts-modal-action-button:focus-visible,
+.tts-modal-path-input:focus-visible {
+	outline: 2px solid var(--interactive-accent);
+	outline-offset: 2px;
+}
+
+.ts_button,
+.ts_login_button,
+.tt-list-lifecycle-item button {
+	min-height: var(--tts-touch-target, 44px);
+}
+
+/* Shared modal layout classes (replacing static inline styles in TypeScript). */
+.tts-modal-file-heading {
+	display: block;
+	margin-top: var(--size-4-2);
+}
+
+.tts-modal-task-list {
+	margin-top: var(--size-4-1);
+}
+
+.tts-modal-question {
+	margin-bottom: var(--size-4-2);
+}
+
+.tts-modal-scroll-list {
+	max-height: var(--tts-modal-list-max-height, 50vh);
+	overflow-y: auto;
+	margin-bottom: var(--size-4-2);
+}
+
+.tts-modal-scroll-list--tall {
+	--tts-modal-list-max-height: 55vh;
+}
+
+.tts-modal-section-card {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	padding: var(--size-4-2);
+	margin-bottom: var(--size-4-2);
+}
+
+.tts-modal-meta {
+	font-size: var(--font-ui-small);
+	color: var(--text-muted);
+	margin: var(--size-4-1) 0;
+}
+
+.tts-modal-button-row {
+	display: flex;
+	gap: var(--size-4-1);
+	margin-top: var(--size-4-1);
+}
+
+.tts-modal-action-button {
+	padding: var(--size-4-1) var(--size-4-2);
+	min-height: var(--tts-touch-target, 44px);
+	cursor: pointer;
+}
+
+.tts-modal-confirm-button {
+	margin-top: var(--size-4-1);
+}
+
+.tts-modal-path-input {
+	width: 100%;
+	margin-top: var(--size-4-1);
+	padding: var(--size-4-1);
+	box-sizing: border-box;
+}
+
+.tts-modal-coffee-image {
+	border: 0;
+	height: 36px;
+}
+
+.tts-modal-coffee-image:focus-visible {
+	outline: 2px solid var(--interactive-accent);
+	outline-offset: 2px;
 }

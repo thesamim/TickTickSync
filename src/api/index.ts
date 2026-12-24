@@ -973,7 +973,8 @@ export class Tick {
 				(result.headers['set-cookie'] as unknown as string[]) ?? [];
 			this.cookieHeader = this.cookies.join('; ') + ';';
 			window.localStorage.setItem('TTS_Cookies', this.cookieHeader);
-			return result.json;
+			// Parse once at the API boundary; requestUrl's `json` getter is typed `any`.
+			return result.text ? (JSON.parse(result.text) as unknown) : null;
 		} catch (error) {
 			this.setError(operation, null, error);
 			log.error(error);
@@ -1034,10 +1035,10 @@ export class Tick {
 				this._lastError = { operation, statusCode, errorMessage };
 			} else {
 				try {
-					errorMessage = response.json;
+					errorMessage = JSON.parse(response.text) as unknown;
 				} catch {
 					log.debug('Bad JSON response');
-					log.debug('Trying Text.');
+					log.debug('Trying text.');
 					try {
 						errorMessage = this.extractTitleContent(response.text);
 						log.error('Error: ', errorMessage);

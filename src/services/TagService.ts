@@ -58,21 +58,115 @@ export class TagService {
 	/**
 	 * Returns the full hierarchical label (e.g. "Work/Meeting") if the tag
 	 * has a parent cached. Converts - to / in the child label for backward
-	 * compat with old flattened tags. Returns null if the tag has no parent
-	 * (caller should fall back to old -→/ conversion).
+	 * compat with old flattened tags, but only when the vault does not have a
+	 * hyphenated nested tag with that exact label (so genuinely hyphenated
+	 * nested tags like `#wontDo/touch-every-thing` survive the round trip).
+	 * Returns null if the tag has no parent (caller should fall back to old
+	 * -→/ conversion).
 	 */
-	resolveHierarchicalLabel(name: string): string | null {
+	resolveHierarchicalLabel(name: string, vaultTags?: Record<string, number>): string | null {
 		const parent = this.nameToParent.get(name);
 		if (!parent) return null;
 		let childLabel = this.nameToLabel.get(name);
-		const parentLabel = this.nameToLabel.get(parent);
+		const parentLabel = this.nameToLabel.get(parent) ?? parent;
 		if (!childLabel) return null;
-		// Backward compat: old tags stored flattened labels (e.g. b-c instead of b/c)
-		childLabel = childLabel.replace(/-/g, '/');
-		if (parentLabel) {
-			return parentLabel + '/' + childLabel;
+		if (childLabel.includes('-')) {
+			const slashChild = childLabel.replace(/-/g, '/');
+			let convertDashes = !vaultTags;
+			if (vaultTags) {
+				const hyphenatedKey = `${parentLabel}/${childLabel}`.toLowerCase();
+				const slashedKey = `${parentLabel}/${slashChild}`.toLowerCase();
+				const keys = Object.keys(vaultTags).map(k => k.toLowerCase());
+				convertDashes = keys.includes(slashedKey) && !keys.includes(hyphenatedKey);
+			}
+			if (convertDashes) {
+				childLabel = slashChild;
+			}
 		}
-		return parent + '/' + childLabel;
+		return parentLabel + '/' + childLabel;
+	}
+
+	/**
+	 * Resolve a child tag name for an explicit hierarchy (parent/child).
+	 * Prefers an existing tag with the same label that is already under the
+	 * intended parent. If a same-named tag exists under a different parent (or
+	 * as a top-level tag), returns a disambiguated name so we don't collapse a
+	 * nested tag onto an unrelated existing tag.
+	 */
+	resolveChildNameForParent(childLabel: string, preferredChildName: string, parentName: string): { name: string; known: boolean } {
+		const normalizedChild = this.normalize(childLabel);
+
+		// Exact preferred name already belongs to this parent.
+		if (this.nameToParent.get(preferredChildName) === parentName && this.nameToLabel.has(preferredChildName)) {
+			return { name: preferredChildName, known: true };
+		}
+
+		// Any known tag with the same normalized label already under this parent.
+		for (const [name, label] of this.nameToLabel.entries()) {
+			if (this.normalize(label) === normalizedChild && this.nameToParent.get(name) === parentName) {
+				return { name, known: true };
+			}
+		}
+
+		// Preferred name is free.
+		if (!this.nameToLabel.has(preferredChildName) && !this.nameToParent.has(preferredChildName)) {
+			return { name: preferredChildName, known: false };
+		}
+
+		// Preferred name exists but belongs to a different parent/context; disambiguate.
+		const disambiguated = `${parentName}-${preferredChildName}`.toLowerCase().replace(/[/\s]+/g, '-').replace(/-+/g, '-');
+		if (this.nameToParent.get(disambiguated) === parentName && this.nameToLabel.has(disambiguated)) {
+			return { name: disambiguated, known: true };
+		}
+		if (!this.nameToLabel.has(disambiguated) && !this.nameToParent.has(disambiguated)) {
+			return { name: disambiguated, known: false };
+		}
+
+		// Fallback: deterministic suffix from parent to avoid collisions.
+		let candidate = disambiguated;
+		let i = 2;
+		while (this.nameToLabel.has(candidate) && this.nameToParent.get(candidate) !== parentName) {
+			candidate = `${disambiguated}-${i++}`;
+		}
+		const known = this.nameToParent.get(candidate) === parentName && this.nameToLabel.has(candidate);
+		return { name: candidate, known };
+	}
+
+	/**
+	 * Resolve a top-level (flat) tag name for an Obsidian tag with no `/`.
+	 * A flat `#deep` is a different TickTick tag from a nested `#parent/deep`
+	 * even when they share a label, so this never resolves onto a child tag.
+	 * Returns `known: false` with a free name when a new top-level tag must be
+	 * created.
+	 */
+	resolveTopLevelName(label: string, preferredName: string): { name: string; known: boolean } {
+		const normalized = this.normalize(label);
+
+		// Prefer an exact top-level match on the preferred name.
+		if (this.nameToParent.get(preferredName) == null && this.nameToLabel.has(preferredName)) {
+			return { name: preferredName, known: true };
+		}
+
+		// Any existing top-level tag with the same normalized label.
+		for (const [name, existingLabel] of this.nameToLabel.entries()) {
+			if (this.normalize(existingLabel) === normalized && this.nameToParent.get(name) == null) {
+				return { name, known: true };
+			}
+		}
+
+		// Preferred name is free.
+		if (!this.nameToLabel.has(preferredName) && !this.nameToParent.has(preferredName)) {
+			return { name: preferredName, known: false };
+		}
+
+		// Preferred name is taken (e.g. by a child tag with the same label).
+		// TickTick names are unique across all tags, so pick a free suffix.
+		let candidate = preferredName;
+		let i = 2;
+		while (this.nameToLabel.has(candidate) || this.nameToParent.has(candidate)) {
+			candidate = `${preferredName}-${i++}`;
+		}
+		return { name: candidate, known: false };
 	}
 
 	isKnownTag(input: string): boolean {

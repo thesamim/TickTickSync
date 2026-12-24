@@ -144,6 +144,91 @@ describe('TagService', () => {
 			(svc as any).buildMaps([]);
 			expect(svc.resolveHierarchicalLabel('unknown')).toBeNull();
 		});
+
+		it('preserves a hyphenated child label when that nested tag exists in the vault', () => {
+			(svc as any).buildMaps([
+				makeTag('wontdo', 'wontDo'),
+				makeTag('wontdo-touch-every-thing', 'touch-every-thing', 'wontdo'),
+			]);
+			expect(svc.resolveHierarchicalLabel('wontdo-touch-every-thing', { 'wontDo/touch-every-thing': 1 }))
+				.toBe('wontDo/touch-every-thing');
+		});
+
+		it('converts legacy flattened child labels when the slash form exists in the vault', () => {
+			(svc as any).buildMaps([
+				makeTag('work', 'Work'),
+				makeTag('ok-here-we-go', 'ok-here-we-go', 'work'),
+			]);
+			expect(svc.resolveHierarchicalLabel('ok-here-we-go', { 'Work/ok/here/we/go': 1 }))
+				.toBe('Work/ok/here/we/go');
+		});
+	});
+
+	describe('resolveChildNameForParent', () => {
+		it('keeps an unused preferred child name', () => {
+			(svc as any).buildMaps([makeTag('wontdo', 'wontDo')]);
+			expect(svc.resolveChildNameForParent('touchEveryThing', 'toucheverything', 'wontdo'))
+				.toEqual({ name: 'toucheverything', known: false });
+		});
+
+		it('reuses a child tag already under the intended parent', () => {
+			(svc as any).buildMaps([
+				makeTag('wontdo', 'wontDo'),
+				makeTag('wontdo-toucheverything', 'touchEveryThing', 'wontdo'),
+			]);
+			expect(svc.resolveChildNameForParent('touchEveryThing', 'toucheverything', 'wontdo'))
+				.toEqual({ name: 'wontdo-toucheverything', known: true });
+		});
+
+		it('disambiguates when a top-level tag has the same label', () => {
+			(svc as any).buildMaps([
+				makeTag('toucheverything', 'touchEverything'),
+				makeTag('wontdo', 'wontDo'),
+			]);
+			expect(svc.resolveChildNameForParent('touchEveryThing', 'toucheverything', 'wontdo'))
+				.toEqual({ name: 'wontdo-toucheverything', known: false });
+		});
+
+		it('disambiguates when the same label exists under a different parent', () => {
+			(svc as any).buildMaps([
+				makeTag('done', 'done'),
+				makeTag('meeting', 'Meeting', 'work'),
+			]);
+			expect(svc.resolveChildNameForParent('Meeting', 'meeting', 'done'))
+				.toEqual({ name: 'done-meeting', known: false });
+		});
+	});
+
+	describe('resolveTopLevelName', () => {
+		it('keeps an unused preferred name', () => {
+			(svc as any).buildMaps([makeTag('child', 'child')]);
+			expect(svc.resolveTopLevelName('deep', 'deep'))
+				.toEqual({ name: 'deep', known: false });
+		});
+
+		it('reuses an existing top-level tag with the same label', () => {
+			(svc as any).buildMaps([makeTag('deep', 'Deep')]);
+			expect(svc.resolveTopLevelName('deep', 'deep'))
+				.toEqual({ name: 'deep', known: true });
+		});
+
+		it('does not resolve onto a child tag with the same label', () => {
+			(svc as any).buildMaps([
+				makeTag('child', 'child'),
+				makeTag('deep', 'deep', 'child'),
+			]);
+			expect(svc.resolveTopLevelName('deep', 'deep'))
+				.toEqual({ name: 'deep-2', known: false });
+		});
+
+		it('reuses a top-level tag even when a child tag with the same label exists', () => {
+			(svc as any).buildMaps([
+				makeTag('child-deep', 'deep', 'child'),
+				makeTag('deep', 'Deep'),
+			]);
+			expect(svc.resolveTopLevelName('deep', 'deep'))
+				.toEqual({ name: 'deep', known: true });
+		});
 	});
 
 	describe('isKnownTag', () => {

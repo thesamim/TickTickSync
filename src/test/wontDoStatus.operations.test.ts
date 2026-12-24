@@ -100,9 +100,9 @@ describe('FileOperation status rewrites', () => {
 			vault: {
 				getAbstractFileByPath: vi.fn(() => file),
 				read: vi.fn(async () => content),
-				modify: vi.fn(async (_file, value: string) => { content = value; }),
+				process: vi.fn(async (_file, cb: (data: string) => string) => { content = cb(content); return content; }),
 			},
-			workspace: { getActiveFile: vi.fn(), activeEditor: undefined },
+			workspace: { getActiveFile: vi.fn(), activeEditor: undefined, getActiveViewOfType: vi.fn(() => null) },
 		};
 		const operation = new FileOperation(app as never, plugin as never);
 
@@ -130,9 +130,9 @@ describe('FileOperation status rewrites', () => {
 			vault: {
 				getAbstractFileByPath: vi.fn(() => file),
 				read: vi.fn(async () => content),
-				modify: vi.fn(async (_file, value: string) => { content = value; }),
+				process: vi.fn(async (_file, cb: (data: string) => string) => { content = cb(content); return content; }),
 			},
-			workspace: { getActiveFile: vi.fn(), activeEditor: undefined },
+			workspace: { getActiveFile: vi.fn(), activeEditor: undefined, getActiveViewOfType: vi.fn(() => null) },
 		};
 		const operation = new FileOperation(app as never, plugin as never);
 

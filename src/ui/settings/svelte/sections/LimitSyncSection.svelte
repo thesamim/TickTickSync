@@ -18,7 +18,7 @@
 	$: tagAndOrString = tagAndOr.toString();
 	let syncTag = '';
 	let folder = '';
-	let debounceTimeout: ReturnType<typeof setTimeout>;
+	let debounceTimeout: number;
 
 	const dispatch = createEventDispatcher();
 
@@ -79,8 +79,8 @@
 	function handleSyncTagChange(value: string) {
 		syncTag = value;
 		settingsStore.update((s) => ({ ...s, SyncTag: value }));
-		if (debounceTimeout) clearTimeout(debounceTimeout);
-		debounceTimeout = setTimeout(async () => {
+		if (debounceTimeout) window.clearTimeout(debounceTimeout);
+		debounceTimeout = window.setTimeout(async () => {
 			await plugin.saveSettings();
 		}, 800);
 	}

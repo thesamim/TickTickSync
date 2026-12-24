@@ -33,7 +33,7 @@ export async function pullFromTickTick(
 	const pausedProjectIds = await getPausedProjectIds();
 
 	// 1️⃣ Bulk fetch local tasks for all updates
-	const remoteIds = update.map(rt => resolveTaskId(rt as { id?: string; taskId?: string })).filter((id): id is string => !!id);
+	const remoteIds = update.map(rt => resolveTaskId(rt)).filter((id): id is string => !!id);
 	const localTasks = await db.tasks.where("taskId").anyOf(remoteIds).toArray();
 	const localMap = new Map(localTasks.map(lt => [lt.taskId, lt]));
 
@@ -111,7 +111,7 @@ export async function pullFromTickTick(
 	}
 
 	// 2️⃣ Handle deletions
-	const deletionIds = deletedIds.map(taskIdOrObj => resolveDeletionItem(taskIdOrObj as string | { id?: string; taskId?: string })).filter((id): id is string => !!id && typeof id === 'string');
+	const deletionIds = deletedIds.map(taskIdOrObj => resolveDeletionItem(taskIdOrObj)).filter((id): id is string => !!id && typeof id === 'string');
 
 	if (deletionIds.length > 0) {
 		const localToDelete = await db.tasks.where("taskId").anyOf(deletionIds).toArray();

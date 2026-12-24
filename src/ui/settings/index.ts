@@ -5,7 +5,16 @@ import { mount, unmount } from 'svelte';
 import SettingsTabs from '@/ui/settings/svelte/SettingsTabs.svelte';
 import { settingsLoad } from '@/ui/settings/settingsstore';
 
-type SettingsPageConstructor = new (plugin: TickTickSync) => SettingPage;
+type SettingsPageConstructor = new (plugin: TickTickSync, initialTab?: string) => SettingPage;
+
+const TTS_SETTING_PAGES: ReadonlyArray<{ id: string; name: string; desc: string }> = [
+	{ id: 'access', name: 'Access Control', desc: 'Connect your TickTick account and device identity.' },
+	{ id: 'sync', name: 'Sync Control', desc: 'Projects, defaults, limits, and automatic sync.' },
+	{ id: 'manual', name: 'Maintenance', desc: 'Manual sync, database checks, backup, and reset.' },
+	{ id: 'debug', name: 'Debug Options', desc: 'Logging, diagnostics, and journal retention.' },
+	{ id: 'tasks', name: 'Task Settings', desc: 'Task links, format, display, and reset.' },
+	{ id: 'notes', name: 'Notes', desc: 'Note synchronization and delimiter settings.' },
+];
 
 let settingsPageClass: SettingsPageConstructor | null = null;
 
@@ -28,11 +37,13 @@ function getSettingsPageClass(): SettingsPageConstructor {
 			titlebarEl!: HTMLElement;
 			title = 'TickTickSync';
 			private plugin: TickTickSync;
+			private initialTab: string;
 			private view: Record<string, unknown> | null = null;
 
-			constructor(plugin: TickTickSync) {
+			constructor(plugin: TickTickSync, initialTab = 'access') {
 				super();
 				this.plugin = plugin;
+				this.initialTab = initialTab;
 			}
 
 			display(): void {
@@ -42,6 +53,8 @@ function getSettingsPageClass(): SettingsPageConstructor {
 					props: {
 						app: this.plugin.app,
 						plugin: this.plugin,
+						initialTab: this.initialTab,
+						showNav: false,
 					},
 				}) as Record<string, unknown> | null;
 			}
@@ -91,13 +104,13 @@ export class TickTickSyncSettingTab extends PluginSettingTab {
 	// display(). Obsidian < 1.13.0 ignores this method and uses display()
 	// above, so minAppVersion can stay at 1.12.7.
 	getSettingDefinitions(): SettingDefinitionItem[] {
-		return [
-			{
-				type: 'page',
-				name: 'TickTickSync',
-				desc: 'Configure TickTick synchronization settings',
-				page: (): SettingPage => new (getSettingsPageClass())(this.plugin),
-			},
-		];
+		const SettingsPage = getSettingsPageClass();
+		return TTS_SETTING_PAGES.map((page) => ({
+			type: 'page' as const,
+			id: `tickticksync-${page.id}`,
+			name: page.name,
+			desc: page.desc,
+			page: (): SettingPage => new SettingsPage(this.plugin, page.id),
+		}));
 	}
 }

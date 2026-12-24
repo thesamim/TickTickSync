@@ -1514,7 +1514,7 @@ async function run() {
 		skip('UNIT', 'Pure function, mock, CSS, and DOM unit gates remain in Vitest', 'run npm test for these; not reproducible with meaningful live-data assertions', [
 			'wontDoStatus.styles.test.ts','version.test.ts','tasks.test.ts','sync.test.ts','services/TickTickService.test.ts',
 			'services/TicktickRestAPI.test.ts','repositories/TaskRepository.test.ts','repositories/TaskCache.test.ts',
-			'repositories/FileTaskQueries.test.ts','query/TaskDisplayProcessor.test.ts','dexieBundling.test.ts','db/projects.test.ts','conflicts.test.ts','api/reminderPayload.test.ts'
+			'repositories/FileTaskQueries.test.ts','query/TaskDisplayProcessor.test.ts','services/popoutCompatibility.test.ts','services/atomicFileWrites.test.ts','dexieBundling.test.ts','db/projects.test.ts','conflicts.test.ts','api/reminderPayload.test.ts','api/responseBoundary.test.ts','a11yStyles.test.ts','modals/duplicateSortA11y.test.ts','ui/settingsDefinitions.test.ts'
 		]);
 
 		log(`TOTAL results=${results.length} pass=${results.filter(r => r.passed === true).length} fail=${results.filter(r => r.passed === false).length} skip=${results.filter(r => r.passed === null).length}`);

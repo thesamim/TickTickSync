@@ -72,10 +72,10 @@
 		try {
 			await navigator.clipboard.writeText(debugString);
 			copyStatus = 'Copied!';
-			setTimeout(() => (copyStatus = ''), 1500);
+			window.setTimeout(() => (copyStatus = ''), 1500);
 		} catch (e) {
 			copyStatus = 'Copy failed';
-			setTimeout(() => (copyStatus = ''), 1500);
+			window.setTimeout(() => (copyStatus = ''), 1500);
 		}
 	}
 
@@ -143,14 +143,15 @@
 		</div>
 	</div>
 	{#if showDebugInfo}
-		<div style="margin-top: 1em;">
+		<div class="tts-debug-output">
     <textarea
 		readonly
 	    rows="10"
-	    style="width:100%;"
+	    class="tts-debug-textarea"
+	    aria-label="Generated debug information"
 	    bind:value={debugString}
 	></textarea>
-			<div style="display:flex; align-items:center; gap: 1em; margin-top: 0.5em;">
+			<div class="tts-debug-actions">
 				<button on:click={copyToClipboard}>Copy to clipboard</button>
 				{#if copyStatus}
 					<span>{copyStatus}</span>

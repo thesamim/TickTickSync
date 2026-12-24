@@ -8,6 +8,7 @@ interface ElectronWebContents {
   on(event: string, handler: (...args: unknown[]) => void): void;
   removeAllListeners?(event: string): void;
   executeJavaScript(code: string): Promise<unknown>;
+  insertCSS?(css: string): void;
   isDestroyed?(): boolean;
   setWindowOpenHandler?(handler: (details: { url: string }) => { action: string }): void;
   session: {
@@ -16,6 +17,42 @@ interface ElectronWebContents {
     };
   };
 }
+
+// Styles for the floating auth controls in the external Electron sign-in window.
+// Injected via webContents.insertCSS rather than inline style attributes so the
+// controls remain themeable and keyboard-focusable.
+const AUTH_BAR_CSS = `
+  #__tts_auth_bar {
+    --tts-auth-accent: #4b8bf4;
+    --tts-auth-neutral: #666;
+    --tts-auth-touch-target: 44px;
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    display: flex;
+    gap: 8px;
+    z-index: 999999;
+    pointer-events: none;
+  }
+  #__tts_auth_bar button {
+    pointer-events: auto;
+    min-height: var(--tts-auth-touch-target);
+    min-width: var(--tts-auth-touch-target);
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  #__tts_finish { background: var(--tts-auth-accent); }
+  #__tts_cancel { background: var(--tts-auth-neutral); }
+  #__tts_auth_bar button:focus-visible {
+    outline: 2px solid var(--tts-auth-accent);
+    outline-offset: 2px;
+  }
+`;
 
 interface ElectronBrowserWindowInstance {
   on(event: string, handler: (...args: unknown[]) => void): void;
@@ -175,13 +212,14 @@ export class DesktopAuth {
 
 					// Inject UI on every load
 					w.webContents?.on('did-finish-load', () => {
+						w.webContents?.insertCSS?.(AUTH_BAR_CSS);
 						w.webContents?.executeJavaScript(`
               (function () {
                 if (document.getElementById('__tts_auth_bar')) return;
                 document.body.insertAdjacentHTML('beforeend',
-                  '<div id="__tts_auth_bar" style="position:fixed;right:24px;bottom:24px;display:flex;gap:8px;z-index:999999;pointer-events:none">' +
-                  '<button id="__tts_finish" style="pointer-events:auto;padding:10px 16px;border:none;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,0.2);color:#fff;font-weight:600;cursor:pointer;background:#4b8bf4">Finish</button>' +
-                  '<button id="__tts_cancel" style="pointer-events:auto;padding:10px 16px;border:none;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,0.2);color:#fff;font-weight:600;cursor:pointer;background:#666">Cancel</button>' +
+                  '<div id="__tts_auth_bar">' +
+                  '<button id="__tts_finish" type="button" aria-label="Finish sign in">Finish</button>' +
+                  '<button id="__tts_cancel" type="button" aria-label="Cancel sign in">Cancel</button>' +
                   '</div>');
                 document.getElementById('__tts_finish').onclick = function () { window.__TTS_FINISH = true; };
                 document.getElementById('__tts_cancel').onclick = function () { window.__TTS_CANCEL = true; };

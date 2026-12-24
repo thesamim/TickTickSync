@@ -869,11 +869,13 @@ export class TaskModificationDetector {
 
 				if (file && lineNumber !== undefined) {
 					try {
-						const fileContent = await this.app.vault.read(file);
-						const lines = fileContent.split('\n');
-						const updatedItemContent = `${lineText} %%${OidHexString}%%`;
-						lines[lineNumber] = updatedItemContent;
-						await this.app.vault.modify(file, lines.join('\n'));
+						await this.app.vault.process(file, (data) => {
+							const lines = data.split('\n');
+							if (lineNumber >= 0 && lineNumber < lines.length) {
+								lines[lineNumber] = `${lines[lineNumber]} %%${OidHexString}%%`;
+							}
+							return lines.join('\n');
+						});
 					} catch (error) {
 						log.error(`Error updating item in file ${filepath}:`, error);
 					}
@@ -937,7 +939,12 @@ export class TaskModificationDetector {
 				fileMap.replaceLines(line, 1 + noteLineCount, decoratedText);
 				const file = this.app.vault.getAbstractFileByPath(fileMap.getFilePath());
 				if (file instanceof TFile) {
-					await this.app.vault.modify(file, fileMap.getFileLines());
+					await this.app.vault.process(file, (data) => {
+						const freshMap = new NewFileMap(this.app, this.plugin, file);
+						freshMap.initFromContent(data);
+						freshMap.replaceLines(line, 1 + noteLineCount, decoratedText);
+						return freshMap.getFileLines();
+					});
 				}
 			}
 		} catch (error) {

@@ -381,15 +381,12 @@ export class FolderSyncService {
 
 		const sourceMap = new NewFileMap(this.app, this.plugin, sourceFile);
 		await sourceMap.init();
-		const targetMap = new NewFileMap(this.app, this.plugin, targetFile);
-		await targetMap.init();
-
-		const targetIds = new Set(targetMap.getTasks());
 		const sourceLines = sourceMap.getFileLines().split('\n');
 
 		// Lines already consumed by a task block (task line + its sub-lines), so they
 		// aren't duplicated when we append leftover non-task content.
 		const consumedLines = new Set<number>();
+		const incomingBlocks: Array<{ id: string; parentId?: string; block: string }> = [];
 		for (const id of sourceMap.getTasks()) {
 			const record = sourceMap.getTaskRecord(id);
 			const taskIndex = sourceMap.getTaskIndex(id);
@@ -399,21 +396,31 @@ export class FolderSyncService {
 					consumedLines.add(i);
 				}
 			}
-			if (!targetIds.has(id)) {
-				const block = [record.task, ...(record.taskLines ?? [])].join('\n');
-				targetMap.addTask({ id, parentId: record.parentId } as ITask, block);
-				targetIds.add(id);
-			}
+			incomingBlocks.push({
+				id,
+				parentId: record.parentId,
+				block: [record.task, ...(record.taskLines ?? [])].join('\n'),
+			});
 		}
 
 		const leftover = sourceLines.filter((line, index) => !consumedLines.has(index));
-		let content = targetMap.getFileLines();
-		if (leftover.length > 0) {
-			const joined = leftover.join('\n');
-			content = content ? `${content}\n${joined}` : joined;
-		}
-
-		await this.app.vault.modify(targetFile, content);
+		await this.app.vault.process(targetFile, (data) => {
+			const freshMap = new NewFileMap(this.app, this.plugin, targetFile);
+			freshMap.initFromContent(data);
+			const targetIds = new Set(freshMap.getTasks());
+			for (const { id, parentId, block } of incomingBlocks) {
+				if (!targetIds.has(id)) {
+					freshMap.addTask({ id, parentId } as ITask, block);
+					targetIds.add(id);
+				}
+			}
+			let content = freshMap.getFileLines();
+			if (leftover.length > 0) {
+				const joined = leftover.join('\n');
+				content = content ? `${content}\n${joined}` : joined;
+			}
+			return content;
+		});
 		log.debug(`Merged tasks from ${sourcePath} into ${targetPath}`);
 	}
 

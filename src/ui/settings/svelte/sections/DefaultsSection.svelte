@@ -343,7 +343,7 @@
 		</div>
 	</div>
 
-	<div style="margin-top: 2em; text-align: right;">
+	<div class="tts-move-files-row">
 		<button class="mod-cta" on:click={onUpdateWorldClicked} disabled={!showUpdateButton}>
 			Move Existing Files.
 		</button>
@@ -352,9 +352,9 @@
 	<!-- MODAL DIALOG: simple conditional rendering -->
 	{#if showUpdateWorldModal}
 		<div class="local-modal-backdrop" role="button" tabindex="0" on:click={closeModal} on:keydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeModal(); } }} aria-label="Close"></div>
-		<div class="local-modal-dialog">
+		<div class="local-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="tts-update-world-title">
 			<div class="local-modal-content">
-				<h2>Update the World</h2>
+				<h2 id="tts-update-world-title">Update the World</h2>
 				{#if filesToMove.length > 0}
 					<p>The following files contain tasks and will be moved to <strong>/{getDefaultFolder()}</strong>{getSettings().keepProjectFolders ? ' (organized by project groups)' : ''}:
 					</p>
@@ -365,7 +365,7 @@
 					</ul>
 					<div class="local-modal-actions">
 						<button class="mod-cta" on:click={confirmUpdateWorld}>Yes, move them!</button>
-						<button on:click={closeModal} style="margin-left:1em;">No, cancel</button>
+						<button on:click={closeModal} class="tts-modal-cancel-button">No, cancel</button>
 					</div>
 				{:else}
 					<p>No files found containing relevant tasks to move.</p>

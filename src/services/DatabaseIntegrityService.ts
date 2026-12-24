@@ -89,8 +89,8 @@ export class DatabaseIntegrityService {
 					const expectedPath = await this.plugin.folderSyncService.getFilePathForProject(project.id, project.name);
 
 					// If group lookup failed (expected == base path) and file is in a subfolder,
-					// we can't determine the correct location — skip to avoid pulling files to root
-					const fileFolder = file.path.contains('/') ? file.path.substring(0, file.path.lastIndexOf('/')) : '';
+					// we can't determine the correct location - skip to avoid pulling files to root
+					const fileFolder = file.path.includes('/') ? file.path.substring(0, file.path.lastIndexOf('/')) : '';
 					if (expectedFolderPath === basePath && fileFolder !== basePath) {
 						log.debug(`[checkDB] Skipping ${file.path}: cannot determine project group for ${project.id}`);
 						continue;

@@ -14,7 +14,7 @@ export class CleanupDatabaseModal extends Modal {
 
 		contentEl.createEl('p', { text: 'The following files are still present in the database but no longer exist in your vault. Remove them from the database?' });
 
-		const listEl = contentEl.createDiv({ attr: { style: 'max-height: 400px; overflow-y: auto; margin-bottom: 10px;' } });
+		const listEl = contentEl.createDiv({ cls: 'tts-modal-scroll-list' });
 		for (const file of this.files) {
 			listEl.createDiv({ text: file, cls: 'ts-database-cleanup-file' });
 		}

@@ -64,6 +64,7 @@ export class TickTickTaskImportService {
 		}
 		const fileMap = new NewFileMap(this.plugin.app, this.plugin, file);
 		await fileMap.init();
+		const updatedLines = new Map<string, string>();
 
 		const lines = fileMap.getFileLines().split('\n');
 		for (let line = 0; line < lines.length; line++) {
@@ -93,18 +94,35 @@ export class TickTickTaskImportService {
 					//let's go ahead and do the file while we're at it.
 					const updatedLineText = await this.plugin.taskParser.convertTaskToLine(updatedTask, this.plugin.taskParser.getNumTabs(lineText), lineText);
 					fileMap.updateTask(updatedTask, updatedLineText);
+					if (updatedTask.id) {
+						updatedLines.set(updatedTask.id, updatedLineText);
+					}
 					await this.plugin.taskRepository.upsertTask(updatedTask, undefined, Date.now());
 				}
 			}
 		}
-		const fileLines = fileMap.getFileLines();
-		if (file instanceof TFile) {
-			await this.plugin.app.vault.modify(file, fileLines);
+		if (file instanceof TFile && updatedLines.size > 0) {
+			await this.plugin.app.vault.process(file, (data) => {
+				const fileLines = data.split('\n');
+				let modified = false;
+				for (let i = 0; i < fileLines.length; i++) {
+					const line = fileLines[i];
+					if (this.plugin.taskParser?.hasTickTickId(line) && this.plugin.taskParser?.hasTickTickTag(line)) {
+						const taskId = this.plugin.taskParser.getTickTickId(line);
+						const replacement = taskId ? updatedLines.get(taskId) : undefined;
+						if (replacement !== undefined && replacement !== line) {
+							fileLines[i] = replacement;
+							modified = true;
+						}
+					}
+				}
+				return modified ? fileLines.join('\n') : data;
+			});
 		}
 	}
 
 	async handleTaskItem(lineText: string, fileMap: NewFileMap, lineNumber: number | undefined) {
-		if (lineText.contains("Copy Tasks from")) {
+		if (lineText.includes("Copy Tasks from")) {
 			log.debug("Copy Tasks from found.");
 		}
 		let modified = false;

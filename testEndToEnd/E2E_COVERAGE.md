@@ -70,6 +70,7 @@ Scenario groups:
 | `src/test/services/taskModificationDetector.cancelledRepair.test.ts` | A | G1 |
 | `src/test/services/TagService.test.ts` | B | G11 |
 | `src/test/services/ProjectSyncService.test.ts` | B | G13, G14 |
+| `src/test/services/popoutCompatibility.test.ts` | C | — |
 | `src/test/services/listLifecycle.actions.test.ts` | B | G13 |
 | `src/test/services/listLifecycle.trash.test.ts` | B | G13 |
 | `src/test/services/listLifecycle.restore.test.ts` | B | G13 |
@@ -99,6 +100,11 @@ Scenario groups:
 | `src/test/conflicts.test.ts` | C | — |
 | `src/test/api/projectLifecycle.test.ts` | B | G13 |
 | `src/test/api/reminderPayload.test.ts` | C | G8 (indirect) |
+| `src/test/api/responseBoundary.test.ts` | C | — |
+| `src/test/services/atomicFileWrites.test.ts` | C | — |
+| `src/test/a11yStyles.test.ts` | C | — |
+| `src/test/modals/duplicateSortA11y.test.ts` | C | — |
+| `src/test/ui/settingsDefinitions.test.ts` | C | — |
 
 ## Runner order
 

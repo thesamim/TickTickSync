@@ -25,7 +25,7 @@
 		}
 	}
 
-	let debounceTimeout: ReturnType<typeof setTimeout>;
+	let debounceTimeout: number;
 
 	function searchFolder(element: HTMLElement) {
 		const setting = new Setting(element)
@@ -35,9 +35,9 @@
 				search.setValue(folderOptions[getSettings().bkupFolder]);
 				new FolderSuggest(search.inputEl, plugin.app);
 				search.onChange((value) => {
-					if (debounceTimeout) clearTimeout(debounceTimeout);
+					if (debounceTimeout) window.clearTimeout(debounceTimeout);
 
-					debounceTimeout = setTimeout(async () => {
+					debounceTimeout = window.setTimeout(async () => {
 						const newFolder = await validateNewFolder(plugin.app, value, "Backup");
 						if (newFolder) {
 							updateSettings({ bkupFolder: newFolder });
@@ -62,12 +62,10 @@
 
 	async function handleCheckDatabase() {
 		isCheckingDatabase = true;
-		document.body.style.cursor = 'wait';
 		try {
 			await plugin.service.checkDataBase();
 		} finally {
 			isCheckingDatabase = false;
-			document.body.style.cursor = '';
 		}
 	}
 
@@ -77,7 +75,7 @@
 
 </script>
 
-<div class="manual-operations">
+<div class="manual-operations" class:tts-busy={isCheckingDatabase}>
 	{#if getSettings().token}
 		<div class="setting-item">
 			<div class="setting-item-info">

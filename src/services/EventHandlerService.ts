@@ -22,8 +22,7 @@ export class EventHandlerService {
 	 * Register all event handlers
 	 */
 	registerAll(): void {
-		this.registerKeyboardEvents();
-		this.registerClickEvents();
+		this.registerDocumentEvents();
 		this.registerEditorChangeEvents();
 		this.registerFileEvents();
 		this.registerFileMenuEvents();
@@ -31,10 +30,21 @@ export class EventHandlerService {
 	}
 
 	/**
-	 * Register keyboard event handlers
+	 * Documents owned by the main window and any already-open popouts, plus
+	 * popouts opened later via `window-open`. `registerDomEvent` captures the
+	 * target at registration time, so listeners are removed automatically on
+	 * unload even if window focus changes in the meantime.
 	 */
-	private registerKeyboardEvents(): void {
-		this.plugin.registerDomEvent(document, 'keyup', async (evt: KeyboardEvent) => {
+	private getDocuments(): Document[] {
+		const docs = new Set<Document>([this.app.workspace.containerEl.ownerDocument]);
+		this.app.workspace.iterateAllLeaves(leaf => {
+			docs.add(leaf.view.containerEl.ownerDocument);
+		});
+		return Array.from(docs);
+	}
+
+	private registerDocumentEvents(): void {
+		const onKeyUp = async (evt: KeyboardEvent) => {
 			if (!getSettings().token) {
 				return;
 			}
@@ -64,14 +74,9 @@ export class EventHandlerService {
 					log.warn(`An error occurred while deleting tasks: ${String(error)}`);
 				}
 			}
-		});
-	}
+		};
 
-	/**
-	 * Register click event handlers
-	 */
-	private registerClickEvents(): void {
-		this.plugin.registerDomEvent(document, 'click', async (evt: MouseEvent) => {
+		const onClick = async (evt: MouseEvent) => {
 			const { target } = evt;
 
 			if (!getSettings().token) {
@@ -90,7 +95,19 @@ export class EventHandlerService {
 			if (target && (target as HTMLInputElement).type === 'checkbox') {
 				await this.plugin.checkboxEventhandler(evt, editor!);
 			}
-		});
+		};
+
+		const attach = (doc: Document) => {
+			this.plugin.registerDomEvent(doc, 'keyup', onKeyUp);
+			this.plugin.registerDomEvent(doc, 'click', onClick);
+		};
+
+		for (const doc of this.getDocuments()) {
+			attach(doc);
+		}
+		this.plugin.registerEvent(
+			this.app.workspace.on('window-open', (win) => attach(win.doc))
+		);
 	}
 
 	/**

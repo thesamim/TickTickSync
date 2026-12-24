@@ -50,23 +50,24 @@
 {#if showResetModal}
 	<div
 		class="local-modal-backdrop"
+		class:tts-busy={modalWorking}
 		role="button"
 		tabindex="0"
 		on:click={modalWorking ? undefined : closeModal}
 		on:keydown={(e) => { if (!modalWorking && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); closeModal(); } }}
 		aria-label="Close"
-		style={modalWorking ? 'cursor: wait;' : ''}
 	></div>
 	<div
 		class="local-modal-dialog"
+		class:tts-busy={modalWorking}
 		role="dialog"
 		aria-modal="true"
-		style={modalWorking ? 'cursor: wait;' : ''}
+		aria-labelledby="tts-reset-title"
 	>
 		<div class="local-modal-content">
-			<h2>Confirm Reset</h2>
+			<h2 id="tts-reset-title">Confirm Reset</h2>
 			<p>Do you <strong>REALLY</strong> want to {resetTasksText}?</p>
-			<p style="color:var(--text-warning);"><em>This will sync everything and can take a while.</em></p>
+			<p class="tts-warning-text"><em>This will sync everything and can take a while.</em></p>
 			<div class="local-modal-actions">
 				<button class="mod-cta"
 					on:click={confirmReset}
@@ -74,7 +75,7 @@
 					{modalWorking ? 'Resetting...' : 'Yes, reset'}
 				</button>
 				<button
-					style="margin-left:1em;"
+					class="tts-modal-cancel-button"
 					on:click={closeModal}
 					disabled={modalWorking}
 				>

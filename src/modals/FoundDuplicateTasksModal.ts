@@ -19,6 +19,8 @@ export class FoundDuplicateTasksModal extends Modal {
     private sortColumn: 'title' | 'file' | null = null;
     private sortDirection: 'asc' | 'desc' = 'asc';
     private tableBody!: HTMLTableSectionElement;
+    private titleHeader!: HTMLTableCellElement;
+    private fileHeader!: HTMLTableCellElement;
 
     constructor(
         app: App,
@@ -67,15 +69,8 @@ export class FoundDuplicateTasksModal extends Modal {
         const headerRow = thead.createEl('tr');
         headerRow.createEl('th', { text: 'Remove?' });
 
-        const titleHeader = headerRow.createEl('th', { cls: 'tt-sortable-header' });
-        titleHeader.addClass('tt-sortable-header');
-        titleHeader.setText('Task title ⇅');
-        titleHeader.addEventListener('click', () => this.sortBy('title', titleHeader));
-
-        const fileHeader = headerRow.createEl('th', { cls: 'tt-sortable-header' });
-        fileHeader.addClass('tt-sortable-header');
-        fileHeader.setText('File path ⇅');
-        fileHeader.addEventListener('click', () => this.sortBy('file', fileHeader));
+        this.titleHeader = this.createSortableHeader(headerRow, 'title', 'Task title');
+        this.fileHeader = this.createSortableHeader(headerRow, 'file', 'File path');
 
         this.tableBody = table.createEl('tbody');
         this.renderTableRows();
@@ -102,19 +97,47 @@ export class FoundDuplicateTasksModal extends Modal {
 
         this.selections.forEach((item) => {
             const row = this.tableBody.createEl('tr');
+            const title = item.taskTitle || item.taskId;
+            const displayTitle = title.length > 20 ? title.substring(0, 20) + '...' : title;
 
             const checkCell = row.createEl('td', { cls: 'project-table-border' });
-            const checkbox = checkCell.createEl('input', { type: 'checkbox' });
+            const checkbox = checkCell.createEl('input', {
+                type: 'checkbox',
+                attr: { 'aria-label': `Select ${displayTitle} in ${item.filePath} for removal` }
+            });
             checkbox.checked = item.selected;
             checkbox.addEventListener('change', () => {
                 item.selected = checkbox.checked;
             });
 
-            const title = item.taskTitle || item.taskId;
-            const displayTitle = title.length > 20 ? title.substring(0, 20) + '...' : title;
             row.createEl('td', { cls: 'project-table-border', text: displayTitle });
             row.createEl('td', { cls: 'project-table-border', text: item.filePath });
         });
+    }
+
+    private createSortableHeader(
+        headerRow: HTMLTableRowElement,
+        column: 'title' | 'file',
+        label: string
+    ): HTMLTableCellElement {
+        const header = headerRow.createEl('th', {
+            cls: 'tt-sortable-header',
+            text: `${label} ⇅`,
+            attr: {
+                tabindex: '0',
+                'aria-sort': 'none',
+                'aria-label': `Sort by ${label.toLowerCase()}`,
+                'data-tooltip-position': 'top',
+            }
+        });
+        header.addEventListener('click', () => this.sortBy(column, header));
+        header.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.sortBy(column, header);
+            }
+        });
+        return header;
     }
 
     private sortBy(column: 'title' | 'file', headerEl: HTMLTableCellElement) {
@@ -141,10 +164,14 @@ export class FoundDuplicateTasksModal extends Modal {
             return this.sortDirection === 'asc' ? comparison : -comparison;
         });
 
-        // Update header text with sort indicator
+        // Update header text and ARIA sort state
         const arrow = this.sortDirection === 'asc' ? '↑' : '↓';
         const label = column === 'title' ? 'Task title' : 'File path';
         headerEl.setText(`${label} ${arrow}`);
+        headerEl.setAttribute('aria-sort', this.sortDirection === 'asc' ? 'ascending' : 'descending');
+        const otherHeader = column === 'title' ? this.fileHeader : this.titleHeader;
+        otherHeader.setAttribute('aria-sort', 'none');
+        otherHeader.setText(`${column === 'title' ? 'File path' : 'Task title'} ⇅`);
 
         this.renderTableRows();
     }

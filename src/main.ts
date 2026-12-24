@@ -87,10 +87,13 @@ export default class TickTickSync extends Plugin {
 	statusBar?: HTMLElement;
 	private syncIntervalId?: number;
 	private markdownProcessor?: MarkdownProcessor;
+	private unloaded = false;
 
 	async onload() {
 		this.app.workspace.onLayoutReady(async () => {
+			if (this.unloaded) return;
 			await this.waitForObsidianSync();
+			if (this.unloaded) return;
 			await this.pluginLoad();
 		});
 	}
@@ -100,9 +103,16 @@ export default class TickTickSync extends Plugin {
 	 * syncing before proceeding with plugin initialization.
 	 */
 	private async waitForObsidianSync(): Promise<void> {
+		type SyncService = {
+			isSyncing?: () => boolean;
+			on?: (event: string, handler: () => void) => unknown;
+			off?: (ref: unknown) => void;
+			offref?: (ref: unknown) => void;
+			syncing?: boolean;
+		};
 		const app = this.app as unknown as {
 			internalPlugins: { getPluginById(id: string): { enabled: boolean; instance?: unknown } | undefined };
-			sync?: { isSyncing?: () => boolean; on?: (event: string, handler: () => void) => void; syncing?: boolean };
+			sync?: SyncService;
 		};
 		const internalPlugins = app.internalPlugins;
 		if (!internalPlugins) return;
@@ -110,7 +120,7 @@ export default class TickTickSync extends Plugin {
 		const syncPlugin = internalPlugins.getPluginById('sync');
 		if (!syncPlugin?.enabled) return;
 
-		const syncService = app.sync ?? syncPlugin.instance as { isSyncing?: () => boolean; on?: (event: string, handler: () => void) => void; syncing?: boolean };
+		const syncService = app.sync ?? syncPlugin.instance as SyncService | undefined;
 		if (!syncService) return;
 
 		log.debug('Obsidian Sync detected, waiting for sync to complete...');
@@ -131,23 +141,37 @@ export default class TickTickSync extends Plugin {
 				return;
 			}
 
-			const poll = () => {
-				if (!isSyncing()) {
-					log.debug('Obsidian Sync finished, proceeding.');
-					resolve();
-					return;
-				}
-				window.setTimeout(poll, 500);
+			let done = false;
+			let pollId: number | undefined;
+			let detachStatusListener = () => {};
+			const finish = () => {
+				if (done) return;
+				done = true;
+				if (pollId !== undefined) window.clearInterval(pollId);
+				detachStatusListener();
+				resolve();
 			};
-			poll();
+
+			// registerInterval ensures the poll stops even if the plugin unloads
+			// while Obsidian Sync is still running.
+			pollId = this.registerInterval(
+				window.setInterval(() => {
+					if (this.unloaded || !isSyncing()) {
+						log.debug('Obsidian Sync finished, proceeding.');
+						finish();
+					}
+				}, 500)
+			);
 
 			try {
 				if (typeof syncService.on === 'function') {
-					syncService.on('status-change', () => {
-						if (!isSyncing()) {
-							resolve();
-						}
+					const ref = syncService.on('status-change', () => {
+						if (!isSyncing()) finish();
 					});
+					const off = syncService.off ?? syncService.offref;
+					if (typeof off === 'function') {
+						detachStatusListener = () => off.call(syncService, ref);
+					}
 				}
 			} catch {
 				// event listener not available, polling alone is fine
@@ -181,6 +205,7 @@ export default class TickTickSync extends Plugin {
 	// }
 
 	onunload() {
+		this.unloaded = true;
 		super.onunload();
 		// registerInterval handles cleanup of syncIntervalId automatically
 		//NEW: Cleanup event handler

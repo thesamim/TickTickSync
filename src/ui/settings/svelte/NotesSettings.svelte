@@ -76,7 +76,7 @@
 
 
 </script>
-<div class="{isWorking ? 'wait-cursor' : 'default-cursor'}">
+<div class:tts-busy={isWorking}>
 
 
 	<div class="notes-settings ">
@@ -129,7 +129,8 @@
 							bind:value={customDelimiter}
 							on:input={handleCustomChange}
 							maxlength={61}
-							style="margin-left:0.5em; width:10em"
+							class="tts-delimiter-input"
+							aria-label="Custom note delimiter"
 						/>
 					{/if}
 					<div class="delimiter-preview">

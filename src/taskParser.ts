@@ -433,7 +433,9 @@ export class TaskParser {
 				let display: string;
 				if (tagSvc) {
 					// Try hierarchical display (parent/child) first
-					const hierarchical = tagSvc.resolveHierarchicalLabel(tag);
+					const hierarchical = Object.keys(vaultTags).length > 0
+						? tagSvc.resolveHierarchicalLabel(tag, vaultTags)
+						: tagSvc.resolveHierarchicalLabel(tag);
 					if (hierarchical) {
 						display = hierarchical.trim();
 					} else {
@@ -595,41 +597,35 @@ export class TaskParser {
 
 				if (isProjectTag) {
 					// Treat as simple tag — don't create hierarchy
-					if (!tagSvc.isKnownTag(raw)) {
-						const name = raw.toLowerCase().replace(/[/\s]+/g, '-').replace(/-+/g, '-');
-						tagsToCreate.push({ label: raw, name, parent: null });
+					const preferredName = raw.toLowerCase().replace(/[/\s]+/g, '-').replace(/-+/g, '-');
+					const resolvedTopLevel = tagSvc.resolveTopLevelName(raw, preferredName);
+					if (!resolvedTopLevel.known) {
+						tagsToCreate.push({ label: raw, name: resolvedTopLevel.name, parent: null });
 					}
 				} else {
 					const parts = this.effectiveTagForHierarchy(raw).split('/');
 					if (parts.length === 1) {
 						// Simple tag (no hierarchy)
-						if (!tagSvc.isKnownTag(raw)) {
-							const name = raw.toLowerCase().replace(/[/\s]+/g, '-').replace(/-+/g, '-');
-							tagsToCreate.push({ label: raw, name, parent: null });
-						}
-					} else if (parts.length === 2) {
-						// Two-level hierarchy: ensure parent and child tags exist
-						const parentLabel = parts[0];
-						const childLabel = parts[1];
-						const parentName = parentLabel.toLowerCase().replace(/[/\s]+/g, '-').replace(/-+/g, '-');
-						const childName = childLabel.toLowerCase().replace(/[/\s]+/g, '-').replace(/-+/g, '-');
-						if (!tagSvc.isKnownTag(parentLabel)) {
-							tagsToCreate.push({ label: parentLabel, name: parentName, parent: null });
-						}
-						if (!tagSvc.isKnownTag(childLabel)) {
-							tagsToCreate.push({ label: childLabel, name: childName, parent: parentName });
+						const preferredName = raw.toLowerCase().replace(/[/\s]+/g, '-').replace(/-+/g, '-');
+						const resolvedTopLevel = tagSvc.resolveTopLevelName(raw, preferredName);
+						if (!resolvedTopLevel.known) {
+							tagsToCreate.push({ label: raw, name: resolvedTopLevel.name, parent: null });
 						}
 					} else {
-						// More than 2 levels: preserve hierarchy in label, flatten name for TickTick
+						// TickTick supports two hierarchy levels: a top-level parent and
+						// one child (deeper levels are joined into the child's label/name).
 						const parentLabel = parts[0];
-						const childLabel = parts.slice(1).join('/');
-						const parentName = parentLabel.toLowerCase().replace(/[/\s]+/g, '-').replace(/-+/g, '-');
-						const childName = parts.slice(1).join('-').toLowerCase().replace(/[/\s]+/g, '-').replace(/-+/g, '-');
-						if (!tagSvc.isKnownTag(parentLabel)) {
+						const childLabel = parts.length === 2 ? parts[1] : parts.slice(1).join('/');
+						const preferredParentName = parentLabel.toLowerCase().replace(/[/\s]+/g, '-').replace(/-+/g, '-');
+						const resolvedParent = tagSvc.resolveTopLevelName(parentLabel, preferredParentName);
+						const parentName = resolvedParent.name;
+						const preferredChildName = parts.slice(1).join('-').toLowerCase().replace(/[/\s]+/g, '-').replace(/-+/g, '-');
+						if (!resolvedParent.known) {
 							tagsToCreate.push({ label: parentLabel, name: parentName, parent: null });
 						}
-						if (!tagSvc.isKnownTag(childLabel)) {
-							tagsToCreate.push({ label: childLabel, name: childName, parent: parentName });
+						const resolvedChild = tagSvc.resolveChildNameForParent(childLabel, preferredChildName, parentName);
+						if (!resolvedChild.known) {
+							tagsToCreate.push({ label: childLabel, name: resolvedChild.name, parent: parentName });
 						}
 					}
 				}
@@ -649,9 +645,17 @@ export class TaskParser {
 		if (tagSvc) {
 			tags = rawTags.map(raw => {
 				const parts = this.effectiveTagForHierarchy(raw).split('/');
-				if (parts.length === 1) return tagSvc.resolveToName(raw);
-				if (parts.length === 2) return tagSvc.resolveToName(parts[1]);
-				return tagSvc.resolveToName(parts.slice(1).join('-'));
+				if (parts.length === 1) {
+					const preferredName = raw.toLowerCase().replace(/[/\s]+/g, '-').replace(/-+/g, '-');
+					return tagSvc.resolveTopLevelName(raw, preferredName).name;
+				}
+				const parentLabel = parts[0];
+				const childLabel = parts.length === 2 ? parts[1] : parts.slice(1).join('/');
+				const preferredParentName = parentLabel.toLowerCase().replace(/[/\s]+/g, '-').replace(/-+/g, '-');
+				const parentName = tagSvc.resolveTopLevelName(parentLabel, preferredParentName).name;
+				const preferredChildName = (parts.length === 2 ? parts[1] : parts.slice(1).join('-'))
+					.toLowerCase().replace(/[/\s]+/g, '-').replace(/-+/g, '-');
+				return tagSvc.resolveChildNameForParent(childLabel, preferredChildName, parentName).name;
 			});
 		} else {
 			tags = rawTags.map(raw => raw.toLowerCase().replace(/[/\s]+/g, '-').replace(/-+/g, '-'));

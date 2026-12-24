@@ -111,27 +111,27 @@
 			</div>
 		</div>
 		<div class="setting-item-control">
-			<div style="display: flex; flex-direction: column; gap: 0.5em;">
-				<div style="display: flex; align-items: center; gap: 0.5em;">
+			<div class="tts-device-column">
+				<div class="tts-device-row">
 					<strong>Label:</strong>
 					{#if isEditingLabel}
 						<input
 							type="text"
 							bind:value={editedLabel}
 							on:keydown={handleKeydown}
-							style="flex: 1; padding: 0.25em 0.5em;"
+							class="tts-device-label-input"
+							aria-label="Device label"
 							use:focus
 						/>
 						<button
-							class="mod-cta"
+							class="mod-cta tts-device-action-button"
 							on:click={saveDeviceLabel}
-							style="padding: 0.25em 0.5em;"
 						>
 							Save
 						</button>
 						<button
+							class="tts-device-action-button"
 							on:click={cancelEditingLabel}
-							style="padding: 0.25em 0.5em;"
 						>
 							Cancel
 						</button>
@@ -139,15 +139,15 @@
 						<span>{currentDevice?.deviceLabel || 'Unknown'}</span>
 						<button
 							on:click={startEditingLabel}
-							class="clickable-icon"
-							style="padding: 0.25em 0.5em;"
+							class="clickable-icon tts-device-action-button"
 							aria-label="Edit device label"
+							data-tooltip-position="top"
 						>
 							<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
 						</button>
 					{/if}
 				</div>
-				<div style="font-family: monospace; font-size: 0.9em; color: var(--text-muted);">
+				<div class="tts-device-id">
 					<strong>ID:</strong> {currentDevice?.deviceId || 'Unknown'}
 				</div>
 			</div>
@@ -163,20 +163,20 @@
 		</div>
 		<div class="setting-item-control">
 			{#if devices.length === 0}
-				<div style="color: var(--text-muted); font-style: italic;">
+				<div class="tts-device-empty">
 					No devices tracked yet
 				</div>
 			{:else}
-				<div style="display: flex; flex-direction: column; gap: 0.5em;">
+				<div class="tts-device-column">
 					{#each devices as device}
-						<div style="padding: 0.5em; background: var(--background-secondary); border-radius: 4px;">
+						<div class="tts-device-card">
 							<div>
 								<strong>{device.deviceLabel}</strong>
 								{#if currentDevice && device.deviceId === currentDevice.deviceId}
-									<span style="color: var(--text-accent); font-size: 0.9em;">(current)</span>
+									<span class="tts-device-current">(current)</span>
 								{/if}
 							</div>
-							<div style="font-family: monospace; font-size: 0.85em; color: var(--text-muted);">
+							<div class="tts-device-card-id">
 								{device.deviceId}
 							</div>
 						</div>
