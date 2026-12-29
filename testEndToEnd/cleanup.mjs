@@ -15,7 +15,7 @@ function xdev() {
   const h = "0123456789abcdef";
   let id = "66";
   for (let i = 0; i < 22; i++) id += h[Math.floor(Math.random() * 16)];
-  return JSON.stringify({ platform: "web", os: "Windows 10", device: "Firefox 117.0", name: "", version: 6070, id, channel: "website", campaign: "", websocket: "" });
+  return JSON.stringify({ platform: "web", os: "Windows 10", device: "Firefox 162.0", name: "", version: 8285, id, channel: "website", campaign: "", websocket: "" });
 }
 
 async function api(method, url, body) {

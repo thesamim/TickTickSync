@@ -59,7 +59,7 @@ if (Test-Path $envFile) {
 }
 
 $XDEVICE_ID = "66$(-join ((1..22) | ForEach-Object { '{0:x}' -f (Get-Random -Max 16) }))"
-$XDEVICE = '{"platform":"web","os":"Windows 10","device":"Firefox 117.0","name":"","version":6070,"id":"' + $XDEVICE_ID + '","channel":"website","campaign":"","websocket":""}'
+$XDEVICE = '{"platform":"web","os":"Windows 10","device":"Firefox 162.0","name":"","version":8285,"id":"' + $XDEVICE_ID + '","channel":"website","campaign":"","websocket":""}'
 
 # ============================================================
 # 2. LOGIN VIA CURL.EXE (bypasses PowerShell quoting issues)

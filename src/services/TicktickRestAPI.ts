@@ -10,6 +10,7 @@ import { getSettings, updateSettings } from '@/settings';
 //logging
 import log from '@/utils/logger';
 import { getTick } from '@/api/tick_singleton_factory';
+import { getCookieStorageKey } from '@/utils/login/session-storage';
 import { TASK_STATUS, isOpenStatus, normalizeTaskStatus } from '@/taskStatus';
 
 export class TickTickRestAPI {
@@ -51,7 +52,8 @@ export class TickTickRestAPI {
 				this.api = getTick({
 					baseUrl: getSettings().baseURL,
 					token: this.token,
-					checkPoint: getSettings().checkPoint
+					checkPoint: getSettings().checkPoint,
+					cookieStorageKey: getCookieStorageKey(app, getSettings().baseURL)
 				});
 				this.api.inboxProperties = { id: getSettings().inboxID, sortOrder: 0 };
 				//this.plugin.settings.checkPoint = this.api.checkpoint;
@@ -589,6 +591,7 @@ export class TickTickRestAPI {
 		try {
 			//This returns the SyncBean object, which has ALL the task details
 			const result = await this.api?.getTaskDetails();
+			log.debug("Resuting task details", result);
 			if (!result || result.length === 0 && (this.api?.lastError as { statusCode?: number } | undefined)?.statusCode != 200) {
 				throw new Error('No Results.');
 			}

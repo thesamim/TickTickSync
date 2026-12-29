@@ -217,7 +217,7 @@ class TickTick {
 	xDevice() {
 		const h = '0123456789abcdef'; let id = '66';
 		for (let i = 0; i < 22; i++) id += h[Math.floor(Math.random() * 16)];
-		return JSON.stringify({ platform: 'web', os: 'Windows 10', device: 'Firefox 117.0', name: '', version: 6070, id, channel: 'website', campaign: '', websocket: '' });
+		return JSON.stringify({ platform: 'web', os: 'Windows 10', device: 'Firefox 162.0', name: '', version: 8285, id, channel: 'website', campaign: '', websocket: '' });
 	}
 	parseSetCookie(setCookies) {
 		for (const entry of (setCookies || [])) {
@@ -230,7 +230,7 @@ class TickTick {
 			'Content-Type': 'application/json',
 			'x-device': this.xDevice(),
 			'X-Requested-With': 'XMLHttpRequest',
-			'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; rv:117.0) Gecko/20100101 Firefox/117.0',
+			'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; rv:162.0) Gecko/20100101 Firefox/162.0',
 			'Origin': 'https://ticktick.com',
 			'Referer': 'https://ticktick.com/signin',
 		};

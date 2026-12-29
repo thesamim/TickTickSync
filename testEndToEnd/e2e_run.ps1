@@ -31,7 +31,7 @@ $envContent = Get-Content "$PSScriptRoot\.env"
 $user = ($envContent[0] -split '=', 2)[1].Trim("'").Trim('"')
 $pass = ($envContent[1] -split '=', 2)[1].Trim("'").Trim('"')
 $xdevid = "66$(-join ((1..22) | ForEach-Object { '{0:x}' -f (Get-Random -Max 16) }))"
-$xdev = '{"platform":"web","os":"Windows 10","device":"Firefox 117.0","name":"","version":6070,"id":"'+$xdevid+'","channel":"website","campaign":"","websocket":""}'
+$xdev = '{"platform":"web","os":"Windows 10","device":"Firefox 162.0","name":"","version":8285,"id":"'+$xdevid+'","channel":"website","campaign":"","websocket":""}'
 $hdr = "$env:TEMP\_lh.txt"; $bdy = "$env:TEMP\_lb.json"
 @("Content-Type: application/json","x-device: $xdev","X-Requested-With: XMLHttpRequest") -join "`r`n" | Set-Content -NoNewline -Encoding Ascii $hdr
 @('{"username":"' + $user + '","password":"' + $pass + '"}') | Set-Content -NoNewline -Encoding Ascii $bdy

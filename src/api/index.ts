@@ -11,6 +11,7 @@ import log from '@/utils/logger';
 import { getSettings, updateSettings } from '@/settings';
 import { normalizeTrigger } from '@/utils/ReminderConverter';
 import { normalizeTaskStatus } from '@/taskStatus';
+import { clearCookieHeader, readCookieHeader, writeCookieHeader } from '@/utils/login/session-storage';
 
 const _userAgent = window['navigator']['userAgent'];
 
@@ -42,6 +43,7 @@ interface IoptionsProps {
 	password?: string;
 	baseUrl?: string;
 	checkPoint?: number;
+	cookieStorageKey?: string;
 }
 
 export interface IBatch {
@@ -73,6 +75,7 @@ export class Tick {
 	loginUrl: string;
 	cookies: string[] = [];
 	cookieHeader: string = '';
+	cookieStorageKey: string = 'TTS_Cookies';
 	ticktickServer: string = 'ticktick.com';
 	protocol: string = 'https://';
 	apiProtocol: string = 'https://api.';
@@ -81,10 +84,13 @@ export class Tick {
 	private userAgent: string;
 	private deviceAgent: string;
 
-	constructor({ username, password, baseUrl, token, checkPoint }: IoptionsProps) {
+	constructor({ username, password, baseUrl, token, checkPoint, cookieStorageKey }: IoptionsProps) {
 		this.username = username;
 		this.password = password;
 		this.token = token;
+		if (cookieStorageKey) {
+			this.cookieStorageKey = cookieStorageKey;
+		}
 		this.inboxProperties = {
 			id: '', sortOrder: 0
 		};
@@ -121,6 +127,19 @@ export class Tick {
 
 	get inboxId(): string {
 		return this.inboxProperties.id;
+	}
+
+	/** Persist a cookie header explicitly for this vault, e.g. from a harvested login cookie. */
+	setCookieHeader(header: string, persist = true): void {
+		this.cookieHeader = header;
+		if (persist) writeCookieHeader(this.cookieStorageKey, header);
+	}
+
+	/** Clear in-memory and stored cookies for this vault (used by logout). */
+	clearCookieHeader(): void {
+		this.cookies = [];
+		this.cookieHeader = '';
+		clearCookieHeader(this.cookieStorageKey);
 	}
 
 	private _lastError: unknown;
@@ -960,7 +979,7 @@ export class Tick {
 				requestOptions = this.createLoginRequestOptions(url, body);
 			} else {
 				if (!this.cookieHeader) {
-					this.cookieHeader = window.localStorage.getItem('TTS_Cookies') ?? '';
+					this.cookieHeader = readCookieHeader(this.cookieStorageKey);
 				}
 				requestOptions = this.createRequestOptions(method, url, body);
 			}
@@ -969,10 +988,16 @@ export class Tick {
 				this.setError(operation, result, null);
 				return null;
 			}
-			this.cookies =
-				(result.headers['set-cookie'] as unknown as string[]) ?? [];
-			this.cookieHeader = this.cookies.join('; ') + ';';
-			window.localStorage.setItem('TTS_Cookies', this.cookieHeader);
+			const setCookie = result.headers['set-cookie'];
+			this.cookies = Array.isArray(setCookie)
+				? setCookie.map(String)
+				: setCookie ? [String(setCookie)] : [];
+			// Only replace the stored header when the server actually sent cookies;
+			// otherwise an empty response would clobber this vault's session header.
+			if (this.cookies.length > 0) {
+				this.cookieHeader = this.cookies.join('; ') + ';';
+				writeCookieHeader(this.cookieStorageKey, this.cookieHeader);
+			}
 			// Parse once at the API boundary; requestUrl's `json` getter is typed `any`.
 			return result.text ? (JSON.parse(result.text) as unknown) : null;
 		} catch (error) {
@@ -1006,11 +1031,19 @@ export class Tick {
 	}
 
 	private createRequestOptions(method: string, url: string, body: unknown) {
+		// this.token is authoritative for the session; keep any other cookies
+		// collected from set-cookie responses without duplicating `t=`.
+		const otherCookies = this.cookieHeader
+			.split(';')
+			.map(part => part.trim())
+			.filter(part => part.length > 0 && !part.startsWith('t='))
+			.join('; ');
+		const cookieHeader = `t=${this.token};` + (otherCookies ? otherCookies + ';' : '');
 		let headers = {
 			'Content-Type': 'application/json',
 			'User-Agent': `${this.userAgent}`,
 			'x-device': `${this.deviceAgent}`,
-			'Cookie': 't=' + `${this.token}` + ';' + this.cookieHeader,
+			'Cookie': cookieHeader,
 			't': `${this.token}`
 		};
 		const options: RequestUrlParam = {
@@ -1087,12 +1120,12 @@ export class Tick {
 
 	private getXDevice() {
 		const randomID = this.generateRandomID();
-		const randomVersion = 6070;
+		const randomVersion = 8285;
 
 		let xDeviceObject = {
 			platform: 'web',
 			os: 'Windows 10',
-			device: 'Firefox 117.0',
+			device: 'Firefox 162.0',
 			name: '',
 			version: randomVersion,
 			id: randomID,

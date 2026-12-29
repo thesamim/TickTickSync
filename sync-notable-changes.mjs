@@ -42,8 +42,10 @@ for (const section of sections) {
 
 	if (bullets.length === 0) continue;
 
-	const title = bullets[0];
-	const description = bullets.slice(1).join("\n");
+	// Use the section heading as the documentation link text, and keep every
+	// bullet in the description shown under it.
+	const title = headingText;
+	const description = bullets.join("\n");
 
 	entries.push({ version, title, description, anchor });
 }

@@ -3,8 +3,9 @@ import type TickTickSync from '@/main';
 import { Tick } from '@/api';
 import { getTick } from '@/api/tick_singleton_factory';
 import { FileOperation } from '@/fileOperation';
-import { getSettings, updateSettings } from '@/settings';
+import { getSettings } from '@/settings';
 import log from '@/utils/logger';
+import { getCookieStorageKey } from '@/utils/login/session-storage';
 
 /**
  * Owns TickTick API construction, login, and the initialization state that the
@@ -32,7 +33,8 @@ export class TickTickAuthService {
 			this.api = getTick({
 				baseUrl: getSettings().baseURL,
 				token: token,
-				checkPoint: getSettings().checkPoint
+				checkPoint: getSettings().checkPoint,
+				cookieStorageKey: getCookieStorageKey(this.plugin.app, getSettings().baseURL)
 			});
 			//initialize file operation
 			this.fileOperation = new FileOperation(this.plugin.app, this.plugin);
@@ -52,7 +54,8 @@ export class TickTickAuthService {
 				password: password,
 				baseUrl: baseUrl,
 				token: '',
-				checkPoint: 0
+				checkPoint: 0,
+				cookieStorageKey: getCookieStorageKey(this.plugin.app, baseUrl || getSettings().baseURL)
 			});
 			//try login
 			const result = await api.login();
@@ -64,15 +67,9 @@ export class TickTickAuthService {
 				log.error("Login Fail!: ", errorString);
 				throw new Error(error.errorMessage);
 			}
-			const defaultProjectId = getSettings().defaultProjectId;
-			const defaultProjectName = getSettings().defaultProjectName;
-			if (!defaultProjectId || defaultProjectId == '' || (defaultProjectName == "Inbox" && (defaultProjectId != result.inboxId))) {
-				//no default project id or blank default project id or (default project is inbox, but the ID is different.
-				updateSettings({defaultProjectId: result.inboxId});
-			}
-			//reset the checkpoint so next time they get ALL the tasks.
-			updateSettings({checkPoint: 0});
-			await this.plugin.saveSettings();
+			// Login persistence (including checkpoint/default project) is handled
+			// centrally by saveLoginInfo so a cancelled account switch cannot
+			// partially change this vault's settings.
 			return result;
 		} catch (error) {
 			log.error('Error on login: ', error);
