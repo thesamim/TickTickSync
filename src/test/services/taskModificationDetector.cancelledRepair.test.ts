@@ -37,7 +37,7 @@ function makeDetector() {
 			loadLocalTaskById: vi.fn().mockResolvedValue(localTask),
 			upsertTask: vi.fn(),
 		},
-		fileMetadataService: {
+		fileTaskQueries: {
 			getFilepathForTask: vi.fn().mockResolvedValue('Lists/Inbox.md'),
 		},
 		fileOperation: { abandonTaskInTheFile },

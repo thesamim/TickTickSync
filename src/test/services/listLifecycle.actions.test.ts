@@ -74,10 +74,16 @@ vi.mock('@/db/projects', () => ({
 	upsertProjectGroups: vi.fn(async () => undefined),
 }));
 
+const getFilepathForProjectId = vi.fn(async () => undefined);
+const updateFilePathAndTasks = vi.fn(async () => undefined);
+
 vi.mock('@/db/files', () => ({
 	getAllFiles: vi.fn(async () => []),
 	deleteFile: vi.fn(async () => undefined),
+	deleteFileAndClearTasks: vi.fn(async () => undefined),
 	upsertFile: vi.fn(async () => undefined),
+	getFilepathForProjectId: () => getFilepathForProjectId(),
+	updateFilePathAndTasks: (oldPath: string, newPath: string) => updateFilePathAndTasks(oldPath, newPath),
 }));
 
 vi.mock('@/modals/ConfirmListActionModal', () => ({
@@ -204,10 +210,6 @@ function makeService(
 		tickTickRestAPI: rest,
 		saveProjectsToCache: vi.fn(async () => true),
 		fileTaskQueries: { getDefaultProjectForFile: vi.fn(async () => 'p1') },
-		fileMetadataService: {
-			getFilepathForProjectId: vi.fn(async () => undefined),
-			updateFilePath: vi.fn(async () => undefined),
-		},
 		fileOperation: { isMarkdownFile: vi.fn(() => true) },
 		projectGroupRepository: {
 			getAllProjectGroups: vi.fn(async () => groupTable.value),
@@ -232,6 +234,8 @@ describe('ListLifecycleService list actions', () => {
 		modalState.errors.length = 0;
 		vi.clearAllMocks();
 		vi.mocked(getAllFiles).mockResolvedValue([]);
+		vi.mocked(getFilepathForProjectId).mockResolvedValue(undefined);
+		vi.mocked(updateFilePathAndTasks).mockResolvedValue(undefined);
 		vi.mocked(db.tasks.toArray).mockResolvedValue([]);
 	});
 
@@ -339,17 +343,13 @@ describe('ListLifecycleService list actions', () => {
 			if (path === 'Custom') return { path: 'Custom' };
 			return null;
 		});
-		const fms = plugin.fileMetadataService as unknown as {
-			getFilepathForProjectId: ReturnType<typeof vi.fn>;
-			updateFilePath: ReturnType<typeof vi.fn>;
-		};
-		fms.getFilepathForProjectId.mockResolvedValue('Tasks/New List.md');
+		getFilepathForProjectId.mockResolvedValue('Tasks/New List.md');
 
 		const ok = await service.createList('New List', 'Custom');
 
 		expect(ok).toBe(true);
 		expect(app.fileManager.renameFile).toHaveBeenCalledWith(source, 'Custom/New List.md');
-		expect(fms.updateFilePath).toHaveBeenCalledWith('Tasks/New List.md', 'Custom/New List.md');
+		expect(updateFilePathAndTasks).toHaveBeenCalledWith('Tasks/New List.md', 'Custom/New List.md');
 		expect(db.files.update).toHaveBeenCalledWith('Custom/New List.md', { managedByPlugin: false });
 	});
 
@@ -360,15 +360,11 @@ describe('ListLifecycleService list actions', () => {
 			if (path === source.path) return source;
 			return null;
 		});
-		const fms = plugin.fileMetadataService as unknown as {
-			getFilepathForProjectId: ReturnType<typeof vi.fn>;
-			updateFilePath: ReturnType<typeof vi.fn>;
-		};
-		fms.getFilepathForProjectId.mockResolvedValue('Tasks/New List.md');
+		getFilepathForProjectId.mockResolvedValue('Tasks/New List.md');
 
 		expect(await service.createList('New List', '')).toBe(true);
 		expect(app.fileManager.renameFile).toHaveBeenCalledWith(source, 'New List.md');
-		expect(fms.updateFilePath).toHaveBeenCalledWith('Tasks/New List.md', 'New List.md');
+		expect(updateFilePathAndTasks).toHaveBeenCalledWith('Tasks/New List.md', 'New List.md');
 	});
 
 	it('creates the list in the TickTick group that matches the folder', async () => {
@@ -382,10 +378,7 @@ describe('ListLifecycleService list actions', () => {
 			folder === 'Work' ? 'group-1' : undefined
 		);
 		service.setFolderSyncService({ getProjectGroupIdFromFolder } as never);
-		const fms = plugin.fileMetadataService as unknown as {
-			getFilepathForProjectId: ReturnType<typeof vi.fn>;
-		};
-		fms.getFilepathForProjectId.mockResolvedValue('Tasks/Work/New List.md');
+		getFilepathForProjectId.mockResolvedValue('Tasks/Work/New List.md');
 
 		expect(await service.createList('New List', 'Tasks/Work')).toBe(true);
 		expect(getProjectGroupIdFromFolder).toHaveBeenCalledWith('Work');
@@ -405,10 +398,7 @@ describe('ListLifecycleService list actions', () => {
 		service.setFolderSyncService({
 			getProjectGroupIdFromFolder: vi.fn(async () => undefined),
 		} as never);
-		const fms = plugin.fileMetadataService as unknown as {
-			getFilepathForProjectId: ReturnType<typeof vi.fn>;
-		};
-		fms.getFilepathForProjectId.mockResolvedValue('Tasks/New Folder/New List.md');
+		getFilepathForProjectId.mockResolvedValue('Tasks/New Folder/New List.md');
 
 		expect(await service.createList('New List', 'Tasks/New Folder')).toBe(true);
 		expect(rest.createProjectGroup).toHaveBeenCalledWith('New Folder', -1000 - 2 ** 40);

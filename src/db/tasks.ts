@@ -74,3 +74,15 @@ export async function getTasksByLabel(label: string) {
 		})
 		.toArray();
 }
+
+/**
+ * Clear a task's file association. When `filepath` is supplied, the
+ * association is only cleared if it still matches, which guards against
+ * racing file moves.
+ */
+export async function clearTaskFromFile(taskId: string, filepath?: string) {
+	const localTask = await db.tasks.where("taskId").equals(taskId).first();
+	if (localTask && (!filepath || localTask.file === filepath)) {
+		await db.tasks.update(localTask.localId, { file: "" });
+	}
+}

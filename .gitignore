@@ -1,5 +1,5 @@
 # vscode
-.vscode 
+.vscode
 
 # Intellij
 *.iml
@@ -31,3 +31,30 @@ pnpm-lock.yaml
 
 # MkDocs build output
 site/
+
+# Secrets (never commit credentials)
+.env
+.env.*
+!.env.example
+*Backup Code*
+
+# Logs
+*.log
+*.log.*
+
+# Temporary / generated artifacts
+tmp/
+*.tmp
+*.temp
+*.swp
+*.swo
+~$*
+tmp_*
+tsc*.txt
+*.hold
+gitlog.txt
+tree.txt
+CLI.txt
+chat-*.txt
+parseBulletin.json
+/0

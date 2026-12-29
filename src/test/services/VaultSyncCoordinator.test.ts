@@ -2,9 +2,15 @@ import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
 import { TFile } from 'obsidian';
 import { VaultSyncCoordinator } from '@/services/VaultSyncCoordinator';
 import { db } from '@/db/dexie';
+import { getFile, getFilepathForProjectId } from '@/db/files';
 import { getSettings } from '@/settings';
 import type { LocalTask } from '@/db/schema';
 import type { ITask } from '@/api/types/Task';
+
+const mocks = vi.hoisted(() => ({
+	getFile: vi.fn(),
+	getFilepathForProjectId: vi.fn(),
+}));
 
 // Mock Obsidian dependencies
 vi.mock('obsidian', () => ({
@@ -40,6 +46,11 @@ vi.mock('@/db/dexie', () => ({
 		},
 		transaction: vi.fn((_mode: string, _table: string, callback: () => void) => callback()),
 	},
+}));
+
+vi.mock('@/db/files', () => ({
+	getFile: mocks.getFile,
+	getFilepathForProjectId: mocks.getFilepathForProjectId,
 }));
 
 vi.mock('@/settings', () => ({
@@ -84,6 +95,8 @@ describe('VaultSyncCoordinator', () => {
 
 	beforeEach(() => {
 		vi.clearAllMocks();
+		vi.mocked(getFile).mockResolvedValue(undefined);
+		vi.mocked(getFilepathForProjectId).mockResolvedValue(undefined);
 		coordinator = new VaultSyncCoordinator(
 			{} as unknown,
 			{} as unknown,
@@ -211,10 +224,10 @@ describe('VaultSyncCoordinator', () => {
 	describe('confirmDeletions', () => {
 		const coordinatorPrivates = (): {
 			confirmDeletions(fileGroups: Map<string, unknown>, movedTaskIds?: Set<string>): Promise<boolean>;
-			plugin: { fileMetadataService: { getDeletionItems: Mock } };
+			plugin: { fileTaskQueries: { getDeletionItems: Mock } };
 		} => coordinator as unknown as {
 			confirmDeletions(fileGroups: Map<string, unknown>, movedTaskIds?: Set<string>): Promise<boolean>;
-			plugin: { fileMetadataService: { getDeletionItems: Mock } };
+			plugin: { fileTaskQueries: { getDeletionItems: Mock } };
 		};
 
 		it('should exclude moved task IDs from confirmation', async () => {
@@ -232,7 +245,7 @@ describe('VaultSyncCoordinator', () => {
 			const movedTaskIds = new Set(['moved-1']);
 
 			coordinatorPrivates().plugin = {
-				fileMetadataService: {
+				fileTaskQueries: {
 					getDeletionItems: vi.fn().mockResolvedValue([
 						{ title: 'Deleted task', filePath: 'OldFile.md' },
 					]),
@@ -244,7 +257,7 @@ describe('VaultSyncCoordinator', () => {
 			expect(result).toBe(true);
 
 			// Verify only the deleted task (not the moved one) was passed to getDeletionItems
-			const getDeletionItems = coordinatorPrivates().plugin.fileMetadataService.getDeletionItems;
+			const getDeletionItems = coordinatorPrivates().plugin.fileTaskQueries.getDeletionItems;
 			expect(getDeletionItems).toHaveBeenCalledWith(['deleted-1']);
 		});
 
@@ -262,7 +275,7 @@ describe('VaultSyncCoordinator', () => {
 			const movedTaskIds = new Set(['moved-1']);
 
 			coordinatorPrivates().plugin = {
-				fileMetadataService: {
+				fileTaskQueries: {
 					getDeletionItems: vi.fn(),
 				},
 			};
@@ -271,7 +284,7 @@ describe('VaultSyncCoordinator', () => {
 
 			// Should return true immediately without calling getDeletionItems
 			expect(result).toBe(true);
-			expect(coordinatorPrivates().plugin.fileMetadataService.getDeletionItems).not.toHaveBeenCalled();
+			expect(coordinatorPrivates().plugin.fileTaskQueries.getDeletionItems).not.toHaveBeenCalled();
 		});
 
 		it('should treat missing movedTaskIds as empty set', async () => {
@@ -286,7 +299,7 @@ describe('VaultSyncCoordinator', () => {
 			});
 
 			coordinatorPrivates().plugin = {
-				fileMetadataService: {
+				fileTaskQueries: {
 					getDeletionItems: vi.fn().mockResolvedValue([
 						{ title: 'Deleted task', filePath: 'File.md' },
 					]),
@@ -296,7 +309,7 @@ describe('VaultSyncCoordinator', () => {
 			const result = await coordinatorPrivates().confirmDeletions(fileGroups);
 
 			expect(result).toBe(true);
-			expect(coordinatorPrivates().plugin.fileMetadataService.getDeletionItems).toHaveBeenCalledWith(['deleted-1']);
+			expect(coordinatorPrivates().plugin.fileTaskQueries.getDeletionItems).toHaveBeenCalledWith(['deleted-1']);
 		});
 	});
 
@@ -423,10 +436,8 @@ describe('VaultSyncCoordinator', () => {
 			};
 			const synchronizeToVault = vi.fn().mockResolvedValue(true);
 			const task = { id: 'task-1', projectId: 'deep-list' } as ITask;
+			vi.mocked(getFilepathForProjectId).mockResolvedValue(deepPath);
 			const plugin = {
-				fileMetadataService: {
-					getFilepathForProjectId: vi.fn().mockResolvedValue(deepPath),
-				},
 				fileOperation: {
 					deleteTasksFromSpecificFile: vi.fn().mockResolvedValue([]),
 					synchronizeToVault,
@@ -483,10 +494,12 @@ describe('VaultSyncCoordinator', () => {
 			const synchronizeToVault = vi.fn().mockResolvedValue(true);
 			const deleteTasksFromSpecificFile = vi.fn().mockResolvedValue(['task-1']);
 			const task = { id: 'task-1', projectId: 'deep-list' } as ITask;
+			vi.mocked(getFilepathForProjectId).mockResolvedValue(deepPath);
+			vi.mocked(getFile).mockImplementation((async (path: string) =>
+				path === strayPath
+					? { path: strayPath, defaultProjectId: 'deep-list' }
+					: undefined) as never);
 			const plugin = {
-				fileMetadataService: {
-					getFilepathForProjectId: vi.fn().mockResolvedValue(deepPath),
-				},
 				fileOperation: {
 					deleteTasksFromSpecificFile,
 					synchronizeToVault,

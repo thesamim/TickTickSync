@@ -6,11 +6,23 @@ import obsidianmd from "eslint-plugin-obsidianmd";
 export default defineConfig([
 	...obsidianmd.configs.recommended,
 	{
-		ignores: ["src/zzz_noodling/**", "src/test/**", "main.js"],
+		ignores: [
+			"src/zzz_noodling/**",
+			"src/test/**",
+			"main.js",
+			"dist/**",
+			"site/**",
+			".venv/**",
+			"testEndToEnd/**",
+			"*.mts",
+			"*.mjs",
+			"*.js",
+			"vitest-setup.ts",
+		],
 	},
 
 	{
-		files: ["**/*.ts"],
+		files: ["src/**/*.ts"],
 		languageOptions: {
 			parser: tsparser,
 			parserOptions: { project: "./tsconfig.json" },

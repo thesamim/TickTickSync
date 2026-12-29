@@ -86,7 +86,7 @@ describe('FileOperation status rewrites', () => {
 		let content = '- [x] Task ✅ 2025-01-11 #ticktick %%[ticktick_id:: abc123]%%';
 		const file = new TFile();
 		const plugin = {
-			fileMetadataService: { getFilepathForTask: vi.fn().mockResolvedValue('test.md') },
+			fileTaskQueries: { getFilepathForTask: vi.fn().mockResolvedValue('test.md') },
 			taskRepository: {
 				loadTaskById: vi.fn().mockResolvedValue(makeTask({
 					status: TASK_STATUS.WONT_DO,
@@ -100,9 +100,9 @@ describe('FileOperation status rewrites', () => {
 			vault: {
 				getAbstractFileByPath: vi.fn(() => file),
 				read: vi.fn(async () => content),
-				modify: vi.fn(async (_file, value: string) => { content = value; }),
+				process: vi.fn(async (_file, cb: (data: string) => string) => { content = cb(content); return content; }),
 			},
-			workspace: { getActiveFile: vi.fn(), activeEditor: undefined },
+			workspace: { getActiveFile: vi.fn(), activeEditor: undefined, getActiveViewOfType: vi.fn(() => null) },
 		};
 		const operation = new FileOperation(app as never, plugin as never);
 
@@ -121,7 +121,7 @@ describe('FileOperation status rewrites', () => {
 		let content = '- [/] Task #ticktick %%[ticktick_id:: abc123]%%';
 		const file = new TFile();
 		const plugin = {
-			fileMetadataService: { getFilepathForTask: vi.fn().mockResolvedValue('test.md') },
+			fileTaskQueries: { getFilepathForTask: vi.fn().mockResolvedValue('test.md') },
 			taskRepository: { loadTaskById: vi.fn().mockResolvedValue(makeTask()) },
 			dateMan: new DateMan(),
 			taskParser: { hasTickTickTag: (line: string) => line.includes('#ticktick') },
@@ -130,9 +130,9 @@ describe('FileOperation status rewrites', () => {
 			vault: {
 				getAbstractFileByPath: vi.fn(() => file),
 				read: vi.fn(async () => content),
-				modify: vi.fn(async (_file, value: string) => { content = value; }),
+				process: vi.fn(async (_file, cb: (data: string) => string) => { content = cb(content); return content; }),
 			},
-			workspace: { getActiveFile: vi.fn(), activeEditor: undefined },
+			workspace: { getActiveFile: vi.fn(), activeEditor: undefined, getActiveViewOfType: vi.fn(() => null) },
 		};
 		const operation = new FileOperation(app as never, plugin as never);
 

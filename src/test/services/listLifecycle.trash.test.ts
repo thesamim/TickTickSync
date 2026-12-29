@@ -18,6 +18,10 @@ vi.mock('@/db/projects', () => ({
 vi.mock('@/db/files', () => ({
 	getAllFiles: vi.fn().mockResolvedValue([]),
 	deleteFile: vi.fn().mockResolvedValue(undefined),
+	deleteFileAndClearTasks: vi.fn().mockResolvedValue(undefined),
+	getFilepathForProjectId: vi.fn().mockResolvedValue(undefined),
+	updateFilePathAndTasks: vi.fn().mockResolvedValue(undefined),
+	upsertFile: vi.fn().mockResolvedValue(undefined),
 }));
 
 import type { App } from 'obsidian';
@@ -39,9 +43,6 @@ function makeService(options: { file?: TFile | null; fileOperation?: unknown } =
 		},
 	};
 	const plugin = {
-		fileMetadataService: {
-			deleteFileMetadata: vi.fn().mockResolvedValue(undefined),
-		},
 		...(options.fileOperation ? { fileOperation: options.fileOperation } : {}),
 	};
 	return new ListLifecycleService(app as unknown as App, plugin as unknown as TickTickSync);

@@ -198,7 +198,7 @@ export class TaskModificationDetector {
 		}
 
 		// Ensure file is registered in metadata before scanning
-		await this.plugin.fileMetadataService?.getFileMetadata(file_path);
+		await this.plugin.fileTaskQueries?.getDefaultProjectForFile(file_path);
 
 		if (!(file instanceof TFile)) { return false; }
 		const fileMap = new NewFileMap(this.app, this.plugin, file);
@@ -613,7 +613,7 @@ export class TaskModificationDetector {
 		oldFilePath: string;
 		restored: boolean;
 	}> {
-		const oldFilePath = await this.plugin.fileMetadataService.getFilepathForTask(taskId);
+		const oldFilePath = await this.plugin.fileTaskQueries.getFilepathForTask(taskId);
 		let moved = !!(oldFilePath && oldFilePath !== currentPath);
 		// `restored` marks a task that was automatically restored out of a
 		// deleted/paused list. It is a consequence of the list lifecycle, not a
@@ -869,11 +869,13 @@ export class TaskModificationDetector {
 
 				if (file && lineNumber !== undefined) {
 					try {
-						const fileContent = await this.app.vault.read(file);
-						const lines = fileContent.split('\n');
-						const updatedItemContent = `${lineText} %%${OidHexString}%%`;
-						lines[lineNumber] = updatedItemContent;
-						await this.app.vault.modify(file, lines.join('\n'));
+						await this.app.vault.process(file, (data) => {
+							const lines = data.split('\n');
+							if (lineNumber >= 0 && lineNumber < lines.length) {
+								lines[lineNumber] = `${lines[lineNumber]} %%${OidHexString}%%`;
+							}
+							return lines.join('\n');
+						});
 					} catch (error) {
 						log.error(`Error updating item in file ${filepath}:`, error);
 					}
@@ -937,7 +939,12 @@ export class TaskModificationDetector {
 				fileMap.replaceLines(line, 1 + noteLineCount, decoratedText);
 				const file = this.app.vault.getAbstractFileByPath(fileMap.getFilePath());
 				if (file instanceof TFile) {
-					await this.app.vault.modify(file, fileMap.getFileLines());
+					await this.app.vault.process(file, (data) => {
+						const freshMap = new NewFileMap(this.app, this.plugin, file);
+						freshMap.initFromContent(data);
+						freshMap.replaceLines(line, 1 + noteLineCount, decoratedText);
+						return freshMap.getFileLines();
+					});
 				}
 			}
 		} catch (error) {

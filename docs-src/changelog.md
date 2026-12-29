@@ -4,6 +4,13 @@
 
 ## Notable Changes
 
+### 2.0.18 → 2.0.19 — Per-Vault Login Sessions & TickTick Client Update { #2.0.19 }
+
+- **Independent login sessions per vault** — SSO/web ("Login with TickTick") and Regular Login now keep each vault's cookies and Electron login session separate by vault and home server, so signing in with one account no longer switches other vaults to it (#379).
+- **Log out of a vault** — a **Log out** button in Settings → Access Control clears this vault's token, inbox ID, checkpoint, stored cookie and web login session without affecting other vaults.
+- **Account switch confirmation** — signing in to a different TickTick account asks for confirmation before replacing the current vault's credentials; cancelling keeps the existing login. When already signed in, **Login with TickTick** clears that vault's cached web session and requires a deliberate sign-in instead of silently reusing the old one.
+- **Updated TickTick web client identity** 
+
 ### 2.0.17 → 2.0.18 Minor Code Enhancements { #2.0.18 }
 
 - **Centralize Regex Evaluation** — Eliminate the possibility of change drifts.

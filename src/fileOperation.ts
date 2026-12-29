@@ -1,4 +1,4 @@
-import { App, Notice, TFile, TFolder } from 'obsidian';
+import { App, MarkdownView, Notice, TFile, TFolder } from 'obsidian';
 import TickTickSync from '@/main';
 import type { ITask } from './api/types/Task';
 import { getSettings } from '@/settings';
@@ -7,6 +7,7 @@ import log from '@/utils/logger';
 import type { DeletionItem } from './modals/TaskDeletionModal';
 import { TaskDeletionModal } from './modals/TaskDeletionModal';
 import { getProjectById } from '@/db/projects';
+import { getFilepathForProjectId, upsertFile } from '@/db/files';
 import { db } from '@/db/dexie';
 import { TASK_STATUS, replaceTaskCheckbox } from '@/taskStatus';
 import { TASK_ID_MARKER_SOURCE, taskIdMarkerSource } from '@/taskFormat';
@@ -39,18 +40,54 @@ export class FileOperation {
 		return await this.app.vault.read(file);
 	}
 
+	/**
+	 * Rewrite a single line without clobbering concurrent edits. Uses the Editor
+	 * API when the file is open in the active Markdown view (preserving cursor
+	 * and selection); otherwise uses atomic `vault.process` on fresh content.
+	 * `rewriteLine` returns `null` when the line needs no change.
+	 */
+	private async editLineInFile(
+		file: TFile,
+		rewriteLine: (line: string) => string | null
+	): Promise<void> {
+		const view = this.app.workspace.getActiveViewOfType?.(MarkdownView);
+		if (view?.file?.path === file.path) {
+			const editor = view.editor;
+			for (let i = 0; i < editor.lineCount(); i++) {
+				const current = editor.getLine(i);
+				const updated = rewriteLine(current);
+				if (updated !== null && updated !== current) {
+					editor.replaceRange(updated, { line: i, ch: 0 }, { line: i, ch: current.length });
+					return;
+				}
+			}
+			return;
+		}
+		await this.app.vault.process(file, (data) => {
+			const lines = data.split('\n');
+			let modified = false;
+			for (let i = 0; i < lines.length; i++) {
+				const updated = rewriteLine(lines[i]);
+				if (updated !== null && updated !== lines[i]) {
+					lines[i] = updated;
+					modified = true;
+					break;
+				}
+			}
+			return modified ? lines.join('\n') : data;
+		});
+	}
 
 	/**
 	 * Rewrite a task line for a new status. Dates are rewritten too: DONE uses
 	 * ✅ and CANCELLED uses ❌, while reopening removes both.
 	 */
 	private async setTaskStatusInTheFile(taskId: string, status: number): Promise<void> {
-		const filepath = await this.plugin.fileMetadataService?.getFilepathForTask(taskId);
+		const filepath = await this.plugin.fileTaskQueries.getFilepathForTask(taskId);
 		if (!filepath) return;
 
 		const file = this.app.vault.getAbstractFileByPath(filepath);
 		if (!(file instanceof TFile)) return;
-		const content = await this.readFileContent(file);
 
 		const task = await this.plugin.taskRepository?.loadTaskById(taskId);
 		const dateToken = task ? this.plugin.dateMan?.completionDateTokenForLine({
@@ -58,26 +95,14 @@ export class FileOperation {
 			status
 		}) : null;
 
-		const lines = content.split('\n');
-		let modified = false;
-
-		for (let i = 0; i < lines.length; i++) {
-			const line = lines[i];
-			if (line.includes(taskId) && this.plugin.taskParser?.hasTickTickTag(line)) {
-				let updatedLine = replaceTaskCheckbox(line, status, task?.checkboxCharacter);
-				updatedLine = this.plugin.dateMan?.stripCompletionDatesFromLine(updatedLine) ?? updatedLine;
-				if (dateToken) {
-					updatedLine = `${updatedLine} ${dateToken}`;
-				}
-				lines[i] = updatedLine;
-				modified = true;
-				break;
+		await this.editLineInFile(file, (line) => {
+			if (!(line.includes(taskId) && this.plugin.taskParser?.hasTickTickTag(line))) {
+				return null;
 			}
-		}
-
-		if (modified) {
-			await this.app.vault.modify(file, lines.join('\n'));
-		}
+			let updatedLine = replaceTaskCheckbox(line, status, task?.checkboxCharacter);
+			updatedLine = this.plugin.dateMan?.stripCompletionDatesFromLine(updatedLine) ?? updatedLine;
+			return dateToken ? `${updatedLine} ${dateToken}` : updatedLine;
+		});
 	}
 
 	//Complete a task and mark it as completed
@@ -100,8 +125,12 @@ export class FileOperation {
 
 
 		if (fileMap.markAllTasks()) {
-			const newContent = fileMap.getFileLines();
-			await this.app.vault.modify(fileMap.file, newContent);
+			const file = fileMap.file;
+			await this.app.vault.process(file, (data) => {
+				const freshMap = new NewFileMap(this.app, this.plugin, file);
+				freshMap.initFromContent(data);
+				return freshMap.markAllTasks() ? freshMap.getFileLines() : data;
+			});
 			new Notice('New tasks will be added to ticktick on next sync.');
 			// log.error("Modified: ", file?.path, new Date().toISOString());
 		}
@@ -116,10 +145,9 @@ export class FileOperation {
 		const content = await this.app.vault.read(file);
 
 		const lines = content.split('\n');
-		let modified = false;
+		const replacements = new Map<string, string>();
 
-		for (let i = 0; i < lines.length; i++) {
-			const line = lines[i];
+		for (const line of lines) {
 			if (this.plugin.taskParser?.hasTickTickId(line) && this.plugin.taskParser?.hasTickTickTag(line)) {
 				if (this.plugin.taskParser?.hasTickTickLink(line)) {
 					return;
@@ -128,17 +156,22 @@ export class FileOperation {
 				const taskObject = await this.plugin.taskRepository.loadTaskById(taskID);
 				if (!taskObject) continue;
 				const newLine = this.plugin.taskParser?.addTickTickLink(line, taskObject.id, taskObject.projectId);
-				lines[i] = newLine ?? line;
-				modified = true;
+				if (newLine && newLine !== line) {
+					replacements.set(taskID, newLine);
+				}
 			}
 		}
 
-		if (modified) {
-			const newContent = lines.join('\n');
-			await this.app.vault.modify(file, newContent);
-			// log.error("Modified: ", file?.path, new Date().toISOString());
-
-
+		if (replacements.size > 0) {
+			await this.editLineInFile(file, (line) => {
+				if (!(this.plugin.taskParser?.hasTickTickId(line) &&
+					this.plugin.taskParser?.hasTickTickTag(line) &&
+					!this.plugin.taskParser?.hasTickTickLink(line))) {
+					return null;
+				}
+				const taskID = this.plugin.taskParser.getTickTickId(line);
+				return taskID ? replacements.get(taskID) ?? null : null;
+			});
 		}
 	}
 
@@ -235,14 +268,14 @@ export class FileOperation {
 				file = await this.app.vault.create(taskFile, `== Added by ${whoAdded} == `);
 				if (projectId) {
 					// Associate this file with the project in DB (used for folder management decisions)
-					await this.plugin.fileMetadataService.updateFileMetadata(taskFile, { defaultProjectId: projectId, TickTickTasks: [], TickTickCount: 0 });
+					await upsertFile(taskFile, projectId);
 				}
 			} catch (error) {
 				if ((error as Error).message.includes('File already exists')) {
 					log.debug('Attempting to find existing file', taskFile);
 					file = this.app.vault.getAbstractFileByPath(taskFile);
 					if (projectId) {
-						await this.plugin.fileMetadataService.updateFileMetadata(taskFile, { defaultProjectId: projectId, TickTickTasks: [], TickTickCount: 0 });
+						await upsertFile(taskFile, projectId);
 					}
 					if (!file) {
 						const fileName = taskFile.split('/').pop();
@@ -352,17 +385,26 @@ export class FileOperation {
 		const fileMap: NewFileMap = new NewFileMap(this.app, this.plugin, filePath);
 		await fileMap.init();
 
+		const ids = tasks.map(t => (t.id ?? ''));
 		const oldContent = fileMap.getFileLines();
-		const deletedIds = fileMap.deleteTasks(tasks.map(t => (t.id ?? '')));
+		fileMap.deleteTasks(ids);
 		const newContent = fileMap.getFileLines();
 
-		if (oldContent !== newContent) {
-			await this.app.vault.modify(filePath, newContent);
-			log.info(`File ${filePath.path} modified with deletions.`);
-		} else {
+		if (oldContent === newContent) {
 			log.warn(`No changes made to file ${filePath.path} during deletion attempt. Could not find tasks in file.`);
+			this.plugin.lastLines.set(filePath.path, newContent.length);
+			return [];
 		}
-		this.plugin.lastLines.set(filePath.path, newContent.length);
+
+		let deletedIds: string[] = [];
+		const processedContent = await this.app.vault.process(filePath, (data) => {
+			const freshMap = new NewFileMap(this.app, this.plugin, filePath);
+			freshMap.initFromContent(data);
+			deletedIds = freshMap.deleteTasks(ids);
+			return deletedIds.length > 0 ? freshMap.getFileLines() : data;
+		});
+		log.info(`File ${filePath.path} modified with deletions.`);
+		this.plugin.lastLines.set(filePath.path, processedContent.length);
 		return deletedIds;
 	}
 
@@ -370,7 +412,7 @@ export class FileOperation {
 		const taskId = task.id;
 		// Get the task file path
 
-		const filepath = await this.plugin.fileMetadataService?.getFilepathForTask(taskId);
+		const filepath = await this.plugin.fileTaskQueries.getFilepathForTask(taskId);
 		if (!filepath) {
 			throw new Error(`File not found for ${task.title}. File path found is ${filepath}`);
 		}
@@ -466,9 +508,9 @@ export class FileOperation {
 					const projectId = projectTasks[0].projectId;
 					// Only associate if this file is actually the one intended for this project,
 					// or if it's the global default project file.
-					const expectedFilepath = await this.plugin.fileMetadataService.getFilepathForProjectId(projectId);
+					const expectedFilepath = await getFilepathForProjectId(projectId);
 					if (expectedFilepath && expectedFilepath.replace(/^\//, '') === taskFile) {
-						await this.plugin.fileMetadataService.updateFileMetadata(taskFile, { defaultProjectId: projectId, TickTickTasks: [], TickTickCount: 0 });
+						await upsertFile(taskFile, projectId);
 					}
 				}
 			}
@@ -742,7 +784,7 @@ export class FileOperation {
 	//Just the notification now.
 	private async handleTickTickStructureMove(newTask: ITask, oldTask: ITask, lineText: string, fileMap: NewFileMap) {
 		log.debug('deleting old task: ', oldTask.id, oldTask.title, ' from file');
-		let filePathForNewProject = await this.plugin.fileMetadataService?.getFilepathForProjectId(newTask.projectId);
+		let filePathForNewProject = await getFilepathForProjectId(newTask.projectId);
 		if (!filePathForNewProject) {
 			let errmsg = `File not found for moved newTask:  ${newTask.id}, ${newTask.title}`;
 			throw new Error(errmsg);
@@ -801,7 +843,7 @@ export class FileOperation {
 
 
 	private async deleteTaskFromOldFile(oldTask: ITask, newTask: ITask, fileMap: NewFileMap) {
-		const oldFilePath = await this.plugin.fileMetadataService?.getFilepathForTask(oldTask.id);
+		const oldFilePath = await this.plugin.fileTaskQueries.getFilepathForTask(oldTask.id);
 		log.debug('oldFilePath: ', oldFilePath);
 		if (!oldFilePath) {
 			let errmsg = `File not found for moved newTask:  ${newTask.id}, ${newTask.title}`;

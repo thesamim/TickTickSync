@@ -62,6 +62,7 @@ Scenario groups:
 | `src/test/services/updatePathWritesMissingTasks.test.ts` | B | G7, G14 |
 | `src/test/services/TickTickService.test.ts` | C | — |
 | `src/test/services/TicktickRestAPI.test.ts` | C | — |
+| `src/test/services/ScheduledSyncService.test.ts` | C | G12 (indirect) |
 | `src/test/services/taskModificationDetector.paused.test.ts` | B | G13 |
 | `src/test/services/taskModificationDetector.parent.test.ts` | A | G6 |
 | `src/test/services/taskModificationDetector.move.test.ts` | A | G6 |
@@ -69,6 +70,7 @@ Scenario groups:
 | `src/test/services/taskModificationDetector.cancelledRepair.test.ts` | A | G1 |
 | `src/test/services/TagService.test.ts` | B | G11 |
 | `src/test/services/ProjectSyncService.test.ts` | B | G13, G14 |
+| `src/test/services/popoutCompatibility.test.ts` | C | — |
 | `src/test/services/listLifecycle.actions.test.ts` | B | G13 |
 | `src/test/services/listLifecycle.trash.test.ts` | B | G13 |
 | `src/test/services/listLifecycle.restore.test.ts` | B | G13 |
@@ -81,10 +83,13 @@ Scenario groups:
 | `src/test/query/TaskDisplayProcessor.test.ts` | C | — |
 | `src/test/pull_field_mapping.test.ts` | B | G1, G2, G12 |
 | `src/test/NewFileMap.addTask.test.ts` | A | G14 |
+| `src/test/NewFileMap.roundtrip.test.ts` | A | G7, G11, G14 |
 | `src/test/journal.test.ts` | B | G12 |
 | `src/test/getNoteString.test.ts` | A | G10, G15 |
 | `src/test/dexieBundling.test.ts` | C | — |
 | `src/test/db/projects.test.ts` | C | G13 (indirect) |
+| `src/test/db/files.test.ts` | C | G14 (indirect) |
+| `src/test/db/tasks.test.ts` | C | G7 (indirect) |
 | `src/test/dateMan_timezone_drift.test.ts` | A | G3 |
 | `src/test/dateMan_scheduled.test.ts` | A | G3 |
 | `src/test/dateMan_completion_date_209.test.ts` | A | G3 |
@@ -95,6 +100,11 @@ Scenario groups:
 | `src/test/conflicts.test.ts` | C | — |
 | `src/test/api/projectLifecycle.test.ts` | B | G13 |
 | `src/test/api/reminderPayload.test.ts` | C | G8 (indirect) |
+| `src/test/api/responseBoundary.test.ts` | C | — |
+| `src/test/services/atomicFileWrites.test.ts` | C | — |
+| `src/test/a11yStyles.test.ts` | C | — |
+| `src/test/modals/duplicateSortA11y.test.ts` | C | — |
+| `src/test/ui/settingsDefinitions.test.ts` | C | — |
 
 ## Runner order
 

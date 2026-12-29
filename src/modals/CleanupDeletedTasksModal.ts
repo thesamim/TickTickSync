@@ -39,7 +39,7 @@ export class CleanupDeletedTasksModal extends Modal {
 				});
 			});
 
-		const listEl = contentEl.createDiv({ attr: { style: 'max-height: 400px; overflow-y: auto; margin-bottom: 10px;' } });
+		const listEl = contentEl.createDiv({ cls: 'tts-modal-scroll-list' });
 
 		this.items.forEach(item => {
 			const task = item.task;

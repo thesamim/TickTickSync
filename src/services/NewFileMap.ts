@@ -72,15 +72,15 @@ export class NewFileMap {
 	}
 
 	async init(inFileContent: string | null = null) {
-		let fileContent;
-		if (inFileContent) {
-			fileContent = inFileContent;
-		} else {
-			fileContent = await this.plugin.fileOperation.readFileContent(this.file);
-		}
-		if (fileContent) {
-			this.fileLines = fileContent.split('\n');
-		}
+		const fileContent = inFileContent !== null
+			? inFileContent
+			: await this.plugin.fileOperation.readFileContent(this.file);
+		this.initFromContent(fileContent);
+	}
+
+	/** Synchronous initializer for atomic `vault.process` callbacks. */
+	initFromContent(fileContent: string) {
+		this.fileLines = fileContent ? fileContent.split('\n') : [];
 		this.rebuildEntries();
 	}
 

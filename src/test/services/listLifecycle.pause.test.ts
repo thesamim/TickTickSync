@@ -69,7 +69,7 @@ function makeService(): ListLifecycleService {
 	};
 	return new ListLifecycleService(
 		app as unknown as App,
-		{ fileMetadataService: {} } as unknown as TickTickSync
+		{} as unknown as TickTickSync
 	);
 }
 

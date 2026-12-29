@@ -217,7 +217,7 @@ class TickTick {
 	xDevice() {
 		const h = '0123456789abcdef'; let id = '66';
 		for (let i = 0; i < 22; i++) id += h[Math.floor(Math.random() * 16)];
-		return JSON.stringify({ platform: 'web', os: 'Windows 10', device: 'Firefox 117.0', name: '', version: 6070, id, channel: 'website', campaign: '', websocket: '' });
+		return JSON.stringify({ platform: 'web', os: 'Windows 10', device: 'Firefox 162.0', name: '', version: 8285, id, channel: 'website', campaign: '', websocket: '' });
 	}
 	parseSetCookie(setCookies) {
 		for (const entry of (setCookies || [])) {
@@ -230,7 +230,7 @@ class TickTick {
 			'Content-Type': 'application/json',
 			'x-device': this.xDevice(),
 			'X-Requested-With': 'XMLHttpRequest',
-			'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; rv:117.0) Gecko/20100101 Firefox/117.0',
+			'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; rv:162.0) Gecko/20100101 Firefox/162.0',
 			'Origin': 'https://ticktick.com',
 			'Referer': 'https://ticktick.com/signin',
 		};
@@ -610,17 +610,21 @@ async function cleanupTasks(tt, created) {
 }
 
 async function removeLocalProjectRecords(cdp, projectId) {
-	const metadata = await pluginCall(cdp, `p.fileMetadataService.getAllFileMetadata()`, 60000).catch(() => ({}));
-	const paths = Object.entries(metadata || {})
-		.filter(([, m]) => m?.defaultProjectId === projectId)
-		.map(([path]) => path);
+	// FileMetadataService was removed during the architectural cleanup. Read the
+	// Dexie-backed files table directly; this mirrors getAllFiles() and
+	// deleteFileAndClearTasks() in src/db/files.ts.
+	const files = await idbGetAll(cdp, 'files').catch(() => []);
+	const paths = (files || [])
+		.filter(f => f?.defaultProjectId === projectId)
+		.map(f => f.path)
+		.filter(Boolean);
 	for (const path of paths) {
 		await pluginCall(cdp, `(async()=>{
 			const f = app.vault.getAbstractFileByPath(${JSON.stringify(path)});
 			if (f) { try { await app.fileManager.trashFile(f); } catch {} }
 			return true;
 		})()`).catch(() => null);
-		await pluginCall(cdp, `p.fileMetadataService.deleteFileMetadata(${JSON.stringify(path)})`).catch(() => null);
+		await idbDeleteFileAndClearTasks(cdp, path).catch(() => null);
 	}
 	const tasks = await pluginCall(cdp, `p.taskRepository.loadTasksByProjectId(${JSON.stringify(projectId)})`).catch(() => []);
 	const ids = (tasks || []).map(t => t.id).filter(Boolean);
@@ -814,6 +818,37 @@ async function idbDelete(cdp, store, key) {
 	})()`);
 }
 
+// Canonical file deletion also clears task.file associations. Replaces the
+// removed FileMetadataService.deleteFileMetadata() seam without relying on a
+// plugin-global accessor.
+async function idbDeleteFileAndClearTasks(cdp, path) {
+	return cdp.eval(`(async()=>{
+		const dbName = app.vault.getName() + 'TickTickSync';
+		const db = await new Promise((res, rej) => {
+			const r = indexedDB.open(dbName);
+			r.onsuccess = () => res(r.result);
+			r.onerror = () => rej(r.error || new Error('indexedDB open failed: ' + dbName));
+		});
+		try {
+			return await new Promise((res, rej) => {
+				const tx = db.transaction(['tasks', 'files'], 'readwrite');
+				const tasks = tx.objectStore('tasks');
+				const req = tasks.getAll();
+				req.onsuccess = () => {
+					for (const task of req.result || []) {
+						if (task.file === ${JSON.stringify(path)}) {
+							tasks.put({ ...task, file: '' });
+						}
+					}
+				};
+				tx.objectStore('files').delete(${JSON.stringify(path)});
+				tx.oncomplete = () => res(true);
+				tx.onerror = () => rej(tx.error);
+			});
+		} finally { db.close(); }
+	})()`);
+}
+
 async function getProjectNameById(cdp, projectId) {
 	const lp = await getLocalProject(cdp, projectId);
 	return lp?.project?.name || null;
@@ -825,8 +860,12 @@ async function getDefaultProject(cdp) {
 }
 
 async function findFileForProject(cdp, projectId) {
-	const path = await pluginCall(cdp, `p.fileMetadataService.getFilepathForProjectId(${JSON.stringify(projectId)})`).catch(() => null);
-	return path;
+	// Mirrors getFilepathForProjectId() in src/db/files.ts: prefer a
+	// user-managed file when several records map to the same project.
+	const files = await idbGetAll(cdp, 'files').catch(() => []);
+	const matches = (files || []).filter(f => f?.defaultProjectId === projectId);
+	const userManaged = matches.find(f => f.managedByPlugin === false);
+	return (userManaged ?? matches[0])?.path ?? null;
 }
 
 function isClosedProject(project) {
@@ -1475,7 +1514,7 @@ async function run() {
 		skip('UNIT', 'Pure function, mock, CSS, and DOM unit gates remain in Vitest', 'run npm test for these; not reproducible with meaningful live-data assertions', [
 			'wontDoStatus.styles.test.ts','version.test.ts','tasks.test.ts','sync.test.ts','services/TickTickService.test.ts',
 			'services/TicktickRestAPI.test.ts','repositories/TaskRepository.test.ts','repositories/TaskCache.test.ts',
-			'repositories/FileTaskQueries.test.ts','query/TaskDisplayProcessor.test.ts','dexieBundling.test.ts','db/projects.test.ts','conflicts.test.ts','api/reminderPayload.test.ts'
+			'repositories/FileTaskQueries.test.ts','query/TaskDisplayProcessor.test.ts','services/popoutCompatibility.test.ts','services/atomicFileWrites.test.ts','dexieBundling.test.ts','db/projects.test.ts','conflicts.test.ts','api/reminderPayload.test.ts','api/responseBoundary.test.ts','a11yStyles.test.ts','modals/duplicateSortA11y.test.ts','ui/settingsDefinitions.test.ts'
 		]);
 
 		log(`TOTAL results=${results.length} pass=${results.filter(r => r.passed === true).length} fail=${results.filter(r => r.passed === false).length} skip=${results.filter(r => r.passed === null).length}`);

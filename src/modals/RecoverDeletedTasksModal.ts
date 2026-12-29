@@ -33,7 +33,7 @@ export class RecoverDeletedTasksModal extends Modal {
 			return;
 		}
 
-		const listEl = contentEl.createDiv({ attr: { style: 'max-height: 450px; overflow-y: auto; margin-bottom: 10px;' } });
+		const listEl = contentEl.createDiv({ cls: 'tts-modal-scroll-list tts-modal-scroll-list--tall' });
 
 		this.items.forEach((localTask) => {
 			const task = localTask;
@@ -41,20 +41,20 @@ export class RecoverDeletedTasksModal extends Modal {
 			const originalFile = task.file || 'No file';
 			const deletedAt = new Date(task.updatedAt).toLocaleDateString();
 
-			const section = listEl.createDiv({ attr: { style: 'border: 1px solid var(--background-modifier-border); border-radius: 6px; padding: 8px; margin-bottom: 8px;' } });
+			const section = listEl.createDiv({ cls: 'tts-modal-section-card' });
 
 			section.createEl('strong', { text: title.length > 80 ? title.substring(0, 80) + '...' : title });
 
-			const meta = section.createDiv({ attr: { style: 'font-size: 0.85em; color: var(--text-muted); margin: 4px 0;' } });
+			const meta = section.createDiv({ cls: 'tts-modal-meta' });
 			meta.setText(`Original file: ${originalFile} | Deleted: ${deletedAt}`);
 
-			const btnDiv = section.createDiv({ attr: { style: 'display: flex; gap: 6px; margin-top: 6px;' } });
+			const btnDiv = section.createDiv({ cls: 'tts-modal-button-row' });
 
 			const recoverBtn = btnDiv.createEl('button', {
 				text: 'Recover to original file',
-				attr: { style: 'padding: 4px 8px; cursor: pointer;' }
+				cls: 'ts_button tts-modal-action-button',
+				attr: { type: 'button' }
 			});
-			recoverBtn.className = 'ts_button';
 			recoverBtn.addEventListener('click', () => {
 				this.recoverTask(task, task.file || undefined)
 					.then(() => this.removeItem(task, section))
@@ -63,24 +63,25 @@ export class RecoverDeletedTasksModal extends Modal {
 
 			const customBtn = btnDiv.createEl('button', {
 				text: 'Recover to different file...',
-				attr: { style: 'padding: 4px 8px; cursor: pointer;' }
+				cls: 'ts_button tts-modal-action-button',
+				attr: { type: 'button' }
 			});
-			customBtn.className = 'ts_button';
 			customBtn.addEventListener('click', () => {
 				const fileInput = section.createEl('input', {
+					cls: 'tts-modal-path-input',
 					attr: {
 						type: 'text',
 						placeholder: 'Enter file path (e.g. Folder/task.md)',
-						style: 'width: 100%; margin-top: 6px; padding: 4px; box-sizing: border-box;'
+						'aria-label': 'Destination file path for recovery'
 					}
 				});
 				fileInput.value = task.file || '';
 
 				const confirmCustom = section.createEl('button', {
 					text: 'Confirm recovery',
-					attr: { style: 'padding: 4px 8px; margin-top: 4px; cursor: pointer;' }
+					cls: 'ts_button tts-modal-action-button tts-modal-confirm-button',
+					attr: { type: 'button' }
 				});
-				confirmCustom.className = 'ts_button';
 				confirmCustom.addEventListener('click', () => {
 					const targetPath = fileInput.value.trim();
 					if (!targetPath) {

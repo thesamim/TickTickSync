@@ -11,6 +11,7 @@
 
 .tab-button {
 	padding: 0.5rem 1rem;
+	min-height: var(--tts-touch-target, 44px);
 	border: none;
 	background: none;
 	color: var(--text-muted);
@@ -22,6 +23,11 @@
 .tab-button.active {
 	color: var(--text-normal);
 	border-bottom-color: var(--interactive-accent);
+}
+
+.tab-button:focus-visible {
+	outline: 2px solid var(--interactive-accent);
+	outline-offset: 2px;
 }
 
 .TTS-tab-content {
@@ -196,3 +202,146 @@ label.checkbox-container {
 }
 .local-modal-content { padding: 2em; }
 .local-modal-actions { text-align: right; margin-top: 2em; }
+
+/* Show a wait cursor within this settings section while a database check runs,
+   without mutating window-wide <body> state (popout-safe). */
+.manual-operations.tts-busy,
+.manual-operations.tts-busy *,
+.TTS-tab-content .tts-busy,
+.TTS-tab-content .tts-busy *,
+.local-modal-backdrop.tts-busy,
+.local-modal-dialog.tts-busy,
+.local-modal-dialog.tts-busy * {
+	cursor: wait;
+}
+
+/* --- Accessibility: focus indicators and touch targets --- */
+.ticktick-settings button,
+.settings-tabs .tab-button,
+.collapsible-header,
+.local-modal-actions button,
+.tts-device-action-button {
+	min-height: var(--tts-touch-target, 44px);
+}
+
+.collapsible-header:focus-visible,
+.local-modal-backdrop:focus-visible,
+.ticktick-settings button:focus-visible,
+.ticktick-settings input:focus-visible,
+.ticktick-settings select:focus-visible,
+.ticktick-settings textarea:focus-visible,
+.local-modal-dialog button:focus-visible {
+	outline: 2px solid var(--interactive-accent);
+	outline-offset: 2px;
+}
+
+.ticktick-settings input:focus-visible,
+.ticktick-settings select:focus-visible,
+.ticktick-settings textarea:focus-visible,
+.tts-device-label-input:focus-visible {
+	box-shadow: 0 0 0 3px var(--background-modifier-border-focus);
+	border-radius: var(--input-radius);
+}
+
+/* --- Shared classes replacing static inline styles in Svelte components --- */
+.tts-warning-text {
+	color: var(--text-warning);
+}
+
+.tts-modal-cancel-button {
+	margin-left: var(--size-4-3);
+}
+
+.tts-task-display-title {
+	margin-bottom: var(--size-4-2);
+}
+
+.tts-task-display-desc {
+	margin-bottom: var(--size-4-3);
+}
+
+.tts-wrapped-control {
+	gap: var(--size-4-2);
+	flex-wrap: wrap;
+}
+
+.tts-small-label {
+	font-size: var(--font-small);
+}
+
+.tts-device-column {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-2);
+}
+
+.tts-device-row {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-2);
+}
+
+.tts-device-label-input {
+	flex: 1;
+	padding: var(--size-2-1) var(--size-4-2);
+}
+
+.tts-device-action-button {
+	padding: var(--size-2-1) var(--size-4-2);
+}
+
+.tts-device-id,
+.tts-device-empty {
+	color: var(--text-muted);
+}
+
+.tts-device-id {
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-small);
+}
+
+.tts-device-empty {
+	font-style: italic;
+}
+
+.tts-device-card {
+	padding: var(--size-4-2);
+	background: var(--background-secondary);
+	border-radius: var(--radius-s);
+}
+
+.tts-device-card-id {
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+
+.tts-device-current {
+	color: var(--text-accent);
+	font-size: var(--font-ui-small);
+}
+
+.tts-move-files-row {
+	margin-top: var(--size-4-5);
+	text-align: right;
+}
+
+.tts-delimiter-input {
+	margin-left: var(--size-4-2);
+	width: 10em;
+}
+
+.tts-debug-output {
+	margin-top: var(--size-4-3);
+}
+
+.tts-debug-textarea {
+	width: 100%;
+}
+
+.tts-debug-actions {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-3);
+	margin-top: var(--size-4-2);
+}

@@ -13,6 +13,7 @@ import { App, MarkdownView, Notice, TFile, TFolder } from 'obsidian';
 import type TickTickSync from '@/main';
 import type { ITask } from '@/api/types/Task';
 import { FileTaskQueries } from '@/repositories/FileTaskQueries';
+import { deleteFileAndClearTasks } from '@/db/files';
 import { TaskDeletionModal } from '@/modals/TaskDeletionModal';
 import { getSettings } from '@/settings';
 import log from '@/utils/logger';
@@ -324,7 +325,7 @@ export class TaskDeletionHandler {
 		}
 
 		// Clean up file metadata
-		await this.plugin.fileMetadataService?.deleteFileMetadata(filepath);
+		await deleteFileAndClearTasks(filepath);
 	}
 
 	/**

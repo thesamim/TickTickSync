@@ -15,10 +15,9 @@ import {
 	deleteProject,
 	upsertProjectGroups,
 } from '@/db/projects';
-import { getAllFiles, deleteFile, upsertFile } from '@/db/files';
+import { getAllFiles, deleteFile, upsertFile, getFilepathForProjectId, updateFilePathAndTasks, deleteFileAndClearTasks } from '@/db/files';
 import { ListLifecycleModal, type ListLifecycleAction, type ListLifecycleItem } from '@/modals/ListLifecycleModal';
 import { ConfirmListActionModal } from '@/modals/ConfirmListActionModal';
-import { FileMetadataService } from '@/repositories/FileMetadataService';
 import { FolderSyncService } from '@/services/FolderSyncService';
 
 /**
@@ -301,7 +300,7 @@ export class ListLifecycleService {
 
 		try {
 			if (!filePath) {
-				filePath = await this.plugin.fileMetadataService?.getFilepathForProjectId?.(created.id);
+				filePath = await getFilepathForProjectId(created.id);
 			}
 			const file = filePath ? this.app.vault.getAbstractFileByPath(filePath) : null;
 			if (file instanceof TFile) {
@@ -331,7 +330,7 @@ export class ListLifecycleService {
 	): Promise<string | undefined> {
 		let currentPath: string | undefined;
 		try {
-			currentPath = await this.plugin.fileMetadataService?.getFilepathForProjectId?.(projectId);
+			currentPath = await getFilepathForProjectId(projectId);
 		} catch (error) {
 			log.debug(`Could not resolve the new list file for ${projectId}:`, error);
 		}
@@ -367,8 +366,8 @@ export class ListLifecycleService {
 
 		try {
 			await this.app.fileManager.renameFile(file, targetPath);
-			const fms = this.plugin.fileMetadataService as FileMetadataService | undefined;
-			await fms?.updateFilePath?.(currentPath, targetPath);
+
+			await updateFilePathAndTasks(currentPath, targetPath);
 			await this.markFileUserManaged(targetPath);
 			log.debug(`Created list ${projectId} in ${folder || 'the vault root'}: ${targetPath}`);
 			return targetPath;
@@ -1065,8 +1064,8 @@ export class ListLifecycleService {
 		await this.ensureFolderExists(folder);
 		try {
 			await this.app.fileManager.renameFile(file, targetPath);
-			const fms = this.plugin.fileMetadataService as FileMetadataService | undefined;
-			await fms?.updateFilePath?.(current.path, targetPath);
+
+			await updateFilePathAndTasks(current.path, targetPath);
 			await this.cleanupStaleProjectFileRecords(projectId, targetPath);
 			log.debug(`Moved archived list file ${current.path} back to ${targetPath}`);
 		} catch (e) {
@@ -1174,8 +1173,8 @@ export class ListLifecycleService {
 
 		try {
 			await this.app.fileManager.renameFile(file, targetPath);
-			const fms = this.plugin.fileMetadataService as FileMetadataService | undefined;
-			await fms?.updateFilePath?.(current.path, targetPath);
+
+			await updateFilePathAndTasks(current.path, targetPath);
 			await this.cleanupStaleProjectFileRecords(projectId, targetPath);
 			log.debug(`Restored archived list file ${current.path} to ${targetPath}`);
 			return true;
@@ -1237,7 +1236,6 @@ export class ListLifecycleService {
 	}
 
 	private async applyAction(projectId: string, action: ListLifecycleAction, filePath?: string): Promise<void> {
-		const fms = this.plugin.fileMetadataService as FileMetadataService | undefined;
 
 		switch (action.type) {
 			case 'keep': {
@@ -1260,7 +1258,7 @@ export class ListLifecycleService {
 				const targetPath = folder.endsWith('/') ? `${folder}${file.name}` : `${folder}/${file.name}`;
 				try {
 					await this.app.fileManager.renameFile(file, targetPath);
-					await fms?.updateFilePath?.(filePath, targetPath);
+					await updateFilePathAndTasks(filePath, targetPath);
 					await this.cleanupStaleProjectFileRecords(projectId, targetPath);
 					await updateProjectState(projectId, {
 						syncPaused: true,
@@ -1284,11 +1282,7 @@ export class ListLifecycleService {
 						}
 					}
 					// clear task associations
-					if (fms?.deleteFileMetadata) {
-						await fms.deleteFileMetadata(filePath);
-					} else {
-						await deleteFile(filePath);
-					}
+					await deleteFileAndClearTasks(filePath);
 				}
 				// remove project from cache and clean DB entries
 				await deleteProject(projectId);

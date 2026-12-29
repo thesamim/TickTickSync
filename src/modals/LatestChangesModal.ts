@@ -36,13 +36,13 @@ export class LatestChangesModal extends Modal {
 		let calloutContent = tipEl.createDiv({ cls: 'callout-content' });
 		let p = calloutContent.createEl('p');
 		let a = p.createEl('a', { href: 'https://ko-fi.com/O0C12398ZK', attr: { target: '_blank' } });
-		a.createEl('img', { attr: {
-			height: '36',
-			style: 'border:0px;height:36px;',
-			src: 'https://storage.ko-fi.com/cdn/kofi6.png?v=6',
-			border: '0',
-			alt: 'Buy Me a Coffee at ko-fi.com',
-		}});
+		a.createEl('img', {
+			cls: 'tts-modal-coffee-image',
+			attr: {
+				src: 'https://storage.ko-fi.com/cdn/kofi6.png?v=6',
+				alt: 'Buy Me a Coffee at ko-fi.com',
+			},
+		});
 
 		let p1 = contentEl.createEl('p');
 		p1.setText('The following are user experience affecting changes from prior versions of TickTickSync.');

@@ -7,9 +7,11 @@ import log from 'loglevel';
 const prefix = '[TickTickSync]';
 
 const originalFactory = log.methodFactory;
+const pad = (value: number) => String(value).padStart(2, '0');
 const timestamper = {
 	toString() {
-		return `[${window.moment().format('YYYY-MM-DD-HH:mm:ss')}]`;
+		const now = new Date();
+		return `[${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}-${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}]`;
 	}
 };
 log.methodFactory = function(methodName, logLevel, loggerName) {

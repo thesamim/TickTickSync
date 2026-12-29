@@ -39,9 +39,9 @@ export class OrphanTaskModal extends Modal {
 
 		for (const [group, titles] of Object.entries(groupedItems)) {
 			if (group !== 'Unknown' || Object.keys(groupedItems).length > 1) {
-				contentEl.createEl('strong', { text: group, attr: { style: 'display: block; margin-top: 10px;' } });
+				contentEl.createEl('strong', { text: group, cls: 'tts-modal-file-heading' });
 			}
-			const unorderedList = contentEl.createEl('ul', { attr: { style: 'margin-top: 5px;' } });
+			const unorderedList = contentEl.createEl('ul', { cls: 'tts-modal-task-list' });
 			titles.forEach((title) => {
 				unorderedList.createEl('li', { text: title });
 			});
@@ -49,7 +49,7 @@ export class OrphanTaskModal extends Modal {
 
 		contentEl.createEl('hr');
 
-		contentEl.createEl('p', { text: 'What would you like to do with these tasks?', attr: { style: 'margin-bottom: 10px;' } });
+		contentEl.createEl('p', { text: 'What would you like to do with these tasks?', cls: 'tts-modal-question' });
 
 		new Setting(contentEl)
 			.addButton(cancelBtn => {

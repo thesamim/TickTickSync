@@ -19,7 +19,8 @@ vi.mock('@/db/projects', () => ({
 function makePlugin(parser: TaskParser) {
 	return {
 		taskParser: parser,
-		fileMetadataService: {
+		fileTaskQueries: {
+			getDefaultProjectIdForFilepath: (_: string) => 'proj-1',
 			getFilepathForTask: (_: string) => 'Some/Path.md',
 		},
 		dateMan: {

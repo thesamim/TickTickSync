@@ -1,5 +1,6 @@
-import { Notice } from 'obsidian';
+import { Notice, type App } from 'obsidian';
 import { CookieUtils, type CookieData } from './cookie-utils';
+import { getSessionPartition } from './session-storage';
 import { getSettings } from '@/settings';
 
 type SessionCookie = { name: string; value: string };
@@ -8,14 +9,52 @@ interface ElectronWebContents {
   on(event: string, handler: (...args: unknown[]) => void): void;
   removeAllListeners?(event: string): void;
   executeJavaScript(code: string): Promise<unknown>;
+  insertCSS?(css: string): void;
   isDestroyed?(): boolean;
   setWindowOpenHandler?(handler: (details: { url: string }) => { action: string }): void;
   session: {
     cookies: {
       get(opts: { url: string }): Promise<{ name: string; value: string }[]>;
     };
+    clearStorageData?(opts: { storages: string[] }): Promise<void>;
   };
 }
+
+// Styles for the floating auth controls in the external Electron sign-in window.
+// Injected via webContents.insertCSS rather than inline style attributes so the
+// controls remain themeable and keyboard-focusable.
+const AUTH_BAR_CSS = `
+  #__tts_auth_bar {
+    --tts-auth-accent: #4b8bf4;
+    --tts-auth-neutral: #666;
+    --tts-auth-touch-target: 44px;
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    display: flex;
+    gap: 8px;
+    z-index: 999999;
+    pointer-events: none;
+  }
+  #__tts_auth_bar button {
+    pointer-events: auto;
+    min-height: var(--tts-auth-touch-target);
+    min-width: var(--tts-auth-touch-target);
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  #__tts_finish { background: var(--tts-auth-accent); }
+  #__tts_cancel { background: var(--tts-auth-neutral); }
+  #__tts_auth_bar button:focus-visible {
+    outline: 2px solid var(--tts-auth-accent);
+    outline-offset: 2px;
+  }
+`;
 
 interface ElectronBrowserWindowInstance {
   on(event: string, handler: (...args: unknown[]) => void): void;
@@ -28,11 +67,76 @@ interface ElectronBrowserWindowInstance {
 
 type BrowserWindowConstructor = new (opts: Record<string, unknown>) => ElectronBrowserWindowInstance;
 
+type ElectronSessionApi = {
+	fromPartition?: (partition: string) => {
+		clearStorageData?: (opts: { storages: string[] }) => Promise<void>;
+	};
+};
+
+/** Clear cookies/site data for one vault's Electron auth partition (used by logout). */
+export async function clearAuthPartition(app: App, host: string): Promise<void> {
+	const partition = getSessionPartition(app, host);
+	let electron: {
+		BrowserWindow?: unknown;
+		remote?: { BrowserWindow?: unknown; session?: ElectronSessionApi };
+		session?: ElectronSessionApi;
+	} | undefined;
+	try {
+		const win = window as unknown as { require?: (mod: string) => unknown };
+		electron = win.require?.('electron') as typeof electron;
+	} catch {
+		return;
+	}
+	if (!electron) return;
+
+	const sessionApi = electron.remote?.session ?? electron.session;
+	if (sessionApi?.fromPartition) {
+		try {
+			await sessionApi.fromPartition(partition)?.clearStorageData?.({
+				storages: ['cookies', 'localstorage', 'sessionstorage']
+			});
+			return;
+		} catch (e) {
+			console.warn('Failed to clear auth partition session:', e);
+		}
+	}
+
+	// Older Electron/remote builds may not expose session.fromPartition; opening
+	// a hidden window in the same partition gives access to its webContents.session.
+	const BrowserWindow = (electron.remote?.BrowserWindow ?? electron.BrowserWindow) as
+		| BrowserWindowConstructor
+		| undefined;
+	if (!BrowserWindow) return;
+
+	let win: ElectronBrowserWindowInstance | null = null;
+	try {
+		win = new BrowserWindow({
+			show: false,
+			webPreferences: { partition }
+		});
+		await win.webContents?.session?.clearStorageData?.({
+			storages: ['cookies', 'localstorage', 'sessionstorage']
+		});
+	} catch (e) {
+		console.warn('Failed to clear auth partition session:', e);
+	} finally {
+		try {
+			if (win && !win.isDestroyed?.()) win.close?.();
+		} catch {
+			// ignore close errors
+		}
+	}
+}
+
 export class DesktopAuth {
 	private host: string;
+	private app: App;
+	readonly partition: string;
 
-	constructor(private app: unknown, host: string) {
+	constructor(app: App, host: string) {
+		this.app = app;
 		this.host = host;
+		this.partition = getSessionPartition(app, host);
 	}
 
 	/**
@@ -42,7 +146,13 @@ export class DesktopAuth {
 	 * 3) If Finish is clicked, fetch Electron cookies, find 't' (or a session cookie), return it.
 	 * 4) If Cancel is clicked or window is closed/destroyed, resolve with null (no throw).
 	 */
-	async authenticate(): Promise<SessionCookie | null> {
+	async authenticate(options: { forceSignIn?: boolean } = {}): Promise<SessionCookie | null> {
+		const forceSignIn = options.forceSignIn ?? false;
+		// When switching accounts, clear this vault's stored web session and require
+		// a deliberate sign-in + Finish click instead of auto-grabbing the old cookie.
+		if (forceSignIn) {
+			await clearAuthPartition(this.app, this.host);
+		}
 		return new Promise<SessionCookie | null>((resolve) => {
 			let finished = false;
 			const settle = (value: SessionCookie | null) => {
@@ -99,6 +209,11 @@ export class DesktopAuth {
 							// ignore
 						}
 						try {
+							win.webContents?.removeAllListeners?.('will-navigate');
+						} catch {
+							// ignore
+						}
+						try {
 							win.webContents?.removeAllListeners?.('did-finish-load');
 						} catch {
 							// ignore
@@ -149,7 +264,8 @@ export class DesktopAuth {
 						webPreferences: {
 							nodeIntegration: false,
 							contextIsolation: true,
-							webSecurity: true
+							webSecurity: true,
+							partition: this.partition
 						}
 					});
 					const w = win;
@@ -175,13 +291,14 @@ export class DesktopAuth {
 
 					// Inject UI on every load
 					w.webContents?.on('did-finish-load', () => {
+						w.webContents?.insertCSS?.(AUTH_BAR_CSS);
 						w.webContents?.executeJavaScript(`
               (function () {
                 if (document.getElementById('__tts_auth_bar')) return;
                 document.body.insertAdjacentHTML('beforeend',
-                  '<div id="__tts_auth_bar" style="position:fixed;right:24px;bottom:24px;display:flex;gap:8px;z-index:999999;pointer-events:none">' +
-                  '<button id="__tts_finish" style="pointer-events:auto;padding:10px 16px;border:none;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,0.2);color:#fff;font-weight:600;cursor:pointer;background:#4b8bf4">Finish</button>' +
-                  '<button id="__tts_cancel" style="pointer-events:auto;padding:10px 16px;border:none;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,0.2);color:#fff;font-weight:600;cursor:pointer;background:#666">Cancel</button>' +
+                  '<div id="__tts_auth_bar">' +
+                  '<button id="__tts_finish" type="button" aria-label="Finish sign in">Finish</button>' +
+                  '<button id="__tts_cancel" type="button" aria-label="Cancel sign in">Cancel</button>' +
                   '</div>');
                 document.getElementById('__tts_finish').onclick = function () { window.__TTS_FINISH = true; };
                 document.getElementById('__tts_cancel').onclick = function () { window.__TTS_CANCEL = true; };
@@ -228,8 +345,8 @@ export class DesktopAuth {
 					}, 400);
 
 					// In normal mode, if they are already signed in, we can grab the cookie immediately.
-					// In debug mode, we need to wait for the user to click Finish.
-					if (!getSettings().debugMode) {
+					// In debug mode or when switching accounts, we need to wait for the user to click Finish.
+					if (!getSettings().debugMode && !forceSignIn) {
 						// Navigation heuristic: if user lands inside app, attempt cookie grab automatically
 						w.webContents?.on('did-navigate', (...args: unknown[]) => {
 							if (finished) return;

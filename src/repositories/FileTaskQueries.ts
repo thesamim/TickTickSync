@@ -12,6 +12,21 @@ import type { LocalTask } from "@/db/schema";
 import log from "@/utils/logger";
 import { getSettings } from '@/settings';
 
+export interface FileMetadata {
+	[fileName: string]: FileDetail;
+}
+
+export interface FileDetail {
+	TickTickTasks: TaskDetail[];
+	TickTickCount: number;
+	defaultProjectId?: string;
+}
+
+export interface TaskDetail {
+	taskId: string;
+	taskItems: string[];
+}
+
 export class FileTaskQueries {
 	/**
 	 * Get all task IDs in a specific file
@@ -112,6 +127,67 @@ export class FileTaskQueries {
 			log.error("Error getting all files:", error);
 			return [];
 		}
+	}
+
+	/**
+	 * Build the legacy-shaped file metadata view directly from Dexie.
+	 * Kept for callers that still need task IDs grouped by file path; new code
+	 * should prefer the focused queries above.
+	 */
+	async getAllFileMetadata(): Promise<FileMetadata> {
+		try {
+			const files = await getAllFiles();
+			const allTasks = await db.tasks.toArray();
+			const tasksByFile = new Map<string, typeof allTasks>();
+
+			for (const lt of allTasks) {
+				if (lt.file) {
+					if (!tasksByFile.has(lt.file)) tasksByFile.set(lt.file, []);
+					tasksByFile.get(lt.file)!.push(lt);
+				}
+			}
+
+			const metadata: FileMetadata = {};
+			for (const file of files) {
+				const tasksInFile = tasksByFile.get(file.path) || [];
+				metadata[file.path] = {
+					TickTickTasks: tasksInFile.map(lt => ({
+						taskId: lt.taskId,
+						taskItems: lt.task.items?.map(i => i.id) || []
+					})),
+					TickTickCount: tasksInFile.length,
+					defaultProjectId: file.defaultProjectId
+				};
+			}
+
+			return metadata;
+		} catch (error) {
+			log.error("Error getting all file metadata:", error);
+			return {};
+		}
+	}
+
+	/**
+	 * Find tasks recorded in more than one file in the legacy metadata view.
+	 */
+	async findDuplicateFileTasks(filesMetadata: FileMetadata): Promise<{ duplicates: Record<string, string[]>; taskIds: Record<string, string> }> {
+		const taskIdToFiles = new Map<string, string[]>();
+		for (const [filepath, metadata] of Object.entries(filesMetadata)) {
+			for (const taskDetail of metadata.TickTickTasks) {
+				if (!taskIdToFiles.has(taskDetail.taskId)) taskIdToFiles.set(taskDetail.taskId, []);
+				taskIdToFiles.get(taskDetail.taskId)!.push(filepath);
+			}
+		}
+
+		const duplicates: Record<string, string[]> = {};
+		const taskIds: Record<string, string> = {};
+		for (const [taskId, files] of taskIdToFiles) {
+			if (files.length > 1) {
+				taskIds[taskId] = files[0];
+				duplicates[taskId] = files.slice(1);
+			}
+		}
+		return { duplicates, taskIds };
 	}
 
 	/**
